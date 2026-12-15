@@ -1,0 +1,6322 @@
+[
+    {
+        "name": "Nasi Goreng",
+        "aliases": [
+            "nasigoreng"
+        ],
+        "serving": "100 gram",
+        "calories": 180,
+        "protein": 4.5,
+        "carbs": 28,
+        "fat": 5.5,
+        "sugar": 2,
+        "fiber": 1.2,
+        "sodium": 350,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Nasi Putih",
+        "aliases": [
+            "nasi"
+        ],
+        "serving": "100 gram",
+        "calories": 130,
+        "protein": 2.7,
+        "carbs": 28,
+        "fat": 0.3,
+        "sugar": 0.1,
+        "fiber": 0.4,
+        "sodium": 1,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ayam Geprek",
+        "aliases": [
+            "ayamgeprek"
+        ],
+        "serving": "100 gram",
+        "calories": 250,
+        "protein": 18,
+        "carbs": 12,
+        "fat": 15,
+        "sugar": 1,
+        "fiber": 0.8,
+        "sodium": 500,
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Mie Goreng",
+        "aliases": [
+            "miegoreng"
+        ],
+        "serving": "100 gram",
+        "calories": 190,
+        "protein": 5,
+        "carbs": 27,
+        "fat": 7,
+        "sugar": 2,
+        "fiber": 1.5,
+        "sodium": 450,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Teh Manis",
+        "aliases": [
+            "tehmanis"
+        ],
+        "serving": "100 ml",
+        "calories": 35,
+        "protein": 0,
+        "carbs": 9,
+        "fat": 0,
+        "sugar": 9,
+        "fiber": 0,
+        "sodium": 2,
+        "category": "Teh & Herbal",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Kopi Susu",
+        "aliases": [
+            "kopisusu"
+        ],
+        "serving": "100 ml",
+        "calories": 55,
+        "protein": 1.5,
+        "carbs": 7,
+        "fat": 2,
+        "sugar": 6,
+        "fiber": 0,
+        "sodium": 25,
+        "category": "Kopi & Kafein",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Tempe Goreng",
+        "serving": "100 gram",
+        "calories": 225,
+        "protein": 14,
+        "carbs": 12,
+        "fat": 14,
+        "sugar": 2,
+        "fiber": 3,
+        "sodium": 15,
+        "aliases": [
+            "tempegoreng"
+        ],
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Tahu Goreng",
+        "serving": "100 gram",
+        "calories": 271,
+        "protein": 10,
+        "carbs": 9,
+        "fat": 22,
+        "sugar": 1,
+        "fiber": 1,
+        "sodium": 180,
+        "aliases": [
+            "tahugoreng"
+        ],
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Telur Rebus",
+        "serving": "100 gram",
+        "calories": 155,
+        "protein": 13,
+        "carbs": 1.1,
+        "fat": 11,
+        "sugar": 1.1,
+        "fiber": 0,
+        "sodium": 124,
+        "aliases": [
+            "telurrebus"
+        ],
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ikan Bakar",
+        "serving": "100 gram",
+        "calories": 170,
+        "protein": 24,
+        "carbs": 2,
+        "fat": 7,
+        "sugar": 1,
+        "fiber": 0,
+        "sodium": 300,
+        "aliases": [
+            "ikanbakar"
+        ],
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Sate Ayam",
+        "serving": "100 gram",
+        "calories": 220,
+        "protein": 20,
+        "carbs": 8,
+        "fat": 12,
+        "sugar": 4,
+        "fiber": 0.5,
+        "sodium": 350,
+        "aliases": [
+            "sateayam"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Gado-Gado",
+        "serving": "100 gram",
+        "calories": 150,
+        "protein": 6,
+        "carbs": 15,
+        "fat": 8,
+        "sugar": 3,
+        "fiber": 3,
+        "sodium": 250,
+        "aliases": [
+            "gadogado"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Soto Ayam",
+        "serving": "100 gram",
+        "calories": 75,
+        "protein": 6,
+        "carbs": 5,
+        "fat": 3,
+        "sugar": 1,
+        "fiber": 0.5,
+        "sodium": 300,
+        "aliases": [
+            "sotoayam"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Bubur Ayam",
+        "serving": "100 gram",
+        "calories": 110,
+        "protein": 5,
+        "carbs": 16,
+        "fat": 3,
+        "sugar": 1,
+        "fiber": 0.5,
+        "sodium": 250,
+        "aliases": [
+            "buburayam"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Pisang",
+        "serving": "100 gram",
+        "calories": 89,
+        "protein": 1.1,
+        "carbs": 22.8,
+        "fat": 0.3,
+        "sugar": 12.2,
+        "fiber": 2.6,
+        "sodium": 1,
+        "aliases": [
+            "pisang"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ubi Rebus",
+        "serving": "100 gram",
+        "calories": 86,
+        "protein": 1.6,
+        "carbs": 20.1,
+        "fat": 0.1,
+        "sugar": 4.2,
+        "fiber": 3,
+        "sodium": 55,
+        "aliases": [
+            "ubirebus"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Nasi Uduk",
+        "serving": "100 gram",
+        "calories": 180,
+        "protein": 3.5,
+        "carbs": 28,
+        "fat": 6,
+        "sugar": 1,
+        "fiber": 0.8,
+        "sodium": 250,
+        "aliases": [
+            "nasiuduk"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Nasi Kuning",
+        "serving": "100 gram",
+        "calories": 180,
+        "protein": 4,
+        "carbs": 30,
+        "fat": 5,
+        "sugar": 1,
+        "fiber": 0.7,
+        "sodium": 300,
+        "aliases": [
+            "nasikuning"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Lontong",
+        "serving": "100 gram",
+        "calories": 130,
+        "protein": 2.5,
+        "carbs": 29,
+        "fat": 0.2,
+        "sugar": 0.1,
+        "fiber": 0.4,
+        "sodium": 5,
+        "aliases": [
+            "lontong"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ketoprak",
+        "serving": "100 gram",
+        "calories": 150,
+        "protein": 6,
+        "carbs": 20,
+        "fat": 5,
+        "sugar": 4,
+        "fiber": 2,
+        "sodium": 250,
+        "aliases": [
+            "ketoprak"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Pecel",
+        "serving": "100 gram",
+        "calories": 120,
+        "protein": 5,
+        "carbs": 14,
+        "fat": 5,
+        "sugar": 3,
+        "fiber": 3,
+        "sodium": 200,
+        "aliases": [
+            "pecel"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Rendang",
+        "serving": "100 gram",
+        "calories": 250,
+        "protein": 20,
+        "carbs": 5,
+        "fat": 17,
+        "sugar": 2,
+        "fiber": 0.5,
+        "sodium": 450,
+        "aliases": [
+            "rendang"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Bakso Sapi",
+        "serving": "100 gram",
+        "calories": 190,
+        "protein": 12,
+        "carbs": 12,
+        "fat": 10,
+        "sugar": 1,
+        "fiber": 0.5,
+        "sodium": 600,
+        "aliases": [
+            "baksosapi"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Soto Betawi",
+        "serving": "100 gram",
+        "calories": 120,
+        "protein": 8,
+        "carbs": 5,
+        "fat": 7,
+        "sugar": 1,
+        "fiber": 0.5,
+        "sodium": 350,
+        "aliases": [
+            "sotobetawi"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Rawon",
+        "serving": "100 gram",
+        "calories": 90,
+        "protein": 8,
+        "carbs": 4,
+        "fat": 5,
+        "sugar": 0.5,
+        "fiber": 0.5,
+        "sodium": 350,
+        "aliases": [
+            "rawon"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Pempek",
+        "serving": "100 gram",
+        "calories": 180,
+        "protein": 10,
+        "carbs": 25,
+        "fat": 4,
+        "sugar": 2,
+        "fiber": 0.5,
+        "sodium": 400,
+        "aliases": [
+            "pempek"
+        ],
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Martabak Telur",
+        "serving": "100 gram",
+        "calories": 250,
+        "protein": 10,
+        "carbs": 25,
+        "fat": 12,
+        "sugar": 2,
+        "fiber": 1,
+        "sodium": 450,
+        "aliases": [
+            "martabaktelur"
+        ],
+        "category": "Camilan & Roti",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Perkedel Kentang",
+        "serving": "100 gram",
+        "calories": 180,
+        "protein": 5,
+        "carbs": 20,
+        "fat": 9,
+        "sugar": 1,
+        "fiber": 2,
+        "sodium": 250,
+        "aliases": [
+            "perkedelkentang"
+        ],
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ayam Bakar",
+        "serving": "100 gram",
+        "calories": 200,
+        "protein": 25,
+        "carbs": 3,
+        "fat": 10,
+        "sugar": 2,
+        "fiber": 0.2,
+        "sodium": 350,
+        "aliases": [
+            "ayambakar"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ikan Goreng",
+        "serving": "100 gram",
+        "calories": 200,
+        "protein": 23,
+        "carbs": 2,
+        "fat": 11,
+        "sugar": 0,
+        "fiber": 0,
+        "sodium": 300,
+        "aliases": [
+            "ikangoreng"
+        ],
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Udang Rebus",
+        "serving": "100 gram",
+        "calories": 99,
+        "protein": 24,
+        "carbs": 0.2,
+        "fat": 0.3,
+        "sugar": 0,
+        "fiber": 0,
+        "sodium": 110,
+        "aliases": [
+            "udangrebus"
+        ],
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Brokoli rebus",
+        "serving": "100 gram",
+        "calories": 35,
+        "protein": 2.4,
+        "carbs": 7.2,
+        "fat": 0.4,
+        "sugar": 1.4,
+        "fiber": 3.3,
+        "sodium": 41,
+        "aliases": [
+            "brokolirebus"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Wortel Rebus",
+        "serving": "100 gram",
+        "calories": 35,
+        "protein": 0.8,
+        "carbs": 8.2,
+        "fat": 0.2,
+        "sugar": 3.5,
+        "fiber": 3,
+        "sodium": 58,
+        "aliases": [
+            "wortelrebus"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Apel",
+        "serving": "100 gram",
+        "calories": 52,
+        "protein": 0.3,
+        "carbs": 13.8,
+        "fat": 0.2,
+        "sugar": 10.4,
+        "fiber": 2.4,
+        "sodium": 1,
+        "aliases": [
+            "apel"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Mangga",
+        "serving": "100 gram",
+        "calories": 60,
+        "protein": 0.8,
+        "carbs": 15,
+        "fat": 0.4,
+        "sugar": 13.7,
+        "fiber": 1.6,
+        "sodium": 1,
+        "aliases": [
+            "mangga"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Alpukat",
+        "serving": "100 gram",
+        "calories": 160,
+        "protein": 2,
+        "carbs": 8.5,
+        "fat": 14.7,
+        "sugar": 0.7,
+        "fiber": 6.7,
+        "sodium": 7,
+        "aliases": [
+            "alpukat"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Spaghetti",
+        "serving": "100 gram",
+        "calories": 158,
+        "protein": 5.8,
+        "carbs": 25,
+        "fat": 4.5,
+        "sugar": 2,
+        "fiber": 1.8,
+        "sodium": 220,
+        "aliases": [
+            "spaghetti"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Lasagna",
+        "serving": "100 gram",
+        "calories": 135,
+        "protein": 8,
+        "carbs": 14,
+        "fat": 5.5,
+        "sugar": 3,
+        "fiber": 1.2,
+        "sodium": 300,
+        "aliases": [
+            "lasagna"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Macaroni",
+        "serving": "100 gram",
+        "calories": 150,
+        "protein": 5,
+        "carbs": 29,
+        "fat": 1,
+        "sugar": 1,
+        "fiber": 1.5,
+        "sodium": 5,
+        "aliases": [
+            "macaroni"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Sushi",
+        "serving": "100 gram",
+        "calories": 150,
+        "protein": 6,
+        "carbs": 25,
+        "fat": 2,
+        "sugar": 3,
+        "fiber": 0.5,
+        "sodium": 300,
+        "aliases": [
+            "sushi"
+        ],
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ramen",
+        "serving": "100 gram",
+        "calories": 90,
+        "protein": 4,
+        "carbs": 13,
+        "fat": 2.5,
+        "sugar": 1,
+        "fiber": 0.8,
+        "sodium": 400,
+        "aliases": [
+            "ramen"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Udon",
+        "serving": "100 gram",
+        "calories": 105,
+        "protein": 3,
+        "carbs": 21,
+        "fat": 0.5,
+        "sugar": 0.5,
+        "fiber": 0.8,
+        "sodium": 120,
+        "aliases": [
+            "udon"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Tempura",
+        "serving": "100 gram",
+        "calories": 200,
+        "protein": 8,
+        "carbs": 20,
+        "fat": 10,
+        "sugar": 1,
+        "fiber": 1,
+        "sodium": 300,
+        "aliases": [
+            "tempura"
+        ],
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Chicken Nugget",
+        "serving": "100 gram",
+        "calories": 296,
+        "protein": 15,
+        "carbs": 16,
+        "fat": 19,
+        "sugar": 1,
+        "fiber": 1,
+        "sodium": 600,
+        "aliases": [
+            "chickennugget"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Chicken Katsu",
+        "serving": "100 gram",
+        "calories": 250,
+        "protein": 20,
+        "carbs": 15,
+        "fat": 12,
+        "sugar": 1,
+        "fiber": 1,
+        "sodium": 400,
+        "aliases": [
+            "chickenkatsu"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Beef Steak",
+        "serving": "100 gram",
+        "calories": 250,
+        "protein": 26,
+        "carbs": 0,
+        "fat": 16,
+        "sugar": 0,
+        "fiber": 0,
+        "sodium": 75,
+        "aliases": [
+            "beefsteak"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Pizza",
+        "serving": "100 gram",
+        "calories": 266,
+        "protein": 11,
+        "carbs": 33,
+        "fat": 10,
+        "sugar": 3.6,
+        "fiber": 2.3,
+        "sodium": 600,
+        "aliases": [
+            "pizza"
+        ],
+        "category": "Camilan & Roti",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Cheeseburger",
+        "serving": "100 gram",
+        "calories": 300,
+        "protein": 17,
+        "carbs": 30,
+        "fat": 13,
+        "sugar": 6,
+        "fiber": 1.5,
+        "sodium": 600,
+        "aliases": [
+            "cheeseburger"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Hot Dog",
+        "serving": "100 gram",
+        "calories": 290,
+        "protein": 10,
+        "carbs": 24,
+        "fat": 18,
+        "sugar": 4,
+        "fiber": 1,
+        "sodium": 700,
+        "aliases": [
+            "hotdog"
+        ],
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "French Fries",
+        "serving": "100 gram",
+        "calories": 312,
+        "protein": 3.4,
+        "carbs": 41,
+        "fat": 15,
+        "sugar": 0.3,
+        "fiber": 3.8,
+        "sodium": 210,
+        "aliases": [
+            "frenchfries"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Pancake",
+        "serving": "100 gram",
+        "calories": 227,
+        "protein": 6,
+        "carbs": 28,
+        "fat": 10,
+        "sugar": 8,
+        "fiber": 1,
+        "sodium": 400,
+        "aliases": [
+            "pancake"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Waffle",
+        "serving": "100 gram",
+        "calories": 291,
+        "protein": 7.9,
+        "carbs": 33,
+        "fat": 14,
+        "sugar": 10,
+        "fiber": 1.5,
+        "sodium": 400,
+        "aliases": [
+            "waffle"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Donat",
+        "serving": "100 gram",
+        "calories": 400,
+        "protein": 6,
+        "carbs": 45,
+        "fat": 22,
+        "sugar": 20,
+        "fiber": 1.5,
+        "sodium": 300,
+        "aliases": [
+            "donat"
+        ],
+        "category": "Camilan & Roti",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Croissant",
+        "serving": "100 gram",
+        "calories": 406,
+        "protein": 8,
+        "carbs": 46,
+        "fat": 21,
+        "sugar": 11,
+        "fiber": 2.6,
+        "sodium": 400,
+        "aliases": [
+            "croissant"
+        ],
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Fish and Chips",
+        "serving": "100 gram",
+        "calories": 230,
+        "protein": 11,
+        "carbs": 25,
+        "fat": 10,
+        "sugar": 1,
+        "fiber": 2,
+        "sodium": 400,
+        "aliases": [
+            "fishandchips"
+        ],
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Bayam",
+        "serving": "100 gram",
+        "calories": 23,
+        "protein": 3,
+        "carbs": 3.8,
+        "fat": 0.3,
+        "sugar": 0.4,
+        "fiber": 2.4,
+        "sodium": 79,
+        "aliases": [
+            "bayam"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Kangkung",
+        "serving": "100 gram",
+        "calories": 28,
+        "protein": 2.6,
+        "carbs": 4.5,
+        "fat": 0.3,
+        "sugar": 0.4,
+        "fiber": 2,
+        "sodium": 45,
+        "aliases": [
+            "kangkung"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Kembang Kol",
+        "serving": "100 gram",
+        "calories": 25,
+        "protein": 1.9,
+        "carbs": 5,
+        "fat": 0.3,
+        "sugar": 1.9,
+        "fiber": 2,
+        "sodium": 30,
+        "aliases": [
+            "kembangkol"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Jagung",
+        "serving": "100 gram",
+        "calories": 96,
+        "protein": 3.4,
+        "carbs": 21,
+        "fat": 1.5,
+        "sugar": 4.5,
+        "fiber": 2.4,
+        "sodium": 15,
+        "aliases": [
+            "jagung"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Buncis",
+        "serving": "100 gram",
+        "calories": 35,
+        "protein": 1.9,
+        "carbs": 7.9,
+        "fat": 0.3,
+        "sugar": 3.3,
+        "fiber": 3.2,
+        "sodium": 4,
+        "aliases": [
+            "buncis"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Kubis",
+        "serving": "100 gram",
+        "calories": 25,
+        "protein": 1.3,
+        "carbs": 5.8,
+        "fat": 0.1,
+        "sugar": 3.2,
+        "fiber": 2.5,
+        "sodium": 18,
+        "aliases": [
+            "kubis"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Terong",
+        "serving": "100 gram",
+        "calories": 25,
+        "protein": 1,
+        "carbs": 6,
+        "fat": 0.2,
+        "sugar": 3.5,
+        "fiber": 3,
+        "sodium": 2,
+        "aliases": [
+            "terong"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Labu Siam",
+        "serving": "100 gram",
+        "calories": 19,
+        "protein": 0.8,
+        "carbs": 4.5,
+        "fat": 0.1,
+        "sugar": 1.7,
+        "fiber": 1.7,
+        "sodium": 2,
+        "aliases": [
+            "labusiam"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Selada",
+        "serving": "100 gram",
+        "calories": 15,
+        "protein": 1.4,
+        "carbs": 2.9,
+        "fat": 0.2,
+        "sugar": 0.8,
+        "fiber": 1.3,
+        "sodium": 28,
+        "aliases": [
+            "selada"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Paprika",
+        "serving": "100 gram",
+        "calories": 31,
+        "protein": 1,
+        "carbs": 6,
+        "fat": 0.3,
+        "sugar": 4.2,
+        "fiber": 2.1,
+        "sodium": 4,
+        "aliases": [
+            "paprika"
+        ],
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Jeruk",
+        "serving": "100 gram",
+        "calories": 47,
+        "protein": 0.9,
+        "carbs": 11.8,
+        "fat": 0.1,
+        "sugar": 9.4,
+        "fiber": 2.4,
+        "sodium": 0,
+        "aliases": [
+            "jeruk"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Stroberi",
+        "serving": "100 gram",
+        "calories": 32,
+        "protein": 0.7,
+        "carbs": 7.7,
+        "fat": 0.3,
+        "sugar": 4.9,
+        "fiber": 2,
+        "sodium": 1,
+        "aliases": [
+            "stroberi"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Semangka",
+        "serving": "100 gram",
+        "calories": 30,
+        "protein": 0.6,
+        "carbs": 7.6,
+        "fat": 0.2,
+        "sugar": 6.2,
+        "fiber": 0.4,
+        "sodium": 1,
+        "aliases": [
+            "semangka"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Pepaya",
+        "serving": "100 gram",
+        "calories": 43,
+        "protein": 0.5,
+        "carbs": 10.8,
+        "fat": 0.3,
+        "sugar": 7.8,
+        "fiber": 1.7,
+        "sodium": 8,
+        "aliases": [
+            "pepaya"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Nanas",
+        "serving": "100 gram",
+        "calories": 50,
+        "protein": 0.5,
+        "carbs": 13.1,
+        "fat": 0.1,
+        "sugar": 9.9,
+        "fiber": 1.4,
+        "sodium": 1,
+        "aliases": [
+            "nanas"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Anggur",
+        "serving": "100 gram",
+        "calories": 69,
+        "protein": 0.7,
+        "carbs": 18.1,
+        "fat": 0.2,
+        "sugar": 15.5,
+        "fiber": 0.9,
+        "sodium": 2,
+        "aliases": [
+            "anggur"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Pir",
+        "serving": "100 gram",
+        "calories": 57,
+        "protein": 0.4,
+        "carbs": 15.2,
+        "fat": 0.1,
+        "sugar": 9.8,
+        "fiber": 3.1,
+        "sodium": 1,
+        "aliases": [
+            "pir"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Kiwi",
+        "serving": "100 gram",
+        "calories": 61,
+        "protein": 1.1,
+        "carbs": 14.7,
+        "fat": 0.5,
+        "sugar": 9,
+        "fiber": 3,
+        "sodium": 3,
+        "aliases": [
+            "kiwi"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Jambu Biji",
+        "serving": "100 gram",
+        "calories": 68,
+        "protein": 2.6,
+        "carbs": 14.3,
+        "fat": 1,
+        "sugar": 8.9,
+        "fiber": 5.4,
+        "sodium": 2,
+        "aliases": [
+            "jambubiji"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Buah Naga",
+        "serving": "100 gram",
+        "calories": 57,
+        "protein": 1.2,
+        "carbs": 13,
+        "fat": 0,
+        "sugar": 8,
+        "fiber": 3.1,
+        "sodium": 1,
+        "aliases": [
+            "buahnaga"
+        ],
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Nasi Merah",
+        "aliases": [
+            "nasimerah",
+            "redrice",
+            "brownrice",
+            "berasmerah"
+        ],
+        "serving": "100 gram",
+        "calories": 110,
+        "protein": 2.6,
+        "carbs": 23.0,
+        "fat": 0.9,
+        "sugar": 0.4,
+        "fiber": 1.8,
+        "sodium": 5,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Nasi Liwet",
+        "aliases": [
+            "nasiliwet",
+            "liwet"
+        ],
+        "serving": "100 gram",
+        "calories": 145,
+        "protein": 3.2,
+        "carbs": 26.5,
+        "fat": 2.8,
+        "sugar": 0.2,
+        "fiber": 0.6,
+        "sodium": 180,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Nasi Jagung",
+        "aliases": [
+            "nasijagung"
+        ],
+        "serving": "100 gram",
+        "calories": 120,
+        "protein": 2.8,
+        "carbs": 25.0,
+        "fat": 0.8,
+        "sugar": 0.5,
+        "fiber": 2.1,
+        "sodium": 4,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Mie Ayam",
+        "aliases": [
+            "mieayam",
+            "bakmieayam",
+            "bakmi"
+        ],
+        "serving": "100 gram",
+        "calories": 175,
+        "protein": 7.2,
+        "carbs": 23.0,
+        "fat": 6.0,
+        "sugar": 1.8,
+        "fiber": 1.2,
+        "sodium": 380,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Bihun Goreng",
+        "aliases": [
+            "bihungoreng",
+            "bihun"
+        ],
+        "serving": "100 gram",
+        "calories": 160,
+        "protein": 3.5,
+        "carbs": 26.0,
+        "fat": 4.8,
+        "sugar": 1.5,
+        "fiber": 1.0,
+        "sodium": 320,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Kwetiau Goreng",
+        "aliases": [
+            "kwetiaugoreng",
+            "kwetiau"
+        ],
+        "serving": "100 gram",
+        "calories": 185,
+        "protein": 4.8,
+        "carbs": 25.5,
+        "fat": 7.2,
+        "sugar": 1.6,
+        "fiber": 1.1,
+        "sodium": 410,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Roti Gandum Utuh",
+        "aliases": [
+            "rotigandum",
+            "wholewheatbread",
+            "rotigandumutuh"
+        ],
+        "serving": "100 gram",
+        "calories": 247,
+        "protein": 12.0,
+        "carbs": 41.0,
+        "fat": 3.4,
+        "sugar": 4.3,
+        "fiber": 6.0,
+        "sodium": 400,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Roti Tawar Putih",
+        "aliases": [
+            "rotitawar",
+            "whitebread",
+            "roti"
+        ],
+        "serving": "100 gram",
+        "calories": 265,
+        "protein": 9.0,
+        "carbs": 49.0,
+        "fat": 3.2,
+        "sugar": 5.0,
+        "fiber": 2.7,
+        "sodium": 490,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Oatmeal Rebus",
+        "aliases": [
+            "oatmeal",
+            "havermut",
+            "oats",
+            "buburoat"
+        ],
+        "serving": "100 gram",
+        "calories": 68,
+        "protein": 2.5,
+        "carbs": 12.0,
+        "fat": 1.4,
+        "sugar": 0.5,
+        "fiber": 1.7,
+        "sodium": 49,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Quinoa Rebus",
+        "aliases": [
+            "quinoa"
+        ],
+        "serving": "100 gram",
+        "calories": 120,
+        "protein": 4.4,
+        "carbs": 21.3,
+        "fat": 1.9,
+        "sugar": 0.9,
+        "fiber": 2.8,
+        "sodium": 7,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ubi Cilembu Panggang",
+        "aliases": [
+            "ubicilembu",
+            "ubipanggang"
+        ],
+        "serving": "100 gram",
+        "calories": 135,
+        "protein": 1.8,
+        "carbs": 31.5,
+        "fat": 0.2,
+        "sugar": 9.5,
+        "fiber": 3.0,
+        "sodium": 45,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Kentang Rebus",
+        "aliases": [
+            "kentangrebus",
+            "boiledpotato",
+            "kentang"
+        ],
+        "serving": "100 gram",
+        "calories": 87,
+        "protein": 1.9,
+        "carbs": 20.0,
+        "fat": 0.1,
+        "sugar": 0.9,
+        "fiber": 1.8,
+        "sodium": 6,
+        "category": "Karbohidrat & Nasi",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Dada Ayam Rebus",
+        "aliases": [
+            "dadaayam",
+            "dadaayamrebus",
+            "chickenbreast",
+            "ayamrebus"
+        ],
+        "serving": "100 gram",
+        "calories": 165,
+        "protein": 31.0,
+        "carbs": 0.0,
+        "fat": 3.6,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 74,
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Dada Ayam Panggang",
+        "aliases": [
+            "dadaayampanggang",
+            "grilledchickenbreast"
+        ],
+        "serving": "100 gram",
+        "calories": 180,
+        "protein": 29.5,
+        "carbs": 0.5,
+        "fat": 6.0,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 120,
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ayam Goreng Lengkuas",
+        "aliases": [
+            "ayamgoreng",
+            "ayamgorenglengkuas"
+        ],
+        "serving": "100 gram",
+        "calories": 260,
+        "protein": 24.0,
+        "carbs": 3.0,
+        "fat": 17.0,
+        "sugar": 0.5,
+        "fiber": 0.2,
+        "sodium": 390,
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ayam Pop",
+        "aliases": [
+            "ayampop"
+        ],
+        "serving": "100 gram",
+        "calories": 195,
+        "protein": 23.0,
+        "carbs": 1.5,
+        "fat": 11.0,
+        "sugar": 0.2,
+        "fiber": 0.1,
+        "sodium": 320,
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ayam Suwir Balado",
+        "aliases": [
+            "ayamsuwir",
+            "ayambalado",
+            "suwirbalado"
+        ],
+        "serving": "100 gram",
+        "calories": 185,
+        "protein": 22.0,
+        "carbs": 4.5,
+        "fat": 9.0,
+        "sugar": 2.0,
+        "fiber": 0.8,
+        "sodium": 420,
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Opor Ayam",
+        "aliases": [
+            "oporayam",
+            "opor"
+        ],
+        "serving": "100 gram",
+        "calories": 170,
+        "protein": 14.5,
+        "carbs": 4.0,
+        "fat": 11.0,
+        "sugar": 1.2,
+        "fiber": 0.5,
+        "sodium": 360,
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Gulai Ayam",
+        "aliases": [
+            "gulaiayam",
+            "gulai"
+        ],
+        "serving": "100 gram",
+        "calories": 180,
+        "protein": 15.0,
+        "carbs": 4.2,
+        "fat": 12.0,
+        "sugar": 1.0,
+        "fiber": 0.6,
+        "sodium": 380,
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Sate Kambing",
+        "aliases": [
+            "satekambing"
+        ],
+        "serving": "100 gram",
+        "calories": 215,
+        "protein": 21.0,
+        "carbs": 7.0,
+        "fat": 11.5,
+        "sugar": 5.0,
+        "fiber": 0.4,
+        "sodium": 350,
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Tongseng Sapi",
+        "aliases": [
+            "tongseng",
+            "tongsengsapi"
+        ],
+        "serving": "100 gram",
+        "calories": 165,
+        "protein": 14.0,
+        "carbs": 5.5,
+        "fat": 10.0,
+        "sugar": 3.0,
+        "fiber": 0.8,
+        "sodium": 410,
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Semur Daging Sapi",
+        "aliases": [
+            "semurdaging",
+            "semur"
+        ],
+        "serving": "100 gram",
+        "calories": 190,
+        "protein": 18.0,
+        "carbs": 8.0,
+        "fat": 9.5,
+        "sugar": 6.0,
+        "fiber": 0.4,
+        "sodium": 420,
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Dendeng Balado",
+        "aliases": [
+            "dendengbalado",
+            "dendeng"
+        ],
+        "serving": "100 gram",
+        "calories": 275,
+        "protein": 28.0,
+        "carbs": 6.0,
+        "fat": 15.5,
+        "sugar": 3.0,
+        "fiber": 0.7,
+        "sodium": 580,
+        "category": "Daging & Unggas",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Telur Dadar",
+        "aliases": [
+            "telurdadar",
+            "omlet",
+            "omelet"
+        ],
+        "serving": "100 gram",
+        "calories": 190,
+        "protein": 11.5,
+        "carbs": 2.0,
+        "fat": 15.0,
+        "sugar": 0.5,
+        "fiber": 0.1,
+        "sodium": 310,
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Telur Ceplok",
+        "aliases": [
+            "telurceplok",
+            "telurmatasapi",
+            "friedegg"
+        ],
+        "serving": "100 gram",
+        "calories": 195,
+        "protein": 13.0,
+        "carbs": 0.8,
+        "fat": 15.2,
+        "sugar": 0.3,
+        "fiber": 0.0,
+        "sodium": 210,
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Telur Balado",
+        "aliases": [
+            "telurbalado"
+        ],
+        "serving": "100 gram",
+        "calories": 160,
+        "protein": 10.5,
+        "carbs": 5.0,
+        "fat": 11.0,
+        "sugar": 2.5,
+        "fiber": 0.6,
+        "sodium": 340,
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ikan Salmon Panggang",
+        "aliases": [
+            "salmon",
+            "salmongrill",
+            "ikansalmon"
+        ],
+        "serving": "100 gram",
+        "calories": 206,
+        "protein": 22.0,
+        "carbs": 0.0,
+        "fat": 12.3,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 60,
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ikan Tuna Panggang",
+        "aliases": [
+            "tuna",
+            "ikantuna",
+            "tunapanggang"
+        ],
+        "serving": "100 gram",
+        "calories": 132,
+        "protein": 28.0,
+        "carbs": 0.0,
+        "fat": 1.3,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 47,
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ikan Tongkol Balado",
+        "aliases": [
+            "tongkolbalado",
+            "ikantongkol"
+        ],
+        "serving": "100 gram",
+        "calories": 165,
+        "protein": 22.5,
+        "carbs": 4.0,
+        "fat": 6.5,
+        "sugar": 1.8,
+        "fiber": 0.5,
+        "sodium": 380,
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Gurame Asam Manis",
+        "aliases": [
+            "gurameasammanis",
+            "ikangurame"
+        ],
+        "serving": "100 gram",
+        "calories": 175,
+        "protein": 16.0,
+        "carbs": 12.0,
+        "fat": 7.0,
+        "sugar": 7.5,
+        "fiber": 0.6,
+        "sodium": 320,
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Cumi Goreng Tepung",
+        "aliases": [
+            "cumigorengtepung",
+            "calamari",
+            "cumigoreng"
+        ],
+        "serving": "100 gram",
+        "calories": 220,
+        "protein": 15.0,
+        "carbs": 18.0,
+        "fat": 10.0,
+        "sugar": 0.8,
+        "fiber": 0.5,
+        "sodium": 420,
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Cumi Saus Tiram",
+        "aliases": [
+            "cumisaustiram",
+            "cumi"
+        ],
+        "serving": "100 gram",
+        "calories": 135,
+        "protein": 16.5,
+        "carbs": 7.0,
+        "fat": 4.5,
+        "sugar": 3.5,
+        "fiber": 0.4,
+        "sodium": 480,
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Ikan Kembung Goreng",
+        "aliases": [
+            "ikankembung",
+            "kembunggoreng"
+        ],
+        "serving": "100 gram",
+        "calories": 195,
+        "protein": 21.0,
+        "carbs": 1.0,
+        "fat": 12.0,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 280,
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Tempe Orek",
+        "aliases": [
+            "tempeorek",
+            "orektempe"
+        ],
+        "serving": "100 gram",
+        "calories": 195,
+        "protein": 13.5,
+        "carbs": 16.0,
+        "fat": 9.0,
+        "sugar": 8.5,
+        "fiber": 2.8,
+        "sodium": 310,
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Tempe Bacem",
+        "aliases": [
+            "tempebacem"
+        ],
+        "serving": "100 gram",
+        "calories": 180,
+        "protein": 12.0,
+        "carbs": 18.5,
+        "fat": 7.0,
+        "sugar": 9.0,
+        "fiber": 3.0,
+        "sodium": 280,
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Tahu Bacem",
+        "aliases": [
+            "tahubacem"
+        ],
+        "serving": "100 gram",
+        "calories": 130,
+        "protein": 8.5,
+        "carbs": 12.0,
+        "fat": 5.5,
+        "sugar": 7.0,
+        "fiber": 1.2,
+        "sodium": 260,
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Tahu Isi Goreng",
+        "aliases": [
+            "tahuisi",
+            "tahubakso"
+        ],
+        "serving": "100 gram",
+        "calories": 175,
+        "protein": 8.0,
+        "carbs": 14.0,
+        "fat": 10.0,
+        "sugar": 1.5,
+        "fiber": 1.8,
+        "sodium": 340,
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Edamame Rebus",
+        "aliases": [
+            "edamame",
+            "kedelaiedamame"
+        ],
+        "serving": "100 gram",
+        "calories": 121,
+        "protein": 11.9,
+        "carbs": 8.9,
+        "fat": 5.2,
+        "sugar": 2.2,
+        "fiber": 5.2,
+        "sodium": 6,
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Kacang Almond Panggang",
+        "aliases": [
+            "kacangalmond",
+            "almond"
+        ],
+        "serving": "100 gram",
+        "calories": 579,
+        "protein": 21.0,
+        "carbs": 21.6,
+        "fat": 49.9,
+        "sugar": 4.4,
+        "fiber": 12.5,
+        "sodium": 1,
+        "category": "Camilan & Roti",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Kacang Mete Panggang",
+        "aliases": [
+            "kacangmete",
+            "cashew",
+            "mete"
+        ],
+        "serving": "100 gram",
+        "calories": 553,
+        "protein": 18.2,
+        "carbs": 30.2,
+        "fat": 43.8,
+        "sugar": 5.9,
+        "fiber": 3.3,
+        "sodium": 12,
+        "category": "Camilan & Roti",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Kacang Tanah Sangrai",
+        "aliases": [
+            "kacangtanah",
+            "peanut"
+        ],
+        "serving": "100 gram",
+        "calories": 567,
+        "protein": 25.8,
+        "carbs": 16.1,
+        "fat": 49.2,
+        "sugar": 4.7,
+        "fiber": 8.5,
+        "sodium": 18,
+        "category": "Camilan & Roti",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Selai Kacang",
+        "aliases": [
+            "selaikacang",
+            "peanutbutter"
+        ],
+        "serving": "100 gram",
+        "calories": 588,
+        "protein": 25.0,
+        "carbs": 20.0,
+        "fat": 50.0,
+        "sugar": 9.0,
+        "fiber": 6.0,
+        "sodium": 430,
+        "category": "Camilan & Roti",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Sayur Asem",
+        "aliases": [
+            "sayurasem"
+        ],
+        "serving": "100 gram",
+        "calories": 35,
+        "protein": 1.5,
+        "carbs": 6.5,
+        "fat": 0.6,
+        "sugar": 2.5,
+        "fiber": 1.4,
+        "sodium": 290,
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Sayur Lodeh",
+        "aliases": [
+            "sayurlodeh",
+            "lodeh"
+        ],
+        "serving": "100 gram",
+        "calories": 75,
+        "protein": 2.2,
+        "carbs": 6.8,
+        "fat": 4.5,
+        "sugar": 2.0,
+        "fiber": 1.8,
+        "sodium": 320,
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Sayur Sop Ayam",
+        "aliases": [
+            "sayursop",
+            "sopayam",
+            "supayam"
+        ],
+        "serving": "100 gram",
+        "calories": 55,
+        "protein": 4.5,
+        "carbs": 4.8,
+        "fat": 2.2,
+        "sugar": 1.2,
+        "fiber": 1.1,
+        "sodium": 340,
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Capcay Goreng",
+        "aliases": [
+            "capcay",
+            "capcaygoreng",
+            "capcaykuah"
+        ],
+        "serving": "100 gram",
+        "calories": 68,
+        "protein": 3.2,
+        "carbs": 7.0,
+        "fat": 3.0,
+        "sugar": 2.2,
+        "fiber": 2.0,
+        "sodium": 310,
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Tumis Kangkung Terasi",
+        "aliases": [
+            "tumiskangkung",
+            "kangkungterasi"
+        ],
+        "serving": "100 gram",
+        "calories": 65,
+        "protein": 2.8,
+        "carbs": 4.5,
+        "fat": 4.0,
+        "sugar": 1.0,
+        "fiber": 2.1,
+        "sodium": 360,
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Tumis Tauge Tahu",
+        "aliases": [
+            "tumistauge",
+            "tauge"
+        ],
+        "serving": "100 gram",
+        "calories": 70,
+        "protein": 4.2,
+        "carbs": 5.0,
+        "fat": 3.8,
+        "sugar": 1.4,
+        "fiber": 1.7,
+        "sodium": 280,
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Bakwan Jagung",
+        "aliases": [
+            "bakwanjagung",
+            "perkedeljagung"
+        ],
+        "serving": "100 gram",
+        "calories": 185,
+        "protein": 4.5,
+        "carbs": 22.0,
+        "fat": 9.0,
+        "sugar": 3.5,
+        "fiber": 2.2,
+        "sodium": 320,
+        "category": "Telur, Tahu & Tempe",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Gudeg Nangka",
+        "aliases": [
+            "gudeg",
+            "gudegjogja"
+        ],
+        "serving": "100 gram",
+        "calories": 140,
+        "protein": 2.5,
+        "carbs": 20.0,
+        "fat": 5.8,
+        "sugar": 11.0,
+        "fiber": 2.6,
+        "sodium": 290,
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Tomat Segar",
+        "aliases": [
+            "tomat",
+            "tomato"
+        ],
+        "serving": "100 gram",
+        "calories": 18,
+        "protein": 0.9,
+        "carbs": 3.9,
+        "fat": 0.2,
+        "sugar": 2.6,
+        "fiber": 1.2,
+        "sodium": 5,
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Timun Segar",
+        "aliases": [
+            "timun",
+            "mentimun",
+            "cucumber"
+        ],
+        "serving": "100 gram",
+        "calories": 15,
+        "protein": 0.7,
+        "carbs": 3.6,
+        "fat": 0.1,
+        "sugar": 1.7,
+        "fiber": 0.5,
+        "sodium": 2,
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Jamur Tiram Tumis",
+        "aliases": [
+            "jamurtiram",
+            "jamur"
+        ],
+        "serving": "100 gram",
+        "calories": 50,
+        "protein": 3.0,
+        "carbs": 6.0,
+        "fat": 1.8,
+        "sugar": 1.0,
+        "fiber": 2.3,
+        "sodium": 210,
+        "category": "Sayuran & Sup",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Siomay Bandung",
+        "aliases": [
+            "siomay",
+            "siomaybandung"
+        ],
+        "serving": "100 gram",
+        "calories": 165,
+        "protein": 8.5,
+        "carbs": 16.0,
+        "fat": 7.5,
+        "sugar": 4.5,
+        "fiber": 1.5,
+        "sodium": 390,
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Batagor",
+        "aliases": [
+            "batagor",
+            "batagorbandung"
+        ],
+        "serving": "100 gram",
+        "calories": 230,
+        "protein": 8.0,
+        "carbs": 22.0,
+        "fat": 12.5,
+        "sugar": 4.8,
+        "fiber": 1.2,
+        "sodium": 420,
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Martabak Manis",
+        "aliases": [
+            "martabakmanis",
+            "terangbulan"
+        ],
+        "serving": "100 gram",
+        "calories": 290,
+        "protein": 6.5,
+        "carbs": 42.0,
+        "fat": 11.0,
+        "sugar": 22.0,
+        "fiber": 1.5,
+        "sodium": 280,
+        "category": "Camilan & Roti",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Pisang Goreng",
+        "aliases": [
+            "pisanggoreng"
+        ],
+        "serving": "100 gram",
+        "calories": 210,
+        "protein": 2.0,
+        "carbs": 32.0,
+        "fat": 8.5,
+        "sugar": 14.0,
+        "fiber": 2.1,
+        "sodium": 120,
+        "category": "Camilan & Roti",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Risoles Ragout",
+        "aliases": [
+            "risoles",
+            "risol"
+        ],
+        "serving": "100 gram",
+        "calories": 215,
+        "protein": 6.0,
+        "carbs": 23.0,
+        "fat": 11.0,
+        "sugar": 2.5,
+        "fiber": 1.0,
+        "sodium": 340,
+        "category": "Camilan & Roti",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Lemper Ayam",
+        "aliases": [
+            "lemper",
+            "lemperayam"
+        ],
+        "serving": "100 gram",
+        "calories": 175,
+        "protein": 5.5,
+        "carbs": 26.0,
+        "fat": 5.8,
+        "sugar": 1.8,
+        "fiber": 0.8,
+        "sodium": 260,
+        "category": "Camilan & Roti",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Cireng",
+        "aliases": [
+            "cireng"
+        ],
+        "serving": "100 gram",
+        "calories": 220,
+        "protein": 1.2,
+        "carbs": 38.0,
+        "fat": 7.2,
+        "sugar": 0.5,
+        "fiber": 0.5,
+        "sodium": 350,
+        "category": "Camilan & Roti",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Otak-Otak Ikan",
+        "aliases": [
+            "otakotak",
+            "otakotakikan"
+        ],
+        "serving": "100 gram",
+        "calories": 140,
+        "protein": 10.5,
+        "carbs": 15.0,
+        "fat": 4.2,
+        "sugar": 2.0,
+        "fiber": 0.6,
+        "sodium": 360,
+        "category": "Ikan & Seafood",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Kopi Hitam",
+        "aliases": [
+            "kopihitam",
+            "americano",
+            "blackcoffee",
+            "espresso"
+        ],
+        "serving": "100 ml",
+        "calories": 2,
+        "protein": 0.2,
+        "carbs": 0.3,
+        "fat": 0.0,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 2,
+        "category": "Kopi & Kafein",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Air Kelapa Murni",
+        "aliases": [
+            "airkelapa",
+            "coconutwater",
+            "kelapamuda"
+        ],
+        "serving": "100 ml",
+        "calories": 19,
+        "protein": 0.7,
+        "carbs": 3.7,
+        "fat": 0.2,
+        "sugar": 2.6,
+        "fiber": 1.1,
+        "sodium": 105,
+        "category": "Air & Hidrasi",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Teh Hijau Tawar",
+        "aliases": [
+            "tehhijau",
+            "greentea"
+        ],
+        "serving": "100 ml",
+        "calories": 1,
+        "protein": 0.1,
+        "carbs": 0.2,
+        "fat": 0.0,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 1,
+        "category": "Teh & Herbal",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Jus Alpukat",
+        "aliases": [
+            "jusalpukat"
+        ],
+        "serving": "100 ml",
+        "calories": 95,
+        "protein": 1.8,
+        "carbs": 12.0,
+        "fat": 4.8,
+        "sugar": 9.5,
+        "fiber": 2.2,
+        "sodium": 35,
+        "category": "Jus Buah Segar",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Jus Mangga",
+        "aliases": [
+            "jusmangga"
+        ],
+        "serving": "100 ml",
+        "calories": 55,
+        "protein": 0.5,
+        "carbs": 13.5,
+        "fat": 0.2,
+        "sugar": 12.0,
+        "fiber": 0.8,
+        "sodium": 5,
+        "category": "Jus Buah Segar",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Jus Jeruk Murni",
+        "aliases": [
+            "jusjeruk",
+            "orangejuice"
+        ],
+        "serving": "100 ml",
+        "calories": 45,
+        "protein": 0.7,
+        "carbs": 10.4,
+        "fat": 0.2,
+        "sugar": 8.4,
+        "fiber": 0.4,
+        "sodium": 1,
+        "category": "Jus Buah Segar",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Boba Milk Tea",
+        "aliases": [
+            "bobamilktea",
+            "boba",
+            "bubbletea"
+        ],
+        "serving": "100 ml",
+        "calories": 110,
+        "protein": 1.5,
+        "carbs": 21.0,
+        "fat": 2.5,
+        "sugar": 18.0,
+        "fiber": 0.2,
+        "sodium": 45,
+        "category": "Minuman Tradisional & Manis",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Matcha Latte",
+        "aliases": [
+            "matchalatte",
+            "matcha"
+        ],
+        "serving": "100 ml",
+        "calories": 70,
+        "protein": 2.8,
+        "carbs": 9.5,
+        "fat": 2.2,
+        "sugar": 8.0,
+        "fiber": 0.5,
+        "sodium": 50,
+        "category": "Teh & Herbal",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Es Cendol",
+        "aliases": [
+            "escendol",
+            "cendol",
+            "dawet"
+        ],
+        "serving": "100 ml",
+        "calories": 115,
+        "protein": 1.0,
+        "carbs": 20.5,
+        "fat": 3.4,
+        "sugar": 16.0,
+        "fiber": 0.8,
+        "sodium": 60,
+        "category": "Minuman Tradisional & Manis",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Susu Sapi Segar",
+        "aliases": [
+            "susu",
+            "susufullcream",
+            "freshmilk",
+            "milk"
+        ],
+        "serving": "100 ml",
+        "calories": 64,
+        "protein": 3.3,
+        "carbs": 4.8,
+        "fat": 3.6,
+        "sugar": 4.8,
+        "fiber": 0.0,
+        "sodium": 44,
+        "category": "Susu & Protein",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Susu Low Fat",
+        "aliases": [
+            "susulowfat",
+            "lowfatmilk"
+        ],
+        "serving": "100 ml",
+        "calories": 43,
+        "protein": 3.4,
+        "carbs": 4.9,
+        "fat": 1.0,
+        "sugar": 4.9,
+        "fiber": 0.0,
+        "sodium": 47,
+        "category": "Susu & Protein",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Susu Kedelai",
+        "aliases": [
+            "susukedelai",
+            "soymilk"
+        ],
+        "serving": "100 ml",
+        "calories": 45,
+        "protein": 3.3,
+        "carbs": 3.5,
+        "fat": 2.0,
+        "sugar": 1.5,
+        "fiber": 0.5,
+        "sodium": 40,
+        "category": "Susu & Protein",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Susu Almond",
+        "aliases": [
+            "susualmond",
+            "almondmilk"
+        ],
+        "serving": "100 ml",
+        "calories": 15,
+        "protein": 0.6,
+        "carbs": 0.3,
+        "fat": 1.2,
+        "sugar": 0.0,
+        "fiber": 0.2,
+        "sodium": 65,
+        "category": "Susu & Protein",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Greek Yogurt",
+        "aliases": [
+            "greekyogurt",
+            "yogurt",
+            "yoghurt"
+        ],
+        "serving": "100 gram",
+        "calories": 97,
+        "protein": 10.0,
+        "carbs": 3.6,
+        "fat": 5.0,
+        "sugar": 3.6,
+        "fiber": 0.0,
+        "sodium": 36,
+        "category": "Susu & Protein",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Whey Protein Shake",
+        "aliases": [
+            "wheyprotein",
+            "proteinshake"
+        ],
+        "serving": "100 ml",
+        "calories": 55,
+        "protein": 11.5,
+        "carbs": 1.0,
+        "fat": 0.5,
+        "sugar": 0.5,
+        "fiber": 0.0,
+        "sodium": 45,
+        "category": "Susu & Protein",
+        "item_type": "drink",
+        "unit": "ml"
+    },
+    {
+        "name": "Durian",
+        "aliases": [
+            "durian",
+            "duren"
+        ],
+        "serving": "100 gram",
+        "calories": 147,
+        "protein": 1.5,
+        "carbs": 27.1,
+        "fat": 5.3,
+        "sugar": 19.9,
+        "fiber": 3.8,
+        "sodium": 2,
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Melon",
+        "aliases": [
+            "melon",
+            "honeydew"
+        ],
+        "serving": "100 gram",
+        "calories": 36,
+        "protein": 0.5,
+        "carbs": 9.1,
+        "fat": 0.1,
+        "sugar": 8.1,
+        "fiber": 0.8,
+        "sodium": 18,
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Salak",
+        "aliases": [
+            "salak",
+            "snakefruit"
+        ],
+        "serving": "100 gram",
+        "calories": 82,
+        "protein": 0.8,
+        "carbs": 20.9,
+        "fat": 0.4,
+        "sugar": 15.0,
+        "fiber": 2.4,
+        "sodium": 3,
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Manggis",
+        "aliases": [
+            "manggis",
+            "mangosteen"
+        ],
+        "serving": "100 gram",
+        "calories": 73,
+        "protein": 0.6,
+        "carbs": 17.9,
+        "fat": 0.6,
+        "sugar": 15.2,
+        "fiber": 1.8,
+        "sodium": 7,
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Kelengkeng",
+        "aliases": [
+            "kelengkeng",
+            "longan"
+        ],
+        "serving": "100 gram",
+        "calories": 60,
+        "protein": 1.3,
+        "carbs": 15.1,
+        "fat": 0.1,
+        "sugar": 13.8,
+        "fiber": 1.1,
+        "sodium": 0,
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Rambutan",
+        "aliases": [
+            "rambutan"
+        ],
+        "serving": "100 gram",
+        "calories": 75,
+        "protein": 0.9,
+        "carbs": 19.0,
+        "fat": 0.2,
+        "sugar": 15.5,
+        "fiber": 1.4,
+        "sodium": 11,
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Sirsak",
+        "aliases": [
+            "sirsak",
+            "soursop"
+        ],
+        "serving": "100 gram",
+        "calories": 66,
+        "protein": 1.0,
+        "carbs": 16.8,
+        "fat": 0.3,
+        "sugar": 13.5,
+        "fiber": 3.3,
+        "sodium": 14,
+        "category": "Buah-Buahan",
+        "item_type": "food",
+        "unit": "gram"
+    },
+    {
+        "name": "Air Putih / Mineral",
+        "aliases": [
+            "airputih",
+            "airmineral",
+            "water",
+            "air"
+        ],
+        "serving": "100 ml",
+        "calories": 0.0,
+        "protein": 0.0,
+        "carbs": 0.0,
+        "fat": 0.0,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 2.0,
+        "item_type": "drink",
+        "category": "Air & Hidrasi",
+        "unit": "ml"
+    },
+    {
+        "name": "Teh Tawar",
+        "aliases": [
+            "tehtawar",
+            "estehtawar",
+            "tehtawarhangat",
+            "unsweetenedtea"
+        ],
+        "serving": "100 ml",
+        "calories": 1.0,
+        "protein": 0.1,
+        "carbs": 0.2,
+        "fat": 0.0,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 1.0,
+        "item_type": "drink",
+        "category": "Teh & Herbal",
+        "unit": "ml"
+    },
+    {
+        "name": "Kopi Tubruk Manis",
+        "aliases": [
+            "kopitubruk",
+            "kopihitammanis"
+        ],
+        "serving": "100 ml",
+        "calories": 60.0,
+        "protein": 1.0,
+        "carbs": 14.0,
+        "fat": 0.2,
+        "sugar": 12.0,
+        "fiber": 0.0,
+        "sodium": 8.0,
+        "item_type": "drink",
+        "category": "Kopi & Kafein",
+        "unit": "ml"
+    },
+    {
+        "name": "Cappuccino",
+        "aliases": [
+            "cappuccino",
+            "kapucino"
+        ],
+        "serving": "100 ml",
+        "calories": 75.0,
+        "protein": 4.0,
+        "carbs": 6.0,
+        "fat": 4.0,
+        "sugar": 5.5,
+        "fiber": 0.0,
+        "sodium": 45.0,
+        "item_type": "drink",
+        "category": "Kopi & Kafein",
+        "unit": "ml"
+    },
+    {
+        "name": "Caffe Latte",
+        "aliases": [
+            "caffelatte",
+            "latte"
+        ],
+        "serving": "100 ml",
+        "calories": 85.0,
+        "protein": 4.2,
+        "carbs": 7.0,
+        "fat": 4.5,
+        "sugar": 6.5,
+        "fiber": 0.0,
+        "sodium": 48.0,
+        "item_type": "drink",
+        "category": "Kopi & Kafein",
+        "unit": "ml"
+    },
+    {
+        "name": "Caramel Macchiato",
+        "aliases": [
+            "caramelmacchiato"
+        ],
+        "serving": "100 ml",
+        "calories": 130.0,
+        "protein": 3.5,
+        "carbs": 20.0,
+        "fat": 4.0,
+        "sugar": 18.0,
+        "fiber": 0.0,
+        "sodium": 60.0,
+        "item_type": "drink",
+        "category": "Kopi & Kafein",
+        "unit": "ml"
+    },
+    {
+        "name": "Teh Tarik",
+        "aliases": [
+            "tehtarik"
+        ],
+        "serving": "100 ml",
+        "calories": 90.0,
+        "protein": 2.0,
+        "carbs": 14.5,
+        "fat": 2.8,
+        "sugar": 13.0,
+        "fiber": 0.0,
+        "sodium": 40.0,
+        "item_type": "drink",
+        "category": "Teh & Herbal",
+        "unit": "ml"
+    },
+    {
+        "name": "Lemon Tea",
+        "aliases": [
+            "lemontea",
+            "estehlemon"
+        ],
+        "serving": "100 ml",
+        "calories": 42.0,
+        "protein": 0.2,
+        "carbs": 10.5,
+        "fat": 0.1,
+        "sugar": 9.8,
+        "fiber": 0.1,
+        "sodium": 5.0,
+        "item_type": "drink",
+        "category": "Teh & Herbal",
+        "unit": "ml"
+    },
+    {
+        "name": "Thai Tea",
+        "aliases": [
+            "thaitea",
+            "thaimilktea"
+        ],
+        "serving": "100 ml",
+        "calories": 115.0,
+        "protein": 2.5,
+        "carbs": 19.5,
+        "fat": 3.2,
+        "sugar": 17.0,
+        "fiber": 0.2,
+        "sodium": 50.0,
+        "item_type": "drink",
+        "category": "Teh & Herbal",
+        "unit": "ml"
+    },
+    {
+        "name": "Es Teler",
+        "aliases": [
+            "esteler"
+        ],
+        "serving": "100 ml",
+        "calories": 125.0,
+        "protein": 1.5,
+        "carbs": 22.0,
+        "fat": 3.8,
+        "sugar": 18.0,
+        "fiber": 1.2,
+        "sodium": 40.0,
+        "item_type": "drink",
+        "category": "Minuman Tradisional & Manis",
+        "unit": "ml"
+    },
+    {
+        "name": "Es Campur",
+        "aliases": [
+            "escampur"
+        ],
+        "serving": "100 ml",
+        "calories": 105.0,
+        "protein": 1.2,
+        "carbs": 21.0,
+        "fat": 2.0,
+        "sugar": 17.5,
+        "fiber": 0.8,
+        "sodium": 35.0,
+        "item_type": "drink",
+        "category": "Minuman Tradisional & Manis",
+        "unit": "ml"
+    },
+    {
+        "name": "Es Kelapa Muda",
+        "aliases": [
+            "eskelapamuda",
+            "eskelapa"
+        ],
+        "serving": "100 ml",
+        "calories": 45.0,
+        "protein": 0.6,
+        "carbs": 10.5,
+        "fat": 0.2,
+        "sugar": 9.0,
+        "fiber": 0.8,
+        "sodium": 70.0,
+        "item_type": "drink",
+        "category": "Minuman Tradisional & Manis",
+        "unit": "ml"
+    },
+    {
+        "name": "Wedang Jahe",
+        "aliases": [
+            "wedangjahe",
+            "jahehangat"
+        ],
+        "serving": "100 ml",
+        "calories": 45.0,
+        "protein": 0.3,
+        "carbs": 11.0,
+        "fat": 0.1,
+        "sugar": 10.0,
+        "fiber": 0.2,
+        "sodium": 10.0,
+        "item_type": "drink",
+        "category": "Minuman Tradisional & Manis",
+        "unit": "ml"
+    },
+    {
+        "name": "Bandrek",
+        "aliases": [
+            "bandrek"
+        ],
+        "serving": "100 ml",
+        "calories": 65.0,
+        "protein": 0.8,
+        "carbs": 15.0,
+        "fat": 0.5,
+        "sugar": 13.0,
+        "fiber": 0.4,
+        "sodium": 25.0,
+        "item_type": "drink",
+        "category": "Minuman Tradisional & Manis",
+        "unit": "ml"
+    },
+    {
+        "name": "Bajigur",
+        "aliases": [
+            "bajigur"
+        ],
+        "serving": "100 ml",
+        "calories": 95.0,
+        "protein": 1.2,
+        "carbs": 16.0,
+        "fat": 3.2,
+        "sugar": 14.0,
+        "fiber": 0.5,
+        "sodium": 45.0,
+        "item_type": "drink",
+        "category": "Minuman Tradisional & Manis",
+        "unit": "ml"
+    },
+    {
+        "name": "Liang Teh",
+        "aliases": [
+            "liangteh"
+        ],
+        "serving": "100 ml",
+        "calories": 25.0,
+        "protein": 0.1,
+        "carbs": 6.2,
+        "fat": 0.0,
+        "sugar": 6.0,
+        "fiber": 0.0,
+        "sodium": 5.0,
+        "item_type": "drink",
+        "category": "Teh & Herbal",
+        "unit": "ml"
+    },
+    {
+        "name": "Jus Jambu Biji",
+        "aliases": [
+            "jusjambu",
+            "jusjambubiji"
+        ],
+        "serving": "100 ml",
+        "calories": 48.0,
+        "protein": 0.8,
+        "carbs": 11.5,
+        "fat": 0.2,
+        "sugar": 9.2,
+        "fiber": 2.0,
+        "sodium": 4.0,
+        "item_type": "drink",
+        "category": "Jus Buah Segar",
+        "unit": "ml"
+    },
+    {
+        "name": "Jus Semangka",
+        "aliases": [
+            "jussemangka"
+        ],
+        "serving": "100 ml",
+        "calories": 32.0,
+        "protein": 0.6,
+        "carbs": 7.8,
+        "fat": 0.2,
+        "sugar": 6.2,
+        "fiber": 0.4,
+        "sodium": 2.0,
+        "item_type": "drink",
+        "category": "Jus Buah Segar",
+        "unit": "ml"
+    },
+    {
+        "name": "Jus Tomat",
+        "aliases": [
+            "justomat"
+        ],
+        "serving": "100 ml",
+        "calories": 22.0,
+        "protein": 0.9,
+        "carbs": 4.5,
+        "fat": 0.2,
+        "sugar": 3.0,
+        "fiber": 1.0,
+        "sodium": 12.0,
+        "item_type": "drink",
+        "category": "Jus Buah Segar",
+        "unit": "ml"
+    },
+    {
+        "name": "Jus Sirsak",
+        "aliases": [
+            "jussirsak"
+        ],
+        "serving": "100 ml",
+        "calories": 60.0,
+        "protein": 0.9,
+        "carbs": 14.5,
+        "fat": 0.3,
+        "sugar": 12.0,
+        "fiber": 1.8,
+        "sodium": 8.0,
+        "item_type": "drink",
+        "category": "Jus Buah Segar",
+        "unit": "ml"
+    },
+    {
+        "name": "Jus Buah Naga",
+        "aliases": [
+            "jusbuahnaga"
+        ],
+        "serving": "100 ml",
+        "calories": 52.0,
+        "protein": 1.1,
+        "carbs": 12.0,
+        "fat": 0.3,
+        "sugar": 9.5,
+        "fiber": 1.5,
+        "sodium": 6.0,
+        "item_type": "drink",
+        "category": "Jus Buah Segar",
+        "unit": "ml"
+    },
+    {
+        "name": "Susu Skim",
+        "aliases": [
+            "sususkim",
+            "nonfatmilk",
+            "skimmedmilk"
+        ],
+        "serving": "100 ml",
+        "calories": 35.0,
+        "protein": 3.4,
+        "carbs": 5.0,
+        "fat": 0.1,
+        "sugar": 5.0,
+        "fiber": 0.0,
+        "sodium": 52.0,
+        "item_type": "drink",
+        "category": "Susu & Protein",
+        "unit": "ml"
+    },
+    {
+        "name": "Susu Oat (Oat Milk)",
+        "aliases": [
+            "susuoat",
+            "oatmilk"
+        ],
+        "serving": "100 ml",
+        "calories": 48.0,
+        "protein": 1.2,
+        "carbs": 7.0,
+        "fat": 1.5,
+        "sugar": 4.5,
+        "fiber": 0.8,
+        "sodium": 45.0,
+        "item_type": "drink",
+        "category": "Susu & Protein",
+        "unit": "ml"
+    },
+    {
+        "name": "Yogurt Drink",
+        "aliases": [
+            "yogurtdrink",
+            "susufermentasi"
+        ],
+        "serving": "100 ml",
+        "calories": 70.0,
+        "protein": 2.8,
+        "carbs": 12.5,
+        "fat": 1.2,
+        "sugar": 11.0,
+        "fiber": 0.1,
+        "sodium": 40.0,
+        "item_type": "drink",
+        "category": "Susu & Protein",
+        "unit": "ml"
+    },
+    {
+        "name": "Minuman Isotonik",
+        "aliases": [
+            "minumanisotonik",
+            "pocari",
+            "isotonik"
+        ],
+        "serving": "100 ml",
+        "calories": 25.0,
+        "protein": 0.0,
+        "carbs": 6.2,
+        "fat": 0.0,
+        "sugar": 6.0,
+        "fiber": 0.0,
+        "sodium": 50.0,
+        "item_type": "drink",
+        "category": "Air & Hidrasi",
+        "unit": "ml"
+    },
+    {
+        "name": "Minuman Soda Kola",
+        "aliases": [
+            "soda",
+            "colasoda",
+            "cocacola"
+        ],
+        "serving": "100 ml",
+        "calories": 42.0,
+        "protein": 0.0,
+        "carbs": 10.6,
+        "fat": 0.0,
+        "sugar": 10.6,
+        "fiber": 0.0,
+        "sodium": 4.0,
+        "item_type": "drink",
+        "category": "Air & Hidrasi",
+        "unit": "ml"
+    },
+    {
+        "name": "Minuman Soda Diet",
+        "aliases": [
+            "dietsoda",
+            "dietcoke",
+            "sodadiet"
+        ],
+        "serving": "100 ml",
+        "calories": 0.5,
+        "protein": 0.0,
+        "carbs": 0.1,
+        "fat": 0.0,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 12.0,
+        "item_type": "drink",
+        "category": "Air & Hidrasi",
+        "unit": "ml"
+    },
+    {
+        "name": "Sate Padang",
+        "aliases": [
+            "satepadang",
+            "satekari"
+        ],
+        "serving": "100 gram",
+        "calories": 195.0,
+        "protein": 18.5,
+        "carbs": 8.0,
+        "fat": 10.0,
+        "sugar": 1.5,
+        "fiber": 0.5,
+        "sodium": 480.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Soto Lamongan",
+        "aliases": [
+            "sotolamongan",
+            "sotoayamkoya"
+        ],
+        "serving": "100 gram",
+        "calories": 95.0,
+        "protein": 7.5,
+        "carbs": 5.0,
+        "fat": 5.2,
+        "sugar": 0.8,
+        "fiber": 0.4,
+        "sodium": 420.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Soto Kudus",
+        "aliases": [
+            "sotokudus"
+        ],
+        "serving": "100 gram",
+        "calories": 85.0,
+        "protein": 8.0,
+        "carbs": 4.0,
+        "fat": 4.0,
+        "sugar": 0.5,
+        "fiber": 0.5,
+        "sodium": 390.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Soto Medan",
+        "aliases": [
+            "sotomedan"
+        ],
+        "serving": "100 gram",
+        "calories": 130.0,
+        "protein": 8.5,
+        "carbs": 6.0,
+        "fat": 8.0,
+        "sugar": 1.0,
+        "fiber": 0.6,
+        "sodium": 440.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Soto Mie Bogor",
+        "aliases": [
+            "sotomie",
+            "sotomiebogor"
+        ],
+        "serving": "100 gram",
+        "calories": 125.0,
+        "protein": 6.8,
+        "carbs": 14.5,
+        "fat": 4.8,
+        "sugar": 1.2,
+        "fiber": 0.8,
+        "sodium": 460.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Coto Makassar",
+        "aliases": [
+            "cotomakassar",
+            "coto"
+        ],
+        "serving": "100 gram",
+        "calories": 160.0,
+        "protein": 15.0,
+        "carbs": 4.5,
+        "fat": 9.2,
+        "sugar": 0.6,
+        "fiber": 0.5,
+        "sodium": 490.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Pallubasa",
+        "aliases": [
+            "pallubasa"
+        ],
+        "serving": "100 gram",
+        "calories": 185.0,
+        "protein": 14.0,
+        "carbs": 5.5,
+        "fat": 12.0,
+        "sugar": 0.8,
+        "fiber": 0.8,
+        "sodium": 470.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Sup Konro",
+        "aliases": [
+            "supkonro",
+            "sopkonro",
+            "konro"
+        ],
+        "serving": "100 gram",
+        "calories": 175.0,
+        "protein": 16.5,
+        "carbs": 4.0,
+        "fat": 10.5,
+        "sugar": 0.5,
+        "fiber": 0.6,
+        "sodium": 430.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Konro Bakar",
+        "aliases": [
+            "konrobakar"
+        ],
+        "serving": "100 gram",
+        "calories": 240.0,
+        "protein": 22.0,
+        "carbs": 8.5,
+        "fat": 13.0,
+        "sugar": 4.5,
+        "fiber": 0.8,
+        "sodium": 520.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Sup Buntut",
+        "aliases": [
+            "supbuntut",
+            "sopbuntut",
+            "oxtailsoup"
+        ],
+        "serving": "100 gram",
+        "calories": 150.0,
+        "protein": 13.0,
+        "carbs": 3.5,
+        "fat": 9.0,
+        "sugar": 0.5,
+        "fiber": 0.4,
+        "sodium": 410.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Sup Iga Sapi",
+        "aliases": [
+            "supiga",
+            "sopiga",
+            "sopigasapi"
+        ],
+        "serving": "100 gram",
+        "calories": 145.0,
+        "protein": 14.0,
+        "carbs": 3.0,
+        "fat": 8.5,
+        "sugar": 0.4,
+        "fiber": 0.4,
+        "sodium": 390.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Ayam Betutu",
+        "aliases": [
+            "ayambetutu",
+            "betutu"
+        ],
+        "serving": "100 gram",
+        "calories": 210.0,
+        "protein": 22.0,
+        "carbs": 3.5,
+        "fat": 12.0,
+        "sugar": 0.5,
+        "fiber": 0.8,
+        "sodium": 460.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Ayam Taliwang",
+        "aliases": [
+            "ayamtaliwang",
+            "taliwang"
+        ],
+        "serving": "100 gram",
+        "calories": 205.0,
+        "protein": 23.0,
+        "carbs": 4.0,
+        "fat": 10.5,
+        "sugar": 1.5,
+        "fiber": 0.7,
+        "sodium": 480.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Ayam Rica-Rica",
+        "aliases": [
+            "ayamricarica",
+            "ayamrica"
+        ],
+        "serving": "100 gram",
+        "calories": 195.0,
+        "protein": 21.0,
+        "carbs": 4.5,
+        "fat": 10.2,
+        "sugar": 1.0,
+        "fiber": 0.9,
+        "sodium": 470.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Ayam Woku",
+        "aliases": [
+            "ayamwoku",
+            "woku"
+        ],
+        "serving": "100 gram",
+        "calories": 185.0,
+        "protein": 20.0,
+        "carbs": 4.0,
+        "fat": 9.5,
+        "sugar": 0.8,
+        "fiber": 1.0,
+        "sodium": 440.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Bebek Goreng Madura",
+        "aliases": [
+            "bebekgoreng",
+            "bebekmadura",
+            "bebekbumbuhitam"
+        ],
+        "serving": "100 gram",
+        "calories": 290.0,
+        "protein": 21.0,
+        "carbs": 3.0,
+        "fat": 21.5,
+        "sugar": 0.4,
+        "fiber": 0.3,
+        "sodium": 490.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Mie Aceh",
+        "aliases": [
+            "mieaceh"
+        ],
+        "serving": "100 gram",
+        "calories": 175.0,
+        "protein": 7.5,
+        "carbs": 24.0,
+        "fat": 5.5,
+        "sugar": 1.5,
+        "fiber": 1.2,
+        "sodium": 480.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Mie Celor",
+        "aliases": [
+            "miecelor",
+            "miecelorpalembang"
+        ],
+        "serving": "100 gram",
+        "calories": 145.0,
+        "protein": 6.0,
+        "carbs": 21.0,
+        "fat": 4.2,
+        "sugar": 1.0,
+        "fiber": 0.8,
+        "sodium": 390.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Lontong Sayur Labu",
+        "aliases": [
+            "lontongsayur",
+            "lontongsayurlabu"
+        ],
+        "serving": "100 gram",
+        "calories": 115.0,
+        "protein": 2.8,
+        "carbs": 18.0,
+        "fat": 3.5,
+        "sugar": 1.2,
+        "fiber": 1.2,
+        "sodium": 360.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Lontong Balap",
+        "aliases": [
+            "lontongbalap"
+        ],
+        "serving": "100 gram",
+        "calories": 110.0,
+        "protein": 4.2,
+        "carbs": 19.0,
+        "fat": 1.8,
+        "sugar": 1.5,
+        "fiber": 1.4,
+        "sodium": 380.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Gulai Kepala Ikan Kakap",
+        "aliases": [
+            "gulaikepalaikan",
+            "gulaiikan",
+            "gulaikakap"
+        ],
+        "serving": "100 gram",
+        "calories": 165.0,
+        "protein": 17.0,
+        "carbs": 3.5,
+        "fat": 9.0,
+        "sugar": 0.8,
+        "fiber": 0.5,
+        "sodium": 420.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Ikan & Seafood"
+    },
+    {
+        "name": "Gulai Tunjang (Kikil)",
+        "aliases": [
+            "gulaitunjang",
+            "tunjang",
+            "kikilpadang"
+        ],
+        "serving": "100 gram",
+        "calories": 195.0,
+        "protein": 19.0,
+        "carbs": 2.5,
+        "fat": 12.0,
+        "sugar": 0.5,
+        "fiber": 0.2,
+        "sodium": 450.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Gulai Daun Singkong",
+        "aliases": [
+            "gulaidaunsingkong",
+            "sayurdaunsingkong"
+        ],
+        "serving": "100 gram",
+        "calories": 95.0,
+        "protein": 3.5,
+        "carbs": 6.5,
+        "fat": 6.0,
+        "sugar": 0.5,
+        "fiber": 2.8,
+        "sodium": 340.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Pindang Patin",
+        "aliases": [
+            "pindangpatin",
+            "ikanpatin"
+        ],
+        "serving": "100 gram",
+        "calories": 120.0,
+        "protein": 15.0,
+        "carbs": 4.5,
+        "fat": 4.8,
+        "sugar": 2.0,
+        "fiber": 0.4,
+        "sodium": 360.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Ikan & Seafood"
+    },
+    {
+        "name": "Mangut Lele",
+        "aliases": [
+            "mangutlele",
+            "ikanlele"
+        ],
+        "serving": "100 gram",
+        "calories": 170.0,
+        "protein": 16.0,
+        "carbs": 3.0,
+        "fat": 10.5,
+        "sugar": 0.6,
+        "fiber": 0.5,
+        "sodium": 390.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Ikan & Seafood"
+    },
+    {
+        "name": "Pecel Lele",
+        "aliases": [
+            "pecellele",
+            "lelegoreng"
+        ],
+        "serving": "100 gram",
+        "calories": 215.0,
+        "protein": 19.0,
+        "carbs": 2.5,
+        "fat": 14.5,
+        "sugar": 0.4,
+        "fiber": 0.2,
+        "sodium": 340.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Ikan & Seafood"
+    },
+    {
+        "name": "Plecing Kangkung",
+        "aliases": [
+            "plecingkangkung",
+            "plecing"
+        ],
+        "serving": "100 gram",
+        "calories": 45.0,
+        "protein": 2.5,
+        "carbs": 5.5,
+        "fat": 1.2,
+        "sugar": 1.8,
+        "fiber": 2.4,
+        "sodium": 310.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Urap Sayuran",
+        "aliases": [
+            "urap",
+            "urapsayur",
+            "urapsayuran"
+        ],
+        "serving": "100 gram",
+        "calories": 85.0,
+        "protein": 3.0,
+        "carbs": 9.5,
+        "fat": 4.0,
+        "sugar": 2.5,
+        "fiber": 3.2,
+        "sodium": 280.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Karedok",
+        "aliases": [
+            "karedok"
+        ],
+        "serving": "100 gram",
+        "calories": 115.0,
+        "protein": 4.5,
+        "carbs": 11.0,
+        "fat": 6.2,
+        "sugar": 4.0,
+        "fiber": 2.8,
+        "sodium": 320.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Sambal Matah",
+        "aliases": [
+            "sambalmatah"
+        ],
+        "serving": "100 gram",
+        "calories": 120.0,
+        "protein": 1.5,
+        "carbs": 6.0,
+        "fat": 10.5,
+        "sugar": 2.0,
+        "fiber": 1.5,
+        "sodium": 380.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Sambal Goreng Teri",
+        "aliases": [
+            "sambalteri",
+            "sambalgorengteri",
+            "teribalado"
+        ],
+        "serving": "100 gram",
+        "calories": 240.0,
+        "protein": 25.0,
+        "carbs": 8.0,
+        "fat": 12.0,
+        "sugar": 3.5,
+        "fiber": 1.0,
+        "sodium": 720.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Ikan & Seafood"
+    },
+    {
+        "name": "Tahu Gejrot",
+        "aliases": [
+            "tahugejrot"
+        ],
+        "serving": "100 gram",
+        "calories": 95.0,
+        "protein": 5.5,
+        "carbs": 11.0,
+        "fat": 3.2,
+        "sugar": 7.0,
+        "fiber": 0.8,
+        "sodium": 290.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Telur, Tahu & Tempe"
+    },
+    {
+        "name": "Seblak Ceker Pedas",
+        "aliases": [
+            "seblak",
+            "seblakceker",
+            "seblakpedas"
+        ],
+        "serving": "100 gram",
+        "calories": 165.0,
+        "protein": 7.5,
+        "carbs": 21.0,
+        "fat": 5.8,
+        "sugar": 1.5,
+        "fiber": 1.0,
+        "sodium": 540.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Tempe Mendoan",
+        "aliases": [
+            "mendoan",
+            "tempemendoan"
+        ],
+        "serving": "100 gram",
+        "calories": 195.0,
+        "protein": 11.0,
+        "carbs": 16.0,
+        "fat": 9.5,
+        "sugar": 0.8,
+        "fiber": 2.2,
+        "sodium": 320.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Telur, Tahu & Tempe"
+    },
+    {
+        "name": "Tahu Sumedang",
+        "aliases": [
+            "tahusumedang"
+        ],
+        "serving": "100 gram",
+        "calories": 125.0,
+        "protein": 9.0,
+        "carbs": 4.5,
+        "fat": 7.5,
+        "sugar": 0.2,
+        "fiber": 0.8,
+        "sodium": 280.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Telur, Tahu & Tempe"
+    },
+    {
+        "name": "Pastel Goreng",
+        "aliases": [
+            "pastel",
+            "pastelgoreng"
+        ],
+        "serving": "100 gram",
+        "calories": 235.0,
+        "protein": 5.8,
+        "carbs": 26.0,
+        "fat": 12.0,
+        "sugar": 1.8,
+        "fiber": 1.4,
+        "sodium": 360.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Klepon Gula Merah",
+        "aliases": [
+            "klepon"
+        ],
+        "serving": "100 gram",
+        "calories": 190.0,
+        "protein": 2.0,
+        "carbs": 38.0,
+        "fat": 3.5,
+        "sugar": 19.0,
+        "fiber": 1.2,
+        "sodium": 45.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Onde-Onde",
+        "aliases": [
+            "ondeonde"
+        ],
+        "serving": "100 gram",
+        "calories": 265.0,
+        "protein": 5.0,
+        "carbs": 44.0,
+        "fat": 8.0,
+        "sugar": 18.0,
+        "fiber": 2.0,
+        "sodium": 75.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Cilok Bumbu Kacang",
+        "aliases": [
+            "cilok",
+            "cilokbumbukacang"
+        ],
+        "serving": "100 gram",
+        "calories": 185.0,
+        "protein": 3.5,
+        "carbs": 32.0,
+        "fat": 4.8,
+        "sugar": 4.0,
+        "fiber": 1.0,
+        "sodium": 380.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Telur Gulung",
+        "aliases": [
+            "telurgulung",
+            "telorgulung"
+        ],
+        "serving": "100 gram",
+        "calories": 210.0,
+        "protein": 11.0,
+        "carbs": 5.0,
+        "fat": 16.0,
+        "sugar": 0.5,
+        "fiber": 0.1,
+        "sodium": 350.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Telur, Tahu & Tempe"
+    },
+    {
+        "name": "Jasuke (Jagung Susu Keju)",
+        "aliases": [
+            "jasuke",
+            "jagungsusukeju"
+        ],
+        "serving": "100 gram",
+        "calories": 165.0,
+        "protein": 4.2,
+        "carbs": 24.0,
+        "fat": 5.8,
+        "sugar": 12.0,
+        "fiber": 2.0,
+        "sodium": 120.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Dimsum Shumai Ayam",
+        "aliases": [
+            "dimsum",
+            "shumai",
+            "siomaydimsum"
+        ],
+        "serving": "100 gram",
+        "calories": 160.0,
+        "protein": 13.0,
+        "carbs": 12.0,
+        "fat": 6.5,
+        "sugar": 1.2,
+        "fiber": 0.5,
+        "sodium": 420.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Hakau Udang",
+        "aliases": [
+            "hakau",
+            "dimsumhakau"
+        ],
+        "serving": "100 gram",
+        "calories": 135.0,
+        "protein": 12.5,
+        "carbs": 14.0,
+        "fat": 2.8,
+        "sugar": 0.6,
+        "fiber": 0.4,
+        "sodium": 390.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Ikan & Seafood"
+    },
+    {
+        "name": "Gyoza Panggang",
+        "aliases": [
+            "gyoza"
+        ],
+        "serving": "100 gram",
+        "calories": 175.0,
+        "protein": 9.5,
+        "carbs": 18.0,
+        "fat": 7.0,
+        "sugar": 1.0,
+        "fiber": 1.0,
+        "sodium": 410.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Tteokbokki",
+        "aliases": [
+            "tteokbokki",
+            "topoki"
+        ],
+        "serving": "100 gram",
+        "calories": 160.0,
+        "protein": 3.5,
+        "carbs": 33.0,
+        "fat": 1.5,
+        "sugar": 7.5,
+        "fiber": 1.2,
+        "sodium": 490.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Kimchi Sawi",
+        "aliases": [
+            "kimchi"
+        ],
+        "serving": "100 gram",
+        "calories": 15.0,
+        "protein": 1.1,
+        "carbs": 2.4,
+        "fat": 0.5,
+        "sugar": 1.0,
+        "fiber": 1.6,
+        "sodium": 490.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Bibimbap",
+        "aliases": [
+            "bibimbap"
+        ],
+        "serving": "100 gram",
+        "calories": 140.0,
+        "protein": 6.5,
+        "carbs": 20.0,
+        "fat": 3.8,
+        "sugar": 2.5,
+        "fiber": 1.8,
+        "sodium": 380.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Kimbap",
+        "aliases": [
+            "kimbap",
+            "gimbap"
+        ],
+        "serving": "100 gram",
+        "calories": 155.0,
+        "protein": 5.5,
+        "carbs": 24.0,
+        "fat": 4.0,
+        "sugar": 1.5,
+        "fiber": 1.4,
+        "sodium": 340.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Chicken Teriyaki",
+        "aliases": [
+            "teriyaki",
+            "chickenteriyaki"
+        ],
+        "serving": "100 gram",
+        "calories": 185.0,
+        "protein": 22.0,
+        "carbs": 8.0,
+        "fat": 6.8,
+        "sugar": 7.0,
+        "fiber": 0.2,
+        "sodium": 520.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Takoyaki",
+        "aliases": [
+            "takoyaki"
+        ],
+        "serving": "100 gram",
+        "calories": 165.0,
+        "protein": 6.5,
+        "carbs": 22.0,
+        "fat": 5.5,
+        "sugar": 3.0,
+        "fiber": 0.8,
+        "sodium": 450.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Salad Caesar Ayam",
+        "aliases": [
+            "caesarsalad",
+            "chickencaesarsalad"
+        ],
+        "serving": "100 gram",
+        "calories": 125.0,
+        "protein": 11.0,
+        "carbs": 4.5,
+        "fat": 7.0,
+        "sugar": 1.2,
+        "fiber": 1.5,
+        "sodium": 310.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Nasi Shirataki",
+        "aliases": [
+            "shirataki",
+            "nasishirataki",
+            "konjacrice"
+        ],
+        "serving": "100 gram",
+        "calories": 10.0,
+        "protein": 0.2,
+        "carbs": 2.5,
+        "fat": 0.0,
+        "sugar": 0.0,
+        "fiber": 2.5,
+        "sodium": 2.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Mie Shirataki",
+        "aliases": [
+            "mieshirataki",
+            "konjacnoodle"
+        ],
+        "serving": "100 gram",
+        "calories": 9.0,
+        "protein": 0.2,
+        "carbs": 2.3,
+        "fat": 0.0,
+        "sugar": 0.0,
+        "fiber": 2.3,
+        "sodium": 3.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Dada Kalkun Panggang",
+        "aliases": [
+            "kalkun",
+            "turkeybreast"
+        ],
+        "serving": "100 gram",
+        "calories": 135.0,
+        "protein": 30.0,
+        "carbs": 0.0,
+        "fat": 1.5,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 65.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Daging Sapi Tenderloin Panggang",
+        "aliases": [
+            "tenderloin",
+            "steaktenderloin"
+        ],
+        "serving": "100 gram",
+        "calories": 195.0,
+        "protein": 28.0,
+        "carbs": 0.0,
+        "fat": 8.5,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 55.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Biji Chia (Chia Seeds)",
+        "aliases": [
+            "chiaseeds",
+            "chiaseed"
+        ],
+        "serving": "100 gram",
+        "calories": 486.0,
+        "protein": 16.5,
+        "carbs": 42.1,
+        "fat": 30.7,
+        "sugar": 0.0,
+        "fiber": 34.4,
+        "sodium": 16.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Granola Madu & Almond",
+        "aliases": [
+            "granola"
+        ],
+        "serving": "100 gram",
+        "calories": 450.0,
+        "protein": 11.0,
+        "carbs": 62.0,
+        "fat": 17.5,
+        "sugar": 19.0,
+        "fiber": 7.5,
+        "sodium": 85.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Asparagus Rebus",
+        "aliases": [
+            "asparagus"
+        ],
+        "serving": "100 gram",
+        "calories": 20.0,
+        "protein": 2.2,
+        "carbs": 3.9,
+        "fat": 0.2,
+        "sugar": 1.9,
+        "fiber": 2.1,
+        "sodium": 14.0,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Infused Water Lemon Mint",
+        "aliases": [
+            "infusedwater",
+            "airlemon"
+        ],
+        "serving": "100 ml",
+        "calories": 2.0,
+        "protein": 0.1,
+        "carbs": 0.5,
+        "fat": 0.0,
+        "sugar": 0.2,
+        "fiber": 0.1,
+        "sodium": 1.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Air & Hidrasi"
+    },
+    {
+        "name": "Es Kopi Gula Aren",
+        "aliases": [
+            "eskopigulaaren",
+            "kopigulaaren",
+            "kopikenangan"
+        ],
+        "serving": "100 ml",
+        "calories": 110.0,
+        "protein": 2.5,
+        "carbs": 16.5,
+        "fat": 3.8,
+        "sugar": 14.0,
+        "fiber": 0.1,
+        "sodium": 42.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Kopi & Kafein"
+    },
+    {
+        "name": "Cold Brew Coffee",
+        "aliases": [
+            "coldbrew",
+            "kopidilute"
+        ],
+        "serving": "100 ml",
+        "calories": 2.0,
+        "protein": 0.2,
+        "carbs": 0.3,
+        "fat": 0.0,
+        "sugar": 0.0,
+        "fiber": 0.0,
+        "sodium": 3.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Kopi & Kafein"
+    },
+    {
+        "name": "Matcha Espresso Fusion",
+        "aliases": [
+            "matchaespresso",
+            "dirtygreen"
+        ],
+        "serving": "100 ml",
+        "calories": 78.0,
+        "protein": 3.0,
+        "carbs": 10.0,
+        "fat": 2.8,
+        "sugar": 8.5,
+        "fiber": 0.4,
+        "sodium": 45.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Kopi & Kafein"
+    },
+    {
+        "name": "Es Cincau Hijau",
+        "aliases": [
+            "escincau",
+            "cincauhijau"
+        ],
+        "serving": "100 ml",
+        "calories": 65.0,
+        "protein": 0.6,
+        "carbs": 14.0,
+        "fat": 1.0,
+        "sugar": 12.0,
+        "fiber": 1.2,
+        "sodium": 25.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Es Cincau Hitam",
+        "aliases": [
+            "cincauhitam",
+            "janggelan"
+        ],
+        "serving": "100 ml",
+        "calories": 55.0,
+        "protein": 0.4,
+        "carbs": 12.5,
+        "fat": 0.2,
+        "sugar": 11.0,
+        "fiber": 1.0,
+        "sodium": 20.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Es Kuwut Bali",
+        "aliases": [
+            "eskuwut",
+            "kuwut"
+        ],
+        "serving": "100 ml",
+        "calories": 48.0,
+        "protein": 0.5,
+        "carbs": 11.5,
+        "fat": 0.2,
+        "sugar": 9.5,
+        "fiber": 0.6,
+        "sodium": 30.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Es Lidah Buaya",
+        "aliases": [
+            "aloeveradrink",
+            "eslidahbuaya"
+        ],
+        "serving": "100 ml",
+        "calories": 40.0,
+        "protein": 0.2,
+        "carbs": 9.8,
+        "fat": 0.0,
+        "sugar": 9.0,
+        "fiber": 0.5,
+        "sodium": 15.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Es Doger",
+        "aliases": [
+            "esdoger"
+        ],
+        "serving": "100 ml",
+        "calories": 135.0,
+        "protein": 1.8,
+        "carbs": 24.0,
+        "fat": 3.8,
+        "sugar": 18.5,
+        "fiber": 0.9,
+        "sodium": 50.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Es Pisang Ijo",
+        "aliases": [
+            "espisangijo",
+            "pisangijo"
+        ],
+        "serving": "100 ml",
+        "calories": 140.0,
+        "protein": 2.2,
+        "carbs": 26.0,
+        "fat": 3.0,
+        "sugar": 17.0,
+        "fiber": 1.2,
+        "sodium": 55.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Wedang Ronde",
+        "aliases": [
+            "wedangronde",
+            "ronde"
+        ],
+        "serving": "100 ml",
+        "calories": 85.0,
+        "protein": 1.8,
+        "carbs": 18.0,
+        "fat": 0.8,
+        "sugar": 14.0,
+        "fiber": 0.6,
+        "sodium": 20.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Sekoteng",
+        "aliases": [
+            "sekoteng"
+        ],
+        "serving": "100 ml",
+        "calories": 75.0,
+        "protein": 1.5,
+        "carbs": 15.5,
+        "fat": 0.9,
+        "sugar": 12.0,
+        "fiber": 0.5,
+        "sodium": 18.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Jamu Kunyit Asam",
+        "aliases": [
+            "kunyitasam",
+            "jamukunyitasam"
+        ],
+        "serving": "100 ml",
+        "calories": 35.0,
+        "protein": 0.4,
+        "carbs": 8.5,
+        "fat": 0.1,
+        "sugar": 7.0,
+        "fiber": 0.4,
+        "sodium": 12.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Teh & Herbal"
+    },
+    {
+        "name": "Jamu Beras Kencur",
+        "aliases": [
+            "beraskencur",
+            "jamuberaskencur"
+        ],
+        "serving": "100 ml",
+        "calories": 65.0,
+        "protein": 0.8,
+        "carbs": 15.0,
+        "fat": 0.2,
+        "sugar": 11.5,
+        "fiber": 0.5,
+        "sodium": 15.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Teh & Herbal"
+    },
+    {
+        "name": "Jamu Temulawak",
+        "aliases": [
+            "temulawak",
+            "jamutemulawak"
+        ],
+        "serving": "100 ml",
+        "calories": 40.0,
+        "protein": 0.5,
+        "carbs": 9.5,
+        "fat": 0.1,
+        "sugar": 7.5,
+        "fiber": 0.4,
+        "sodium": 10.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Teh & Herbal"
+    },
+    {
+        "name": "Jus Apel Murni",
+        "aliases": [
+            "jusapel",
+            "applejuice"
+        ],
+        "serving": "100 ml",
+        "calories": 46.0,
+        "protein": 0.1,
+        "carbs": 11.3,
+        "fat": 0.1,
+        "sugar": 9.6,
+        "fiber": 0.2,
+        "sodium": 4.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Jus Buah Segar"
+    },
+    {
+        "name": "Jus Wortel Jeruk",
+        "aliases": [
+            "juswortel",
+            "jusworteljeruk"
+        ],
+        "serving": "100 ml",
+        "calories": 42.0,
+        "protein": 0.8,
+        "carbs": 9.5,
+        "fat": 0.2,
+        "sugar": 7.0,
+        "fiber": 1.2,
+        "sodium": 25.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Jus Buah Segar"
+    },
+    {
+        "name": "Jus Bit Merah",
+        "aliases": [
+            "jusbit",
+            "beetrootjuice"
+        ],
+        "serving": "100 ml",
+        "calories": 38.0,
+        "protein": 1.2,
+        "carbs": 8.5,
+        "fat": 0.1,
+        "sugar": 7.0,
+        "fiber": 1.5,
+        "sodium": 55.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Jus Buah Segar"
+    },
+    {
+        "name": "Kombucha Original",
+        "aliases": [
+            "kombucha"
+        ],
+        "serving": "100 ml",
+        "calories": 20.0,
+        "protein": 0.1,
+        "carbs": 4.5,
+        "fat": 0.0,
+        "sugar": 3.8,
+        "fiber": 0.0,
+        "sodium": 5.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Teh & Herbal"
+    },
+    {
+        "name": "Susu Kurma",
+        "aliases": [
+            "susukurma",
+            "datemilk"
+        ],
+        "serving": "100 ml",
+        "calories": 85.0,
+        "protein": 3.2,
+        "carbs": 14.5,
+        "fat": 2.0,
+        "sugar": 12.5,
+        "fiber": 0.8,
+        "sodium": 45.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Susu & Protein"
+    },
+    {
+        "name": "Susu Jahe",
+        "aliases": [
+            "susujahe"
+        ],
+        "serving": "100 ml",
+        "calories": 75.0,
+        "protein": 3.0,
+        "carbs": 10.5,
+        "fat": 2.5,
+        "sugar": 9.0,
+        "fiber": 0.2,
+        "sodium": 42.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Susu & Protein"
+    },
+    {
+        "name": "Sari Kacang Hijau",
+        "aliases": [
+            "kacanghijau",
+            "sarikacanghijau"
+        ],
+        "serving": "100 ml",
+        "calories": 70.0,
+        "protein": 2.5,
+        "carbs": 13.5,
+        "fat": 0.8,
+        "sugar": 10.0,
+        "fiber": 1.4,
+        "sodium": 30.0,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Cromboloni Cokelat",
+        "aliases": [
+            "cromboloni viral",
+            "croissant bomboloni cokelat",
+            "pastry cokelat viral",
+            "cromboloni lumer"
+        ],
+        "serving": "1 buah (120g)",
+        "calories": 410,
+        "protein": 6.5,
+        "carbs": 48.0,
+        "fat": 22.0,
+        "sugar": 20.0,
+        "fiber": 2.2,
+        "sodium": 320,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Cromboloni Pistachio",
+        "aliases": [
+            "cromboloni pistachio viral",
+            "croissant pistachio cream",
+            "pastry pistachio"
+        ],
+        "serving": "1 buah (120g)",
+        "calories": 430,
+        "protein": 8.0,
+        "carbs": 44.0,
+        "fat": 25.0,
+        "sugar": 18.0,
+        "fiber": 2.8,
+        "sodium": 310,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Croffle Saus Karamel",
+        "aliases": [
+            "croffle viral",
+            "croissant waffle",
+            "crofle karamel",
+            "croffle manis"
+        ],
+        "serving": "1 buah (70g)",
+        "calories": 385,
+        "protein": 5.5,
+        "carbs": 49.0,
+        "fat": 19.0,
+        "sugar": 17.0,
+        "fiber": 1.8,
+        "sodium": 350,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Milk Bun Thailand",
+        "aliases": [
+            "after you milk bun",
+            "roti susu thailand viral",
+            "thai milk bun",
+            "roti sobek salju"
+        ],
+        "serving": "1 kotak / 4 bun (150g)",
+        "calories": 320,
+        "protein": 7.2,
+        "carbs": 46.0,
+        "fat": 12.0,
+        "sugar": 19.0,
+        "fiber": 1.2,
+        "sodium": 260,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Mie Gacoan Level 3 Pedas Gurih",
+        "aliases": [
+            "mie gacoan",
+            "mie iblis",
+            "mie hompimpa",
+            "mie setan",
+            "mie pedas viral"
+        ],
+        "serving": "1 porsi (220g)",
+        "calories": 210,
+        "protein": 7.5,
+        "carbs": 28.0,
+        "fat": 8.0,
+        "sugar": 2.5,
+        "fiber": 1.8,
+        "sodium": 580,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Seblak Coet Rafael",
+        "aliases": [
+            "seblak rafael",
+            "seblak cobek",
+            "seblak mawar hijau viral",
+            "seblak kerupuk mawar"
+        ],
+        "serving": "1 cobek (150g)",
+        "calories": 195,
+        "protein": 3.0,
+        "carbs": 35.0,
+        "fat": 5.0,
+        "sugar": 1.5,
+        "fiber": 1.5,
+        "sodium": 620,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Seblak Prasmanan Komplit",
+        "aliases": [
+            "seblak prasmanan",
+            "seblak seafood",
+            "seblak pedas komplit",
+            "seblak cuanki"
+        ],
+        "serving": "1 mangkok besar (300g)",
+        "calories": 165,
+        "protein": 5.5,
+        "carbs": 22.0,
+        "fat": 6.5,
+        "sugar": 2.0,
+        "fiber": 1.6,
+        "sodium": 680,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Daifuku Mochi Strawberry",
+        "aliases": [
+            "mochi daifuku",
+            "ichigo daifuku",
+            "mochi strawberry viral",
+            "mochi buah"
+        ],
+        "serving": "1 buah (80g)",
+        "calories": 210,
+        "protein": 3.2,
+        "carbs": 46.0,
+        "fat": 1.2,
+        "sugar": 22.0,
+        "fiber": 1.8,
+        "sodium": 45,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Mille Crepes Red Velvet",
+        "aliases": [
+            "mille crepes viral",
+            "kue lapis crepes",
+            "red velvet mille crepe"
+        ],
+        "serving": "1 slice (110g)",
+        "calories": 310,
+        "protein": 4.8,
+        "carbs": 36.0,
+        "fat": 16.5,
+        "sugar": 21.0,
+        "fiber": 1.0,
+        "sodium": 220,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Mille Crepes Matcha",
+        "aliases": [
+            "mille crepe matcha green tea",
+            "crepe matcha viral",
+            "cake matcha lapis"
+        ],
+        "serving": "1 slice (110g)",
+        "calories": 295,
+        "protein": 5.2,
+        "carbs": 34.0,
+        "fat": 15.5,
+        "sugar": 18.0,
+        "fiber": 1.6,
+        "sodium": 210,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Tanghulu Buah Krispi",
+        "aliases": [
+            "tanghulu strawberry",
+            "permen buah kaca viral",
+            "candied fruit",
+            "tanghulu anggur"
+        ],
+        "serving": "1 tusuk (100g)",
+        "calories": 180,
+        "protein": 0.8,
+        "carbs": 44.0,
+        "fat": 0.2,
+        "sugar": 38.0,
+        "fiber": 1.5,
+        "sodium": 10,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Dimsum Mentai Mozzarella Torch",
+        "aliases": [
+            "dimsum mentai bakar",
+            "dimsum saus mentai",
+            "dimsum viral mentai",
+            "siomay mentai"
+        ],
+        "serving": "1 porsi / 4 pcs (160g)",
+        "calories": 215,
+        "protein": 11.5,
+        "carbs": 14.0,
+        "fat": 12.0,
+        "sugar": 3.0,
+        "fiber": 0.8,
+        "sodium": 520,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Nasi Kulit Ayam Krispi Serundeng",
+        "aliases": [
+            "nasi kulit ayam viral",
+            "kulit ayam krispi",
+            "nasi kulit sambal bawang"
+        ],
+        "serving": "1 porsi (250g)",
+        "calories": 270,
+        "protein": 9.0,
+        "carbs": 32.0,
+        "fat": 12.0,
+        "sugar": 1.0,
+        "fiber": 0.8,
+        "sodium": 420,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Sate Taichan Daging Ayam",
+        "aliases": [
+            "sate taichan",
+            "taichan ayam",
+            "sate putih senayan",
+            "sate taichan pedas"
+        ],
+        "serving": "1 porsi / 10 tusuk (150g)",
+        "calories": 165,
+        "protein": 24.0,
+        "carbs": 2.5,
+        "fat": 6.5,
+        "sugar": 0.5,
+        "fiber": 0.5,
+        "sodium": 480,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Sate Taichan Kulit Crispy",
+        "aliases": [
+            "taichan kulit",
+            "sate kulit taichan",
+            "sate kulit goreng"
+        ],
+        "serving": "1 porsi / 10 tusuk (120g)",
+        "calories": 340,
+        "protein": 14.0,
+        "carbs": 3.0,
+        "fat": 31.0,
+        "sugar": 0.5,
+        "fiber": 0.2,
+        "sodium": 510,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Baso Aci Boci Kuah Pedas",
+        "aliases": [
+            "baso aci",
+            "boci pedas",
+            "baso aci garut",
+            "baso aci kuah jeruk limau"
+        ],
+        "serving": "1 mangkok (250g)",
+        "calories": 175,
+        "protein": 4.2,
+        "carbs": 28.0,
+        "fat": 5.2,
+        "sugar": 1.5,
+        "fiber": 1.2,
+        "sodium": 690,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Corn Dog Mozzarella Sosis",
+        "aliases": [
+            "corndog mozzarella",
+            "hotdog korea",
+            "korean corn dog",
+            "corndog kentang"
+        ],
+        "serving": "1 tusuk (130g)",
+        "calories": 290,
+        "protein": 10.5,
+        "carbs": 31.0,
+        "fat": 14.0,
+        "sugar": 5.0,
+        "fiber": 1.2,
+        "sodium": 520,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Ayam Geprek Mozzarella Leleh",
+        "aliases": [
+            "ayam geprek keju",
+            "ayam geprek mozzarella",
+            "geprek mozarella"
+        ],
+        "serving": "1 porsi (180g)",
+        "calories": 285,
+        "protein": 19.5,
+        "carbs": 12.0,
+        "fat": 18.0,
+        "sugar": 1.0,
+        "fiber": 1.0,
+        "sodium": 550,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Toast Telur Daging Keju",
+        "aliases": [
+            "roti toast kekinian",
+            "jiwa toast",
+            "egg and cheese toast",
+            "sandwich bakar korea"
+        ],
+        "serving": "1 porsi (180g)",
+        "calories": 260,
+        "protein": 10.0,
+        "carbs": 27.0,
+        "fat": 12.5,
+        "sugar": 4.5,
+        "fiber": 1.5,
+        "sodium": 490,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Pisang Goreng Madu",
+        "aliases": [
+            "pisang madu bu nanik",
+            "pisang goreng karamel madu",
+            "pisang madu viral"
+        ],
+        "serving": "1 buah (90g)",
+        "calories": 255,
+        "protein": 2.0,
+        "carbs": 48.0,
+        "fat": 6.5,
+        "sugar": 26.0,
+        "fiber": 2.2,
+        "sodium": 120,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Pisang Nugget Cokelat Keju",
+        "aliases": [
+            "banana nugget",
+            "pisang nugget kekinian",
+            "nugget pisang crispy"
+        ],
+        "serving": "1 porsi (150g)",
+        "calories": 280,
+        "protein": 4.0,
+        "carbs": 45.0,
+        "fat": 10.0,
+        "sugar": 24.0,
+        "fiber": 2.1,
+        "sodium": 180,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Cilor (Aci Telur)",
+        "aliases": [
+            "aci telur",
+            "cilor gurih",
+            "cilor pedas",
+            "jajanan cilor"
+        ],
+        "serving": "1 porsi (120g)",
+        "calories": 225,
+        "protein": 5.5,
+        "carbs": 36.0,
+        "fat": 7.0,
+        "sugar": 2.0,
+        "fiber": 1.0,
+        "sodium": 540,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Makaroni Kering Pedas Daun Jeruk",
+        "aliases": [
+            "makaroni ngehe",
+            "makaroni pedas level",
+            "makaroni bantet daun jeruk",
+            "makaroni gurih pedas"
+        ],
+        "serving": "1 bungkus (80g)",
+        "calories": 440,
+        "protein": 7.5,
+        "carbs": 64.0,
+        "fat": 17.0,
+        "sugar": 2.0,
+        "fiber": 3.2,
+        "sodium": 780,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Odeng Eomuk Kuah Kaldu",
+        "aliases": [
+            "korean fish cake",
+            "odeng rebus",
+            "eomuk guk",
+            "odeng indomaret k-food"
+        ],
+        "serving": "2 tusuk (150g)",
+        "calories": 135,
+        "protein": 9.5,
+        "carbs": 16.0,
+        "fat": 3.5,
+        "sugar": 2.5,
+        "fiber": 0.8,
+        "sodium": 580,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Ikan & Seafood"
+    },
+    {
+        "name": "Gimmari Krispi Goreng",
+        "aliases": [
+            "gimmari korea",
+            "gorengan bihun rumput laut",
+            "korean fried seaweed roll"
+        ],
+        "serving": "3 pcs (100g)",
+        "calories": 230,
+        "protein": 3.5,
+        "carbs": 33.0,
+        "fat": 9.5,
+        "sugar": 1.5,
+        "fiber": 1.5,
+        "sodium": 420,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Pangsit Kuah Pedas Nyemek",
+        "aliases": [
+            "pangsit pedas le Gino",
+            "pangsit goreng nyemek",
+            "wonton kuah pedas chili oil"
+        ],
+        "serving": "1 porsi (200g)",
+        "calories": 195,
+        "protein": 7.8,
+        "carbs": 22.0,
+        "fat": 8.5,
+        "sugar": 2.2,
+        "fiber": 1.4,
+        "sodium": 610,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Roti Sisir Roombutter Keju",
+        "aliases": [
+            "roti sisir mentega",
+            "roti sisir jadul viral",
+            "roti sisir keju"
+        ],
+        "serving": "1 buah (85g)",
+        "calories": 340,
+        "protein": 7.5,
+        "carbs": 48.0,
+        "fat": 14.0,
+        "sugar": 16.0,
+        "fiber": 1.5,
+        "sodium": 310,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Cheese Roll Stick Garing",
+        "aliases": [
+            "cheese roll pastry",
+            "keju aroma",
+            "keju roll viral",
+            "stick keju manis"
+        ],
+        "serving": "5 pcs (100g)",
+        "calories": 370,
+        "protein": 8.2,
+        "carbs": 42.0,
+        "fat": 19.0,
+        "sugar": 15.0,
+        "fiber": 1.2,
+        "sodium": 390,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Risol Mayo Mentai Segitiga",
+        "aliases": [
+            "risol mayo mentai",
+            "risol margo mentai",
+            "risol viral mayonaise"
+        ],
+        "serving": "1 buah (90g)",
+        "calories": 260,
+        "protein": 7.0,
+        "carbs": 24.0,
+        "fat": 15.0,
+        "sugar": 3.0,
+        "fiber": 1.0,
+        "sodium": 460,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Bolu Kukus Brownies Cokelat",
+        "aliases": [
+            "brownies amanda",
+            "brownies kukus cokelat",
+            "kue bolu kukus"
+        ],
+        "serving": "1 potong (60g)",
+        "calories": 365,
+        "protein": 5.2,
+        "carbs": 52.0,
+        "fat": 16.0,
+        "sugar": 32.0,
+        "fiber": 2.2,
+        "sodium": 230,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Bika Ambon Khas Medan",
+        "aliases": [
+            "bika ambon",
+            "kue bika ambon kuning",
+            "bika ambon pandan"
+        ],
+        "serving": "1 potong (70g)",
+        "calories": 260,
+        "protein": 3.5,
+        "carbs": 50.0,
+        "fat": 5.2,
+        "sugar": 28.0,
+        "fiber": 0.8,
+        "sodium": 110,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Kue Balok Lumer Cokelat",
+        "aliases": [
+            "kue balok mahkota",
+            "kue balok leleh",
+            "kue balok bandung"
+        ],
+        "serving": "1 buah (75g)",
+        "calories": 350,
+        "protein": 5.5,
+        "carbs": 48.0,
+        "fat": 15.5,
+        "sugar": 26.0,
+        "fiber": 2.0,
+        "sodium": 210,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Camilan & Roti"
+    },
+    {
+        "name": "Sate Maranggi Sapi Purwakarta",
+        "aliases": [
+            "sate maranggi",
+            "maranggi sapi",
+            "sate purwakarta",
+            "sate maranggi cianjur"
+        ],
+        "serving": "1 porsi / 10 tusuk (160g)",
+        "calories": 210,
+        "protein": 20.0,
+        "carbs": 6.5,
+        "fat": 11.5,
+        "sugar": 4.0,
+        "fiber": 0.5,
+        "sodium": 460,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Nasi Gandul Khas Pati",
+        "aliases": [
+            "nasi gandul",
+            "gandul pati",
+            "sego gandul"
+        ],
+        "serving": "1 porsi (300g)",
+        "calories": 165,
+        "protein": 7.2,
+        "carbs": 18.0,
+        "fat": 7.5,
+        "sugar": 2.0,
+        "fiber": 1.1,
+        "sodium": 410,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Nasi Megono Pekalongan",
+        "aliases": [
+            "nasi megono",
+            "sego megono",
+            "megono nangka muda"
+        ],
+        "serving": "1 porsi (250g)",
+        "calories": 150,
+        "protein": 4.5,
+        "carbs": 24.0,
+        "fat": 4.2,
+        "sugar": 1.5,
+        "fiber": 2.8,
+        "sodium": 360,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Nasi Krawu Khas Gresik",
+        "aliases": [
+            "nasi krawu",
+            "sego krawu",
+            "krawu gresik daging suwir"
+        ],
+        "serving": "1 porsi (250g)",
+        "calories": 195,
+        "protein": 9.2,
+        "carbs": 25.0,
+        "fat": 6.8,
+        "sugar": 3.0,
+        "fiber": 1.8,
+        "sodium": 430,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Nasi Campur Bali Ayam Betutu",
+        "aliases": [
+            "nasi campur bali",
+            "nasi bali halal",
+            "sego bali sate lilit"
+        ],
+        "serving": "1 porsi (320g)",
+        "calories": 185,
+        "protein": 9.5,
+        "carbs": 21.0,
+        "fat": 7.2,
+        "sugar": 1.8,
+        "fiber": 1.9,
+        "sodium": 480,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Sate Klathak Kambing Bantul",
+        "aliases": [
+            "sate klathak",
+            "sate klatak",
+            "sate kambing jeruji",
+            "sate klatak jogja"
+        ],
+        "serving": "1 porsi / 2 tusuk besar (150g)",
+        "calories": 180,
+        "protein": 22.0,
+        "carbs": 1.0,
+        "fat": 10.0,
+        "sugar": 0.2,
+        "fiber": 0.1,
+        "sodium": 410,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Sate Lilit Ikan Khas Bali",
+        "aliases": [
+            "sate lilit bali",
+            "sate lilit serai",
+            "sate lilit ikan tenggiri"
+        ],
+        "serving": "1 porsi / 5 tusuk (150g)",
+        "calories": 170,
+        "protein": 17.5,
+        "carbs": 5.5,
+        "fat": 9.0,
+        "sugar": 1.5,
+        "fiber": 1.0,
+        "sodium": 390,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Ikan & Seafood"
+    },
+    {
+        "name": "Empal Gentong Daging Cirebon",
+        "aliases": [
+            "empal gentong",
+            "empal gentong cirebon kuah santan",
+            "empal gentong sapi"
+        ],
+        "serving": "1 mangkok (250g)",
+        "calories": 145,
+        "protein": 9.8,
+        "carbs": 4.0,
+        "fat": 10.0,
+        "sugar": 1.2,
+        "fiber": 0.6,
+        "sodium": 440,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Tengkleng Kambing Khas Solo",
+        "aliases": [
+            "tengkleng solo",
+            "tengkleng kambing kuah pedas",
+            "tengkleng rica"
+        ],
+        "serving": "1 mangkok (250g)",
+        "calories": 135,
+        "protein": 11.2,
+        "carbs": 3.5,
+        "fat": 8.5,
+        "sugar": 1.0,
+        "fiber": 0.5,
+        "sodium": 460,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Soto Tangkar Daging Betawi",
+        "aliases": [
+            "soto tangkar",
+            "soto tangkar betawi iga",
+            "soto tangkar kuah santan gurih"
+        ],
+        "serving": "1 mangkok (250g)",
+        "calories": 155,
+        "protein": 10.5,
+        "carbs": 4.5,
+        "fat": 10.5,
+        "sugar": 1.5,
+        "fiber": 0.8,
+        "sodium": 480,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Mie Kocok Bandung Kikil Sapi",
+        "aliases": [
+            "mie kocok bandung",
+            "mie kocok kikil",
+            "mie kocok kaldu sapi"
+        ],
+        "serving": "1 mangkok (300g)",
+        "calories": 140,
+        "protein": 7.5,
+        "carbs": 18.0,
+        "fat": 4.5,
+        "sugar": 1.2,
+        "fiber": 1.5,
+        "sodium": 490,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Mie Ongklok Khas Wonosobo",
+        "aliases": [
+            "mie ongklok",
+            "ongklok wonosobo",
+            "mie kuah kental ebi"
+        ],
+        "serving": "1 mangkok (250g)",
+        "calories": 145,
+        "protein": 5.2,
+        "carbs": 24.0,
+        "fat": 3.2,
+        "sugar": 4.0,
+        "fiber": 1.6,
+        "sodium": 450,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    },
+    {
+        "name": "Bakwan Malang Komplit",
+        "aliases": [
+            "bakso malang",
+            "bakwan malang kuah",
+            "bakso malang pangsit mekar"
+        ],
+        "serving": "1 mangkok (300g)",
+        "calories": 145,
+        "protein": 7.8,
+        "carbs": 15.0,
+        "fat": 6.2,
+        "sugar": 1.5,
+        "fiber": 1.2,
+        "sodium": 520,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Rujak Cingur Khas Surabaya",
+        "aliases": [
+            "rujak cingur",
+            "cingur petis surabaya",
+            "rujak petis jawa timur"
+        ],
+        "serving": "1 porsi (250g)",
+        "calories": 155,
+        "protein": 6.5,
+        "carbs": 20.0,
+        "fat": 5.5,
+        "sugar": 7.0,
+        "fiber": 3.5,
+        "sodium": 420,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Asinan Sayur Betawi Bumbu Kacang",
+        "aliases": [
+            "asinan betawi",
+            "asinan sayur",
+            "asinan bumbu kacang sawi"
+        ],
+        "serving": "1 porsi (220g)",
+        "calories": 110,
+        "protein": 3.8,
+        "carbs": 15.0,
+        "fat": 4.0,
+        "sugar": 6.5,
+        "fiber": 2.8,
+        "sodium": 380,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Asinan Buah Segar Khas Bogor",
+        "aliases": [
+            "asinan bogor",
+            "asinan buah cuka",
+            "asinan buah pedas manis segar"
+        ],
+        "serving": "1 porsi (200g)",
+        "calories": 75,
+        "protein": 0.8,
+        "carbs": 18.0,
+        "fat": 0.2,
+        "sugar": 14.0,
+        "fiber": 2.2,
+        "sodium": 190,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Buah-Buahan"
+    },
+    {
+        "name": "Bebek Bengil Crispy Khas Bali",
+        "aliases": [
+            "bebek crispy ubud",
+            "bebek bengil bali",
+            "bebek goreng krispi bali"
+        ],
+        "serving": "1 potong paha/dada (180g)",
+        "calories": 295,
+        "protein": 21.0,
+        "carbs": 6.0,
+        "fat": 21.0,
+        "sugar": 0.5,
+        "fiber": 0.4,
+        "sodium": 450,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Ayam Tangkap Khas Aceh",
+        "aliases": [
+            "ayam tangkap",
+            "ayam tangkap daun temurui",
+            "ayam daun kari aceh"
+        ],
+        "serving": "1 porsi (150g)",
+        "calories": 245,
+        "protein": 23.0,
+        "carbs": 4.0,
+        "fat": 15.0,
+        "sugar": 0.5,
+        "fiber": 1.2,
+        "sodium": 420,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Daging & Unggas"
+    },
+    {
+        "name": "Sayur Gabus Pucung Betawi",
+        "aliases": [
+            "gabus pucung",
+            "ikan gabus kuah pucung",
+            "pucung gabus"
+        ],
+        "serving": "1 mangkok (250g)",
+        "calories": 115,
+        "protein": 11.0,
+        "carbs": 4.5,
+        "fat": 6.0,
+        "sugar": 1.0,
+        "fiber": 1.2,
+        "sodium": 390,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Ikan & Seafood"
+    },
+    {
+        "name": "Binte Biluhuta Khas Gorontalo",
+        "aliases": [
+            "binte biluhuta",
+            "milu siram",
+            "sup jagung cakalang gorontalo"
+        ],
+        "serving": "1 mangkok (250g)",
+        "calories": 95,
+        "protein": 6.5,
+        "carbs": 14.0,
+        "fat": 1.8,
+        "sugar": 2.5,
+        "fiber": 2.1,
+        "sodium": 360,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Sayuran & Sup"
+    },
+    {
+        "name": "Papeda Ikan Kuah Kuning",
+        "aliases": [
+            "papeda papua",
+            "papeda kuah kuning",
+            "bubur sagu papeda"
+        ],
+        "serving": "1 porsi (300g)",
+        "calories": 98,
+        "protein": 7.0,
+        "carbs": 15.0,
+        "fat": 1.2,
+        "sugar": 1.0,
+        "fiber": 0.6,
+        "sodium": 350,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Ikan & Seafood"
+    },
+    {
+        "name": "Butterscotch Sea Salt Latte",
+        "aliases": [
+            "sea salt latte",
+            "butterscotch latte viral",
+            "kopi saus butterscotch",
+            "sea salt coffee"
+        ],
+        "serving": "1 cup (300 ml)",
+        "calories": 85,
+        "protein": 2.8,
+        "carbs": 11.5,
+        "fat": 3.2,
+        "sugar": 9.5,
+        "fiber": 0.2,
+        "sodium": 95,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Kopi & Kafein"
+    },
+    {
+        "name": "Matcha Cheese Foam Tea",
+        "aliases": [
+            "matcha cheese tea",
+            "cheese tea matcha viral",
+            "matcha cream cheese"
+        ],
+        "serving": "1 cup (350 ml)",
+        "calories": 80,
+        "protein": 2.5,
+        "carbs": 10.5,
+        "fat": 3.4,
+        "sugar": 8.5,
+        "fiber": 0.6,
+        "sodium": 85,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Teh & Herbal"
+    },
+    {
+        "name": "Es Cokelat Celup Roti Kental",
+        "aliases": [
+            "es cokelat tambah umur",
+            "es coklat viral celup roti",
+            "es cokelat panjang umur",
+            "es coklat kental"
+        ],
+        "serving": "1 gelas (250 ml)",
+        "calories": 98,
+        "protein": 3.2,
+        "carbs": 14.5,
+        "fat": 3.5,
+        "sugar": 12.0,
+        "fiber": 1.2,
+        "sodium": 70,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Susu & Protein"
+    },
+    {
+        "name": "Jus Mangga Jumbo Kode Style",
+        "aliases": [
+            "jus kode mangga",
+            "jus mangga jumbo",
+            "jus mangga kental viral",
+            "jus buah jumbo"
+        ],
+        "serving": "1 cup jumbo (500 ml)",
+        "calories": 58,
+        "protein": 0.7,
+        "carbs": 14.0,
+        "fat": 0.3,
+        "sugar": 11.5,
+        "fiber": 1.4,
+        "sodium": 12,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Jus Buah Segar"
+    },
+    {
+        "name": "Jus Alpukat Jumbo Saus Moka",
+        "aliases": [
+            "jus alpukat jumbo",
+            "jus kode alpukat",
+            "jus alpukat kental moka cokelat"
+        ],
+        "serving": "1 cup jumbo (500 ml)",
+        "calories": 92,
+        "protein": 1.5,
+        "carbs": 12.0,
+        "fat": 4.5,
+        "sugar": 9.0,
+        "fiber": 2.8,
+        "sodium": 25,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Jus Buah Segar"
+    },
+    {
+        "name": "Mango Yakult Freeze",
+        "aliases": [
+            "mango yakult",
+            "jus mangga yakult",
+            "yakult mangga asam manis"
+        ],
+        "serving": "1 cup (300 ml)",
+        "calories": 62,
+        "protein": 1.1,
+        "carbs": 14.2,
+        "fat": 0.2,
+        "sugar": 13.0,
+        "fiber": 0.6,
+        "sodium": 22,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Jus Buah Segar"
+    },
+    {
+        "name": "Lychee Yakult Squash",
+        "aliases": [
+            "leci yakult",
+            "lychee yakult soda",
+            "es leci yakult segar"
+        ],
+        "serving": "1 cup (300 ml)",
+        "calories": 55,
+        "protein": 0.9,
+        "carbs": 13.0,
+        "fat": 0.1,
+        "sugar": 12.2,
+        "fiber": 0.4,
+        "sodium": 20,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Korean Strawberry Fresh Milk",
+        "aliases": [
+            "korean strawberry milk viral",
+            "susu strawberry korea",
+            "strawberry latte chunk"
+        ],
+        "serving": "1 botol / gelas (300 ml)",
+        "calories": 78,
+        "protein": 2.9,
+        "carbs": 11.5,
+        "fat": 2.5,
+        "sugar": 10.0,
+        "fiber": 0.8,
+        "sodium": 42,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Susu & Protein"
+    },
+    {
+        "name": "Es Kopi Avocado Float",
+        "aliases": [
+            "avocado coffee float",
+            "kopi alpukat es krim",
+            "kopi avocado excelso style"
+        ],
+        "serving": "1 gelas (350 ml)",
+        "calories": 96,
+        "protein": 2.0,
+        "carbs": 12.8,
+        "fat": 4.4,
+        "sugar": 9.8,
+        "fiber": 2.2,
+        "sodium": 38,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Kopi & Kafein"
+    },
+    {
+        "name": "Es Teh Solo Jumbo Manis Melati",
+        "aliases": [
+            "es teh solo",
+            "es teh jumbo 3000",
+            "es teh wasgitel viral",
+            "es teh manis melati jumbo"
+        ],
+        "serving": "1 cup jumbo (500 ml)",
+        "calories": 38,
+        "protein": 0.1,
+        "carbs": 9.5,
+        "fat": 0.0,
+        "sugar": 9.2,
+        "fiber": 0.0,
+        "sodium": 8,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Teh & Herbal"
+    },
+    {
+        "name": "Brown Sugar Boba Fresh Milk",
+        "aliases": [
+            "tiger sugar boba",
+            "boba brown sugar milk",
+            "susu boba gula aren hangat"
+        ],
+        "serving": "1 cup (350 ml)",
+        "calories": 95,
+        "protein": 2.8,
+        "carbs": 16.5,
+        "fat": 2.2,
+        "sugar": 13.8,
+        "fiber": 0.5,
+        "sodium": 45,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Susu & Protein"
+    },
+    {
+        "name": "Taro Cheese Macchiato",
+        "aliases": [
+            "taro cheese tea",
+            "taro macchiato",
+            "minuman taro krim keju"
+        ],
+        "serving": "1 cup (350 ml)",
+        "calories": 88,
+        "protein": 2.4,
+        "carbs": 13.5,
+        "fat": 3.0,
+        "sugar": 11.0,
+        "fiber": 0.5,
+        "sodium": 75,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Red Velvet Cheese Tea",
+        "aliases": [
+            "red velvet cheese",
+            "red velvet macchiato",
+            "krim keju red velvet"
+        ],
+        "serving": "1 cup (350 ml)",
+        "calories": 86,
+        "protein": 2.2,
+        "carbs": 13.0,
+        "fat": 3.1,
+        "sugar": 10.8,
+        "fiber": 0.4,
+        "sodium": 80,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Es Lumut Cokelat Susu",
+        "aliases": [
+            "es lumut viral",
+            "es lumut coklat",
+            "es jelly lumut susu evaporasi"
+        ],
+        "serving": "1 cup (300 ml)",
+        "calories": 75,
+        "protein": 2.2,
+        "carbs": 12.0,
+        "fat": 2.1,
+        "sugar": 10.5,
+        "fiber": 0.9,
+        "sodium": 45,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Dalgona Coffee Cream",
+        "aliases": [
+            "dalgona coffee",
+            "kopi dalgona viral",
+            "whipped coffee susu"
+        ],
+        "serving": "1 gelas (250 ml)",
+        "calories": 90,
+        "protein": 2.6,
+        "carbs": 14.0,
+        "fat": 2.7,
+        "sugar": 12.5,
+        "fiber": 0.3,
+        "sodium": 40,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Kopi & Kafein"
+    },
+    {
+        "name": "Espresso Tonic (Sparkling Coffee)",
+        "aliases": [
+            "espresso tonic",
+            "sparkling coffee",
+            "kopi soda lemon",
+            "americano tonic"
+        ],
+        "serving": "1 gelas (250 ml)",
+        "calories": 34,
+        "protein": 0.3,
+        "carbs": 8.2,
+        "fat": 0.0,
+        "sugar": 8.0,
+        "fiber": 0.0,
+        "sodium": 12,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Kopi & Kafein"
+    },
+    {
+        "name": "Es Semangka India Viral",
+        "aliases": [
+            "es semangka viral",
+            "es semangka india",
+            "es semangka cocopandan susu"
+        ],
+        "serving": "1 cup (350 ml)",
+        "calories": 52,
+        "protein": 0.8,
+        "carbs": 12.0,
+        "fat": 0.3,
+        "sugar": 10.8,
+        "fiber": 0.5,
+        "sodium": 15,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Pistachio Milkshake Viral",
+        "aliases": [
+            "pistachio milkshake",
+            "milkshake pistachio",
+            "susu pistachio creamy"
+        ],
+        "serving": "1 cup (300 ml)",
+        "calories": 115,
+        "protein": 3.8,
+        "carbs": 14.5,
+        "fat": 5.0,
+        "sugar": 12.8,
+        "fiber": 1.2,
+        "sodium": 65,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Susu & Protein"
+    },
+    {
+        "name": "Bir Pletok Khas Betawi",
+        "aliases": [
+            "bir pletok",
+            "bir pletok betawi jahe secang",
+            "wedang bir pletok rempah"
+        ],
+        "serving": "1 botol / gelas (250 ml)",
+        "calories": 42,
+        "protein": 0.4,
+        "carbs": 10.2,
+        "fat": 0.1,
+        "sugar": 9.5,
+        "fiber": 0.2,
+        "sodium": 15,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Es Selendang Mayang Betawi",
+        "aliases": [
+            "selendang mayang",
+            "es selendang mayang",
+            "kue hunkwe selendang mayang"
+        ],
+        "serving": "1 mangkok (300 ml)",
+        "calories": 88,
+        "protein": 1.2,
+        "carbs": 16.5,
+        "fat": 2.2,
+        "sugar": 12.5,
+        "fiber": 0.6,
+        "sodium": 35,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Es Pala Khas Bogor",
+        "aliases": [
+            "es buah pala",
+            "es pala bogor",
+            "manisan pala dingin"
+        ],
+        "serving": "1 gelas (250 ml)",
+        "calories": 48,
+        "protein": 0.3,
+        "carbs": 12.0,
+        "fat": 0.1,
+        "sugar": 11.2,
+        "fiber": 0.8,
+        "sodium": 10,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Teh Talua Khas Minangkabau",
+        "aliases": [
+            "teh talua",
+            "teh telur minang",
+            "teh talua padang kocok"
+        ],
+        "serving": "1 gelas (200 ml)",
+        "calories": 82,
+        "protein": 3.8,
+        "carbs": 11.0,
+        "fat": 2.6,
+        "sugar": 9.5,
+        "fiber": 0.1,
+        "sodium": 32,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Teh & Herbal"
+    },
+    {
+        "name": "Kopi Joss Khas Jogja",
+        "aliases": [
+            "kopi joss",
+            "kopi arang membara",
+            "kopi jos malioboro",
+            "kopi joss angkringan"
+        ],
+        "serving": "1 cangkir (150 ml)",
+        "calories": 45,
+        "protein": 0.5,
+        "carbs": 10.5,
+        "fat": 0.2,
+        "sugar": 10.0,
+        "fiber": 0.1,
+        "sodium": 14,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Kopi & Kafein"
+    },
+    {
+        "name": "Kopi Kothok Jawa Timur",
+        "aliases": [
+            "kopi kothok",
+            "kopi kothok cepu",
+            "kopi tubruk kothok panci"
+        ],
+        "serving": "1 cangkir (150 ml)",
+        "calories": 48,
+        "protein": 0.6,
+        "carbs": 11.2,
+        "fat": 0.2,
+        "sugar": 10.5,
+        "fiber": 0.1,
+        "sodium": 12,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Kopi & Kafein"
+    },
+    {
+        "name": "Es Laksamana Mengamuk Riau",
+        "aliases": [
+            "es laksamana mengamuk",
+            "laksamana mengamuk mangga kuini",
+            "minuman khas riau laksamana"
+        ],
+        "serving": "1 mangkok (250 ml)",
+        "calories": 78,
+        "protein": 1.1,
+        "carbs": 14.8,
+        "fat": 1.8,
+        "sugar": 12.0,
+        "fiber": 1.1,
+        "sodium": 25,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Es Air Mata Pengantin Riau",
+        "aliases": [
+            "es air mata pengantin",
+            "air mata pengantin riau",
+            "es selasih agar-agar"
+        ],
+        "serving": "1 gelas (250 ml)",
+        "calories": 52,
+        "protein": 0.4,
+        "carbs": 12.8,
+        "fat": 0.1,
+        "sugar": 11.8,
+        "fiber": 0.7,
+        "sodium": 18,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Es Goyobod Khas Bandung",
+        "aliases": [
+            "es goyobod",
+            "goyobod bandung garut",
+            "es hunkwe santan kelapa"
+        ],
+        "serving": "1 mangkok (300 ml)",
+        "calories": 84,
+        "protein": 1.4,
+        "carbs": 15.2,
+        "fat": 2.2,
+        "sugar": 11.5,
+        "fiber": 1.2,
+        "sodium": 32,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Minuman Tradisional & Manis"
+    },
+    {
+        "name": "Jamu Gula Asam Dingin",
+        "aliases": [
+            "jamu gula asem",
+            "gula asam jawa segar",
+            "minuman asam jawa dingin"
+        ],
+        "serving": "1 botol / gelas (250 ml)",
+        "calories": 39,
+        "protein": 0.3,
+        "carbs": 9.6,
+        "fat": 0.1,
+        "sugar": 8.8,
+        "fiber": 0.4,
+        "sodium": 15,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Teh & Herbal"
+    },
+    {
+        "name": "Wedang Uwuh Khas Imogiri",
+        "aliases": [
+            "wedang uwuh",
+            "wedang sampah rempah imogiri",
+            "wedang secang cengkeh"
+        ],
+        "serving": "1 gelas (200 ml)",
+        "calories": 35,
+        "protein": 0.2,
+        "carbs": 8.5,
+        "fat": 0.1,
+        "sugar": 8.0,
+        "fiber": 0.2,
+        "sodium": 10,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Teh & Herbal"
+    },
+    {
+        "name": "Susu Telur Madu Jahe (STMJ)",
+        "aliases": [
+            "stmj hangat",
+            "stmj stamina",
+            "susu telur madu jahe"
+        ],
+        "serving": "1 cangkir (220 ml)",
+        "calories": 98,
+        "protein": 4.5,
+        "carbs": 13.0,
+        "fat": 3.2,
+        "sugar": 10.5,
+        "fiber": 0.3,
+        "sodium": 55,
+        "item_type": "drink",
+        "unit": "ml",
+        "category": "Susu & Protein"
+    },
+    {
+        "name": "Nasi Padang Rendang",
+        "aliases": [
+            "nasi padang",
+            "nasi rendang",
+            "nasi bungkus padang",
+            "padang rendang"
+        ],
+        "serving": "1 porsi (350g)",
+        "calories": 680,
+        "protein": 28.0,
+        "carbs": 75.0,
+        "fat": 31.0,
+        "sugar": 4.5,
+        "fiber": 3.2,
+        "sodium": 620,
+        "item_type": "food",
+        "unit": "gram",
+        "category": "Karbohidrat & Nasi"
+    }
+]

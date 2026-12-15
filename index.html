@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriScan | Analisis Nutrisi Makanan & Minuman Sehat</title>
+    <meta name="description" content="NutriScan membantu Anda mengecek kandungan kalori, gula, protein, lemak, dan nutrisi lengkap pada makanan dan minuman favorit Anda secara instan dan akurat.">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js for Animated Macro & Comparison Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Canvas Confetti for Interactive Health Quiz -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- DATALIST GLOBAL UNTUK AUTOCOMPLETE PENCARIAN -->
+    <datalist id="food-list">
+        {% for item in available_foods %}
+        <option value="{{ item.name }}">{{ item.name }} ({{ item.calories }} kcal / {{ item.serving }})</option>
+        {% endfor %}
+    </datalist>
+
+    <!-- NAVBAR -->
+    <header class="navbar-wrapper">
+        <nav class="navbar">
+            <a href="/" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-leaf"></i></span>
+                <span class="logo-text">Nutri<span class="logo-accent">Scan</span></span>
+                <span class="logo-badge">Makanan & Minuman</span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#search"><i class="fa-solid fa-magnifying-glass"></i> Analisis</a>
+                <a href="#builder"><i class="fa-solid fa-layer-group"></i> Racik Menu <span class="nav-new-pill">Baru</span></a>
+                <a href="#planner"><i class="fa-solid fa-utensils"></i> Meal Plan</a>
+                <a href="#explorer"><i class="fa-solid fa-compass"></i> Katalog Gizi</a>
+                <a href="#comparison"><i class="fa-solid fa-code-compare"></i> Bandingkan</a>
+                <a href="#diary"><i class="fa-solid fa-book-bookmark"></i> Jurnal
+                    {% if diary_summary and diary_summary.entry_count > 0 %}
+                    <span class="nav-counter">{{ diary_summary.entry_count }}</span>
+                    {% endif %}
+                </a>
+                <a href="#quiz"><i class="fa-solid fa-trophy"></i> Kuis Gizi</a>
+                <a href="#education"><i class="fa-solid fa-graduation-cap"></i> Edukasi</a>
+            </div>
+
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Ganti Tema Gelap/Terang" title="Ganti Tema">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#search" class="nav-cta-btn">
+                    <i class="fa-solid fa-bolt"></i> Cek Nutrisi Sekarang
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-pill">
+                    <i class="fa-solid fa-utensils"></i> &nbsp;<i class="fa-solid fa-mug-hot"></i> &nbsp;Platform Analisis Nutrisi Makanan & Minuman
+                </div>
+
+                <h1 class="hero-title">
+                    Ketahui Nutrisi di Balik<br>
+                    <span class="gradient-text">Makanan & Minuman Anda.</span>
+                </h1>
+
+                <p class="hero-description">
+                    NutriScan membantu Anda memeriksa kalori, kadar gula, protein, lemak, dan kebutuhan hidrasi harian baik dari makanan padat maupun minuman kekinian. Kendalikan pola makan dan minum Anda dengan lebih cerdas.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#search" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-magnifying-glass"></i> Cek Nutrisi Menu
+                    </a>
+                    <a href="#builder" class="btn btn-builder-cta btn-lg">
+                        <i class="fa-solid fa-layer-group"></i> Racik Sepiring Menu
+                    </a>
+                    <a href="#planner" class="btn btn-outline btn-lg">
+                        <i class="fa-solid fa-utensils"></i> Smart Meal Plan
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-num">{{ total_items_count }}+</span>
+                        <span class="stat-label">Makanan & Minuman</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-num">{{ total_drinks_count }}</span>
+                        <span class="stat-label">Menu Minuman & Kopi</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-num">{{ total_foods_count }}</span>
+                        <span class="stat-label">Menu Makanan Padat</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-card-wrapper">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900&auto=format&fit=crop&q=80" alt="Makanan dan minuman bernutrisi sehat" class="hero-img">
+
+                    <!-- Floating Card 1: Makanan & Minuman -->
+                    <div class="floating-badge badge-top-left">
+                        <div class="floating-icon icon-flame"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                        <div>
+                            <div class="floating-title">Makanan & Minuman</div>
+                            <div class="floating-sub">Kalori & Gula Terhitung</div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Card 2: Hidrasi Sehat -->
+                    <div class="floating-badge badge-bottom-right">
+                        <div class="floating-icon icon-drink"><i class="fa-solid fa-droplet"></i></div>
+                        <div>
+                            <div class="floating-title">Pantau Hidrasi (ml)</div>
+                            <div class="floating-sub">Target 2.000 ml Harian</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEARCH & NUTRITION ANALYZER SECTION -->
+    <section class="section search-section" id="search">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag"><i class="fa-solid fa-magnifying-glass-chart"></i> ANALISIS NUTRISI LENGKAP</span>
+                <h2 class="section-title">Apa yang Anda Makan atau Minum Hari Ini?</h2>
+                <p class="section-subtitle">
+                    Ketik nama makanan atau minuman favorit Anda untuk melihat rincian kalori, kadar gula, makronutrisi, serta label gizi lengkap.
+                </p>
+            </div>
+
+            <div class="search-card">
+                <!-- TYPE TOGGLE FILTER (SEMUA / MAKANAN / MINUMAN) -->
+                <div class="search-type-tabs">
+                    <button type="button" class="type-tab-btn active" onclick="filterTypeSearch('all', this)">
+                        <i class="fa-solid fa-layer-group"></i> Semua ({{ total_items_count }})
+                    </button>
+                    <button type="button" class="type-tab-btn" onclick="filterTypeSearch('food', this)">
+                        <i class="fa-solid fa-utensils"></i> Makanan ({{ total_foods_count }})
+                    </button>
+                    <button type="button" class="type-tab-btn" onclick="filterTypeSearch('drink', this)">
+                        <i class="fa-solid fa-mug-hot"></i> Minuman ({{ total_drinks_count }})
+                    </button>
+                </div>
+
+                <form action="/search" method="POST" class="search-form" id="searchForm">
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input
+                            type="text"
+                            name="food"
+                            id="foodSearchInput"
+                            list="food-list"
+                            placeholder="Cari makanan atau minuman, cth: Cromboloni, Seblak Rafael, Butterscotch Latte, Es Teh Solo..."
+                            value="{{ searched if searched else '' }}"
+                            autocomplete="off"
+                            required
+                        >
+                        {% if searched %}
+                        <button type="button" class="btn-clear-input" id="clearSearchInput" title="Bersihkan pencarian">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-search">
+                        <i class="fa-solid fa-bolt"></i> Analisis Nutrisi
+                    </button>
+                </form>
+
+                <!-- Quick suggestion chips (Makanan & Minuman Viral & Populer) -->
+                <div class="search-chips" id="searchChipsContainer">
+                    <span class="chips-label"><i class="fa-solid fa-fire"></i> Tren & Populer:</span>
+                    <!-- Minuman Populer & Viral -->
+                    <button type="button" class="chip-item chip-drink" onclick="quickSearch('Butterscotch Sea Salt Latte')"><i class="fa-solid fa-mug-hot"></i> Butterscotch Latte 🔥</button>
+                    <button type="button" class="chip-item chip-drink" onclick="quickSearch('Es Teh Solo Jumbo Manis Melati')"><i class="fa-solid fa-glass-water"></i> Es Teh Solo Jumbo 🔥</button>
+                    <button type="button" class="chip-item chip-drink" onclick="quickSearch('Bir Pletok Khas Betawi')"><i class="fa-solid fa-wine-glass"></i> Bir Pletok 🇮🇩</button>
+                    <button type="button" class="chip-item chip-drink" onclick="quickSearch('Es Cokelat Celup Roti Kental')"><i class="fa-solid fa-mug-saucer"></i> Es Cokelat Celup 🔥</button>
+                    <button type="button" class="chip-item chip-drink" onclick="quickSearch('Matcha Cheese Foam Tea')"><i class="fa-solid fa-leaf"></i> Matcha Cheese Tea</button>
+                    <button type="button" class="chip-item chip-drink" onclick="quickSearch('Kopi Joss Khas Jogja')"><i class="fa-solid fa-fire"></i> Kopi Joss 🇮🇩</button>
+                    <button type="button" class="chip-item chip-drink" onclick="quickSearch('Kopi Hitam')"><i class="fa-solid fa-mug-hot"></i> Kopi Hitam</button>
+                    <button type="button" class="chip-item chip-drink" onclick="quickSearch('Air Kelapa Murni')"><i class="fa-solid fa-droplet"></i> Air Kelapa</button>
+                    <!-- Makanan Populer & Viral -->
+                    <button type="button" class="chip-item chip-food" onclick="quickSearch('Cromboloni Cokelat')"><i class="fa-solid fa-cookie-bite"></i> Cromboloni 🔥</button>
+                    <button type="button" class="chip-item chip-food" onclick="quickSearch('Mie Gacoan Level 3 Pedas Gurih')"><i class="fa-solid fa-fire-flame-curved"></i> Mie Gacoan 🔥</button>
+                    <button type="button" class="chip-item chip-food" onclick="quickSearch('Seblak Coet Rafael')"><i class="fa-solid fa-pepper-hot"></i> Seblak Rafael 🔥</button>
+                    <button type="button" class="chip-item chip-food" onclick="quickSearch('Milk Bun Thailand')"><i class="fa-solid fa-bread-slice"></i> Milk Bun 🔥</button>
+                    <button type="button" class="chip-item chip-food" onclick="quickSearch('Sate Taichan Daging Ayam')"><i class="fa-solid fa-drumstick-bite"></i> Sate Taichan</button>
+                    <button type="button" class="chip-item chip-food" onclick="quickSearch('Sate Maranggi Sapi Purwakarta')"><i class="fa-solid fa-utensils"></i> Sate Maranggi 🇮🇩</button>
+                    <button type="button" class="chip-item chip-food" onclick="quickSearch('Daifuku Mochi Strawberry')"><i class="fa-solid fa-apple-whole"></i> Mochi Strawberry</button>
+                    <button type="button" class="chip-item chip-food" onclick="quickSearch('Nasi Goreng')"><i class="fa-solid fa-bowl-rice"></i> Nasi Goreng</button>
+                    <button type="button" class="chip-item chip-food" onclick="quickSearch('Dada Ayam Rebus')"><i class="fa-solid fa-dumbbell"></i> Dada Ayam</button>
+                    <button type="button" class="chip-item chip-food" onclick="quickSearch('Tempe Goreng')"><i class="fa-solid fa-cubes-stacked"></i> Tempe Goreng</button>
+                </div>
+            </div>
+
+            <!-- RESULT DISPLAY -->
+            {% if result %}
+            <div class="result-container" id="nutritionResult">
+                <div class="result-header-card">
+                    <div class="result-title-group">
+                        <div class="result-badge-top">
+                            {% if result.item_type == 'drink' %}
+                            <i class="fa-solid fa-mug-saucer"></i> Kategori: Minuman
+                            {% else %}
+                            <i class="fa-solid fa-utensils"></i> Kategori: Makanan
+                            {% endif %}
+                        </div>
+                        <h3 class="result-food-name">{{ result.name }}</h3>
+                        <p class="result-serving-info">
+                            <i class="fa-solid fa-scale-balanced"></i> Takaran Saji Standar: <strong>{{ result.serving }}</strong> ({{ result.portion }} {{ result.unit }})
+                        </p>
+                    </div>
+
+                    <!-- Calorie Hero Box -->
+                    <div class="calorie-hero-box">
+                        <div class="calorie-hero-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                        <div class="calorie-hero-number">{{ result.calories }}</div>
+                        <div class="calorie-hero-unit">Kilokalori (kcal)</div>
+                        <div class="calorie-hero-akg">{{ result.akg.calories }}% dari target harian 2000 kcal</div>
+                    </div>
+                </div>
+
+                <!-- NUTRI-SCORE RATING CARD -->
+                {% if result.nutri_score %}
+                <div class="nutriscore-banner">
+                    <div class="nutriscore-left">
+                        <span class="nutriscore-title"><i class="fa-solid fa-shield-heart"></i> NUTRI-SCORE RESMI</span>
+                        <div class="nutriscore-scale">
+                            <span class="score-letter score-a {% if result.nutri_score.grade == 'A' %}active{% endif %}">A</span>
+                            <span class="score-letter score-b {% if result.nutri_score.grade == 'B' %}active{% endif %}">B</span>
+                            <span class="score-letter score-c {% if result.nutri_score.grade == 'C' %}active{% endif %}">C</span>
+                            <span class="score-letter score-d {% if result.nutri_score.grade == 'D' %}active{% endif %}">D</span>
+                            <span class="score-letter score-e {% if result.nutri_score.grade == 'E' %}active{% endif %}">E</span>
+                        </div>
+                    </div>
+                    <div class="nutriscore-right">
+                        <div class="nutriscore-grade-badge" style="background-color: {{ result.nutri_score.color }};">
+                            Grade {{ result.nutri_score.grade }}
+                        </div>
+                        <h4 class="nutriscore-heading">{{ result.nutri_score.title }}</h4>
+                        <p class="nutriscore-desc">{{ result.nutri_score.desc }}</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- SMART NUTRITION BADGES -->
+                {% if result.badges %}
+                <div class="badges-wrapper">
+                    <span class="badges-title"><i class="fa-solid fa-award"></i> Karakteristik Nutrisi:</span>
+                    <div class="badges-list">
+                        {% for badge in result.badges %}
+                        <div class="smart-badge {{ badge.type }}" title="{{ badge.desc }}">
+                            <i class="fa-solid {{ badge.icon }}"></i>
+                            <span>{{ badge.label }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- MACRONUTRIENT DISTRIBUTION BAR -->
+                <div class="macro-breakdown-card">
+                    <div class="macro-card-header">
+                        <h4><i class="fa-solid fa-chart-pie"></i> Distribusi Kalori Makronutrisi</h4>
+                        <span class="macro-note">Rasio energi dari Karbohidrat, Protein, dan Lemak</span>
+                    </div>
+
+                    <div class="macro-visual-split">
+                        <div class="macro-bars-col">
+                            <div class="macro-stacked-bar">
+                                <div class="bar-segment bar-carbs" style="width: {{ result.macro_pct.carbs }}%;" title="Karbohidrat {{ result.macro_pct.carbs }}%"></div>
+                                <div class="bar-segment bar-protein" style="width: {{ result.macro_pct.protein }}%;" title="Protein {{ result.macro_pct.protein }}%"></div>
+                                <div class="bar-segment bar-fat" style="width: {{ result.macro_pct.fat }}%;" title="Lemak {{ result.macro_pct.fat }}%"></div>
+                            </div>
+
+                            <div class="macro-legend-grid">
+                                <div class="macro-legend-item">
+                                    <span class="legend-color-dot dot-carbs"></span>
+                                    <div>
+                                        <div class="legend-name">Karbohidrat</div>
+                                        <div class="legend-val"><strong>{{ result.carbs }}g</strong> ({{ result.macro_pct.carbs }}% kalori)</div>
+                                    </div>
+                                </div>
+                                <div class="macro-legend-item">
+                                    <span class="legend-color-dot dot-protein"></span>
+                                    <div>
+                                        <div class="legend-name">Protein</div>
+                                        <div class="legend-val"><strong>{{ result.protein }}g</strong> ({{ result.macro_pct.protein }}% kalori)</div>
+                                    </div>
+                                </div>
+                                <div class="macro-legend-item">
+                                    <span class="legend-color-dot dot-fat"></span>
+                                    <div>
+                                        <div class="legend-name">Lemak Total</div>
+                                        <div class="legend-val"><strong>{{ result.fat }}g</strong> ({{ result.macro_pct.fat }}% kalori)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Donut Chart Container -->
+                        <div class="macro-chart-col">
+                            <div class="donut-canvas-holder">
+                                <canvas id="macroDonutChart" width="130" height="130" data-carbs="{{ result.macro_pct.carbs }}" data-protein="{{ result.macro_pct.protein }}" data-fat="{{ result.macro_pct.fat }}"></canvas>
+                                <div class="donut-center-text">
+                                    <span class="donut-cals">{{ result.calories }}</span>
+                                    <span class="donut-unit">kcal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 NUTRIENT CARDS -->
+                <div class="nutrients-grid">
+                    <!-- Gula (Sangat penting bagi minuman & makanan) -->
+                    <div class="nutrient-card card-sugar">
+                        <div class="nutrient-card-top">
+                            <div class="nutrient-icon"><i class="fa-solid fa-cubes"></i></div>
+                            <span class="nutrient-akg-tag">{{ result.akg.sugar }}% Batas Gula</span>
+                        </div>
+                        <div class="nutrient-val">{{ result.sugar }} <small>g</small></div>
+                        <div class="nutrient-name">Kandungan Gula</div>
+                        <div class="nutrient-bar-track">
+                            <div class="nutrient-bar-fill fill-sugar" style="width: {{ result.akg.sugar }}%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Protein -->
+                    <div class="nutrient-card card-protein">
+                        <div class="nutrient-card-top">
+                            <div class="nutrient-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                            <span class="nutrient-akg-tag">{{ result.akg.protein }}% AKG</span>
+                        </div>
+                        <div class="nutrient-val">{{ result.protein }} <small>g</small></div>
+                        <div class="nutrient-name">Protein</div>
+                        <div class="nutrient-bar-track">
+                            <div class="nutrient-bar-fill fill-protein" style="width: {{ result.akg.protein }}%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Karbohidrat -->
+                    <div class="nutrient-card card-carbs">
+                        <div class="nutrient-card-top">
+                            <div class="nutrient-icon"><i class="fa-solid fa-bowl-rice"></i></div>
+                            <span class="nutrient-akg-tag">{{ result.akg.carbs }}% AKG</span>
+                        </div>
+                        <div class="nutrient-val">{{ result.carbs }} <small>g</small></div>
+                        <div class="nutrient-name">Karbohidrat</div>
+                        <div class="nutrient-bar-track">
+                            <div class="nutrient-bar-fill fill-carbs" style="width: {{ result.akg.carbs }}%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Lemak Total -->
+                    <div class="nutrient-card card-fat">
+                        <div class="nutrient-card-top">
+                            <div class="nutrient-icon"><i class="fa-solid fa-bacon"></i></div>
+                            <span class="nutrient-akg-tag">{{ result.akg.fat }}% AKG</span>
+                        </div>
+                        <div class="nutrient-val">{{ result.fat }} <small>g</small></div>
+                        <div class="nutrient-name">Lemak Total</div>
+                        <div class="nutrient-bar-track">
+                            <div class="nutrient-bar-fill fill-fat" style="width: {{ result.akg.fat }}%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Serat Pangan -->
+                    <div class="nutrient-card card-fiber">
+                        <div class="nutrient-card-top">
+                            <div class="nutrient-icon"><i class="fa-solid fa-seedling"></i></div>
+                            <span class="nutrient-akg-tag">{{ result.akg.fiber }}% AKG</span>
+                        </div>
+                        <div class="nutrient-val">{{ result.fiber }} <small>g</small></div>
+                        <div class="nutrient-name">Serat Pangan</div>
+                        <div class="nutrient-bar-track">
+                            <div class="nutrient-bar-fill fill-fiber" style="width: {{ result.akg.fiber }}%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Natrium -->
+                    <div class="nutrient-card card-sodium">
+                        <div class="nutrient-card-top">
+                            <div class="nutrient-icon"><i class="fa-solid fa-prescription-bottle"></i></div>
+                            <span class="nutrient-akg-tag">{{ result.akg.sodium }}% AKG</span>
+                        </div>
+                        <div class="nutrient-val">{{ result.sodium }} <small>mg</small></div>
+                        <div class="nutrient-name">Natrium / Sodium</div>
+                        <div class="nutrient-bar-track">
+                            <div class="nutrient-bar-fill fill-sodium" style="width: {{ result.akg.sodium }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXERCISE BURN EQUIVALENT -->
+                <div class="burn-card">
+                    <div class="burn-header">
+                        <h4><i class="fa-solid fa-person-running"></i> Berapa Lama Membakar {{ result.calories }} Kalori Ini?</h4>
+                        <span class="burn-sub">Estimasi durasi olahraga yang dibutuhkan tubuh untuk membakar kalori dari {% if result.item_type == 'drink' %}minuman{% else %}makanan{% endif %} ini:</span>
+                    </div>
+
+                    <div class="burn-grid">
+                        <div class="burn-item">
+                            <div class="burn-icon icon-walk"><i class="fa-solid fa-person-walking"></i></div>
+                            <div class="burn-info">
+                                <div class="burn-time">{{ result.burn.walking }} Menit</div>
+                                <div class="burn-type">Jalan Santai</div>
+                            </div>
+                        </div>
+
+                        <div class="burn-item">
+                            <div class="burn-icon icon-run"><i class="fa-solid fa-person-running"></i></div>
+                            <div class="burn-info">
+                                <div class="burn-time">{{ result.burn.running }} Menit</div>
+                                <div class="burn-type">Lari Santai</div>
+                            </div>
+                        </div>
+
+                        <div class="burn-item">
+                            <div class="burn-icon icon-bike"><i class="fa-solid fa-person-biking"></i></div>
+                            <div class="burn-info">
+                                <div class="burn-time">{{ result.burn.cycling }} Menit</div>
+                                <div class="burn-type">Bersepeda</div>
+                            </div>
+                        </div>
+
+                        <div class="burn-item">
+                            <div class="burn-icon icon-swim"><i class="fa-solid fa-person-swimming"></i></div>
+                            <div class="burn-info">
+                                <div class="burn-time">{{ result.burn.swimming }} Menit</div>
+                                <div class="burn-type">Berenang</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS FOR THIS ITEM -->
+                <div class="result-actions-card">
+                    <div class="result-action-text">
+                        <h5>Ingin mencatat atau membandingkan?</h5>
+                        <p>Catat langsung ke Jurnal Harian Anda atau bandingkan dengan menu lain.</p>
+                    </div>
+                    <div class="result-action-buttons">
+                        <form action="/diary" method="POST" class="inline-form">
+                            <input type="hidden" name="food" value="{{ result.name }}">
+                            <input type="hidden" name="portion" value="{{ result.portion }}">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa-solid fa-plus"></i> Tambah ke Jurnal Harian
+                            </button>
+                        </form>
+                        <a href="#comparison" class="btn btn-outline" onclick="prefillCompare('{{ result.name }}')">
+                            <i class="fa-solid fa-code-compare"></i> Bandingkan Menu Ini
+                        </a>
+                        <a href="#portion" class="btn btn-secondary" onclick="prefillPortion('{{ result.name }}')">
+                            <i class="fa-solid fa-scale-balanced"></i> Hitung Porsi/Volume
+                        </a>
+                        <button type="button" class="btn btn-share" onclick="copyNutritionSummary('{{ result.name }}', '{{ result.calories }}', '{{ result.protein }}', '{{ result.carbs }}', '{{ result.fat }}', '{{ result.sugar }}', '{{ result.nutri_score.grade if result.nutri_score else 'A' }}')">
+                            <i class="fa-solid fa-share-nodes"></i> Salin Ringkasan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {% elif searched %}
+            <!-- ITEM NOT FOUND STATE -->
+            <div class="not-found-card" id="nutritionResult">
+                <div class="not-found-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                <h3>Menu Tidak Ditemukan</h3>
+                <p>Maaf, kami belum menemukan data untuk "<strong>{{ searched }}</strong>". Pastikan penulisan sudah benar atau coba pilih dari rekomendasi berikut:</p>
+
+                {% if suggestions %}
+                <div class="suggestions-box">
+                    <span class="suggestions-label">Mungkin yang Anda maksud:</span>
+                    <div class="suggestions-pills">
+                        {% for s in suggestions %}
+                        <button type="button" class="btn-suggestion" onclick="quickSearch('{{ s }}')">
+                            <i class="fa-solid fa-utensils"></i> {{ s }}
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- MIX & MATCH MEAL / COMBO BUILDER SECTION -->
+    <section class="section builder-section" id="builder">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag section-tag-builder"><i class="fa-solid fa-layer-group"></i> RACIK MENU KOMBO</span>
+                <h2 class="section-title">Kalkulator Racikan Sepiring & Minuman Kustom</h2>
+                <p class="section-subtitle">
+                    Gabungkan beberapa lauk, nasi, dan minuman sekaligus untuk menghitung total kalori, gula, garam, serta Nutri-Score keseluruhan dalam satu paket makan!
+                </p>
+            </div>
+
+            <div class="builder-container">
+                <!-- Left: Builder Input & Item List -->
+                <div class="builder-form-card">
+                    <div class="builder-presets-box">
+                        <span class="preset-hint"><i class="fa-solid fa-wand-magic-sparkles"></i> Coba Paket Instan Populer:</span>
+                        <div class="builder-preset-chips">
+                            <button type="button" class="preset-chip" onclick="loadBuilderPreset('warteg')">🍛 Paket Warteg Seimbang</button>
+                            <button type="button" class="preset-chip" onclick="loadBuilderPreset('gym')">💪 Paket Tinggi Protein Gym</button>
+                            <button type="button" class="preset-chip" onclick="loadBuilderPreset('nongkrong')">☕ Nongkrong Kafe Viral</button>
+                            <button type="button" class="preset-chip" onclick="loadBuilderPreset('sarapan')">🥣 Sarapan Nusantara</button>
+                        </div>
+                    </div>
+
+                    <div class="builder-add-row">
+                        <div class="builder-input-group">
+                            <label for="builderFoodInput"><i class="fa-solid fa-utensils"></i> Tambah Makanan / Minuman</label>
+                            <input type="text" id="builderFoodInput" list="food-list" class="form-control" placeholder="Ketik menu, cth: Nasi Putih, Ayam Geprek, Kopi Susu...">
+                        </div>
+                        <div class="builder-portion-group">
+                            <label for="builderPortionInput"><i class="fa-solid fa-scale-balanced"></i> Porsi (g / ml)</label>
+                            <input type="number" id="builderPortionInput" class="form-control" value="100" min="1" max="3000" step="10">
+                        </div>
+                        <button type="button" class="btn btn-primary builder-add-btn" onclick="addBuilderItem()">
+                            <i class="fa-solid fa-plus"></i> Tambah
+                        </button>
+                    </div>
+
+                    <div class="builder-items-header">
+                        <h5><i class="fa-solid fa-plate-wheat"></i> Daftar Racikan Anda (<span id="builderItemCount">0</span> item)</h5>
+                        <button type="button" class="btn-clear-builder" onclick="clearBuilderItems()">
+                            <i class="fa-solid fa-trash"></i> Kosongkan
+                        </button>
+                    </div>
+
+                    <div class="builder-items-list" id="builderItemsList">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Right: Live Combined Nutrition Result -->
+                <div class="builder-result-card" id="builderResultCard">
+                    <div class="builder-result-head">
+                        <div>
+                            <span class="builder-pill-tag"><i class="fa-solid fa-chart-pie"></i> TOTAL NUTRISI GABUNGAN</span>
+                            <h3 class="builder-total-cals"><span id="builderTotalCals">0</span> <small>kcal</small></h3>
+                            <p class="builder-mass-info" id="builderMassInfo">0g makanan &bull; 0 ml minuman</p>
+                        </div>
+                        <div class="builder-score-box">
+                            <span class="builder-score-label">Nutri-Score</span>
+                            <div class="builder-grade-circle" id="builderGradeCircle">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Combined Macro Bar -->
+                    <div class="builder-macro-bar-wrap">
+                        <div class="macro-stacked-bar">
+                            <div class="bar-segment bar-carbs" id="builderBarCarbs" style="width: 34%;"></div>
+                            <div class="bar-segment bar-protein" id="builderBarProtein" style="width: 33%;"></div>
+                            <div class="bar-segment bar-fat" id="builderBarFat" style="width: 33%;"></div>
+                        </div>
+                        <div class="builder-macro-legend">
+                            <span><i class="fa-solid fa-circle text-sky"></i> Karbo <strong id="builderPctCarbs">0%</strong></span>
+                            <span><i class="fa-solid fa-circle text-purple"></i> Protein <strong id="builderPctProt">0%</strong></span>
+                            <span><i class="fa-solid fa-circle text-amber"></i> Lemak <strong id="builderPctFat">0%</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Combined 6 Nutrient Boxes -->
+                    <div class="builder-stats-grid">
+                        <div class="builder-stat-box">
+                            <span>Protein</span>
+                            <strong id="builderTotalProt">0g</strong>
+                        </div>
+                        <div class="builder-stat-box">
+                            <span>Karbohidrat</span>
+                            <strong id="builderTotalCarbs">0g</strong>
+                        </div>
+                        <div class="builder-stat-box">
+                            <span>Lemak</span>
+                            <strong id="builderTotalFat">0g</strong>
+                        </div>
+                        <div class="builder-stat-box">
+                            <span>Gula Total</span>
+                            <strong id="builderTotalSugar">0g</strong>
+                        </div>
+                        <div class="builder-stat-box">
+                            <span>Serat</span>
+                            <strong id="builderTotalFiber">0g</strong>
+                        </div>
+                        <div class="builder-stat-box">
+                            <span>Natrium</span>
+                            <strong id="builderTotalSodium">0mg</strong>
+                        </div>
+                    </div>
+
+                    <div class="builder-grade-note" id="builderGradeNote">
+                        Tambahkan makanan atau minuman di sebelah kiri untuk melihat analisis paket makan Anda.
+                    </div>
+
+                    <div class="builder-actions">
+                        <button type="button" class="btn btn-primary btn-block" onclick="saveBuilderToDiary()">
+                            <i class="fa-solid fa-bookmark"></i> Simpan Seluruh Racikan ke Jurnal Harian
+                        </button>
+                        <button type="button" class="btn btn-outline btn-block" onclick="copyBuilderSummary()">
+                            <i class="fa-solid fa-share-nodes"></i> Salin Ringkasan Racikan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SMART MEAL PLANNER GENERATOR SECTION -->
+    <section class="section planner-section" id="planner">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag section-tag-planner"><i class="fa-solid fa-calendar-check"></i> RENCANA MAKAN CERDAS</span>
+                <h2 class="section-title">Generator Menu Sehat Harian Otomatis</h2>
+                <p class="section-subtitle">
+                    Dapatkan rekomendasi kombinasi sarapan, makan siang, camilan sore, makan malam, dan hidrasi yang seimbang sesuai target diet Anda.
+                </p>
+            </div>
+
+            <div class="planner-card">
+                <!-- Goal Selector Buttons -->
+                <div class="planner-goal-tabs">
+                    <button type="button" class="goal-tab-btn active" onclick="loadMealPlan('deficit', this)">
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+                        <span>Defisit Kalori (Fat Loss)</span>
+                    </button>
+                    <button type="button" class="goal-tab-btn" onclick="loadMealPlan('bulking', this)">
+                        <i class="fa-solid fa-dumbbell"></i>
+                        <span>Tinggi Protein (Otot)</span>
+                    </button>
+                    <button type="button" class="goal-tab-btn" onclick="loadMealPlan('balanced', this)">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>Gizi Seimbang Nusantara</span>
+                    </button>
+                    <button type="button" class="goal-tab-btn" onclick="loadMealPlan('lowsugar', this)">
+                        <i class="fa-solid fa-cube"></i>
+                        <span>Rendah Gula (Diabetes-friendly)</span>
+                    </button>
+                    <button type="button" class="goal-tab-btn" onclick="loadMealPlan('budget', this)">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>Hemat Anak Kos</span>
+                    </button>
+                </div>
+
+                <!-- Plan Header Info -->
+                <div class="planner-summary-header">
+                    <div class="plan-info-text">
+                        <h3 id="planTitle">Defisit Kalori & Fat Loss</h3>
+                        <p id="planDesc">Target ~1.400 - 1.550 kcal. Tinggi protein & serat alami untuk kenyang lama tanpa kalori berlebih.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-refresh-plan" onclick="regenerateMealPlan()">
+                        <i class="fa-solid fa-arrows-rotate"></i> Acak Menu Baru
+                    </button>
+                </div>
+
+                <!-- Daily Macro Target Tally -->
+                <div class="planner-totals-grid" id="planTotalsGrid">
+                    <div class="plan-total-item total-cal">
+                        <span class="total-label"><i class="fa-solid fa-fire"></i> Total Energi</span>
+                        <span class="total-num" id="totalPlanCal">1,450 <small>kcal</small></span>
+                    </div>
+                    <div class="plan-total-item total-prot">
+                        <span class="total-label"><i class="fa-solid fa-dumbbell"></i> Protein</span>
+                        <span class="total-num" id="totalPlanProt">98 <small>g</small></span>
+                    </div>
+                    <div class="plan-total-item total-carb">
+                        <span class="total-label"><i class="fa-solid fa-bowl-rice"></i> Karbohidrat</span>
+                        <span class="total-num" id="totalPlanCarb">145 <small>g</small></span>
+                    </div>
+                    <div class="plan-total-item total-fat">
+                        <span class="total-label"><i class="fa-solid fa-droplet"></i> Lemak Sehat</span>
+                        <span class="total-num" id="totalPlanFat">42 <small>g</small></span>
+                    </div>
+                    <div class="plan-total-item total-sugar">
+                        <span class="total-label"><i class="fa-solid fa-cubes"></i> Gula Total</span>
+                        <span class="total-num" id="totalPlanSugar">14 <small>g</small></span>
+                    </div>
+                    <div class="plan-total-item total-water">
+                        <span class="total-label"><i class="fa-solid fa-water"></i> Hidrasi Terencana</span>
+                        <span class="total-num" id="totalPlanLiquid">1,150 <small>ml</small></span>
+                    </div>
+                </div>
+
+                <!-- Meal Plan Timeline / Cards -->
+                <div class="planner-meals-grid" id="planMealsList">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <div class="planner-footer-actions">
+                    <button type="button" class="btn btn-primary btn-lg" onclick="addAllPlanMealsToDiary()">
+                        <i class="fa-solid fa-bookmark"></i> Masukkan Seluruh Menu ke Jurnal Hari Ini
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOD & BEVERAGE EXPLORER SECTION -->
+    <section class="section explorer-section" id="explorer">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag section-tag-explorer"><i class="fa-solid fa-compass"></i> KATALOG LENGKAP</span>
+                <h2 class="section-title">Eksplorasi {{ total_items_count }}+ Makanan & Minuman</h2>
+                <p class="section-subtitle">
+                    Temukan menu terbaik berdasarkan kriteria gizi spesifik Anda: tinggi protein, rendah kalori, atau tren terkini.
+                </p>
+            </div>
+
+            <div class="explorer-card">
+                <!-- Filter bar & search -->
+                <div class="explorer-toolbar">
+                    <div class="explorer-filter-pills" id="explorerFilterPills">
+                        <button type="button" class="exp-pill active" onclick="filterExplorer('all', this)">Semua ({{ total_items_count }})</button>
+                        <button type="button" class="exp-pill" onclick="filterExplorer('high_protein', this)"><i class="fa-solid fa-dumbbell"></i> Tinggi Protein (>12g)</button>
+                        <button type="button" class="exp-pill" onclick="filterExplorer('low_calorie', this)"><i class="fa-solid fa-feather"></i> Rendah Kalori (<80 kcal)</button>
+                        <button type="button" class="exp-pill" onclick="filterExplorer('low_sugar', this)"><i class="fa-solid fa-cubes"></i> Bebas/Rendah Gula (≤2g)</button>
+                        <button type="button" class="exp-pill" onclick="filterExplorer('viral', this)"><i class="fa-solid fa-fire"></i> Menu Viral 🔥</button>
+                        <button type="button" class="exp-pill" onclick="filterExplorer('nusantara', this)"><i class="fa-solid fa-utensils"></i> Khas Nusantara 🇮🇩</button>
+                        <button type="button" class="exp-pill" onclick="filterExplorer('drinks_only', this)"><i class="fa-solid fa-mug-hot"></i> Minuman Saja</button>
+                    </div>
+
+                    <div class="explorer-search-row">
+                        <div class="exp-search-input-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="explorerSearchInput" placeholder="Saring menu di katalog..." oninput="onExplorerSearchChange()">
+                        </div>
+                        <div class="exp-sort-box">
+                            <select id="explorerSortSelect" onchange="onExplorerSortChange()">
+                                <option value="default">Urutkan: Rekomendasi</option>
+                                <option value="cal_asc">Kalori: Terendah ke Tertinggi</option>
+                                <option value="cal_desc">Kalori: Tertinggi ke Terendah</option>
+                                <option value="prot_desc">Protein: Tertinggi</option>
+                                <option value="sugar_asc">Gula: Terendah</option>
+                                <option value="name_asc">Nama: A - Z</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Explorer Cards Grid -->
+                <div class="explorer-grid" id="explorerGrid">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <div class="explorer-pagination text-center" id="explorerPagination">
+                    <button type="button" class="btn btn-outline" id="btnLoadMoreExplorer" onclick="loadMoreExplorerItems()">
+                        <i class="fa-solid fa-angles-down"></i> Tampilkan Lebih Banyak Menu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOD & DRINK COMPARISON SECTION -->
+    <section class="section comparison-section" id="comparison">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag"><i class="fa-solid fa-code-compare"></i> KOMPARASI NUTRISI</span>
+                <h2 class="section-title">Bandingkan Dua Makanan atau Minuman</h2>
+                <p class="section-subtitle">
+                    Ketahui perbedaan kalori dan kadar gula sebelum memesan minuman manis, atau pilih lauk yang lebih bernutrisi tinggi.
+                </p>
+            </div>
+
+            <div class="comparison-card">
+                <form action="/compare" method="POST" class="comparison-form">
+                    <div class="comparison-input-group">
+                        <label for="food1Input"><i class="fa-solid fa-utensils"></i> Menu Pertama (Makanan / Minuman)</label>
+                        <input
+                            type="text"
+                            name="food1"
+                            id="food1Input"
+                            list="food-list"
+                            placeholder="Contoh: Kopi Hitam atau Nasi Putih"
+                            value="{{ food1_name if food1_name else '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="vs-circle">
+                        <span>VS</span>
+                    </div>
+
+                    <div class="comparison-input-group">
+                        <label for="food2Input"><i class="fa-solid fa-mug-hot"></i> Menu Kedua (Makanan / Minuman)</label>
+                        <input
+                            type="text"
+                            name="food2"
+                            id="food2Input"
+                            list="food-list"
+                            placeholder="Contoh: Kopi Susu atau Nasi Merah"
+                            value="{{ food2_name if food2_name else '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="comparison-submit-row">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fa-solid fa-scale-unbalanced-flip"></i> Bandingkan Nutrisi
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Shortcut comparisons (Food & Drink Mix) -->
+                <div class="quick-compare-chips">
+                    <span class="quick-label">Perbandingan Populer:</span>
+                    <!-- Drink Comparisons -->
+                    <button type="button" class="chip-item chip-drink" onclick="setCompare('Kopi Hitam', 'Kopi Susu')">☕ Kopi Hitam vs Kopi Susu</button>
+                    <button type="button" class="chip-item chip-drink" onclick="setCompare('Teh Tawar', 'Teh Manis')">🍵 Teh Tawar vs Teh Manis</button>
+                    <button type="button" class="chip-item chip-drink" onclick="setCompare('Air Kelapa Murni', 'Minuman Isotonik')">🥥 Air Kelapa vs Isotonik</button>
+                    <button type="button" class="chip-item chip-drink" onclick="setCompare('Jus Jeruk Murni', 'Boba Milk Tea')">🧃 Jus Jeruk vs Boba Milk Tea</button>
+                    <!-- Food Comparisons -->
+                    <button type="button" class="chip-item chip-food" onclick="setCompare('Nasi Putih', 'Nasi Merah')">🍚 Nasi Putih vs Nasi Merah</button>
+                    <button type="button" class="chip-item chip-food" onclick="setCompare('Dada Ayam Rebus', 'Ayam Goreng Lengkuas')">🍗 Dada Ayam vs Ayam Goreng</button>
+                </div>
+            </div>
+
+            <!-- COMPARISON RESULT -->
+            {% if comparison %}
+            <div class="comparison-result-card" id="comparisonResult">
+                <div class="comparison-header">
+                    <div class="comp-food-badge badge-f1">
+                        <span class="comp-badge-tag">Pilihan 1</span>
+                        <h4>{{ comparison.food1.name }}</h4>
+                        <div class="comp-cal">{{ comparison.food1.calories }} kcal</div>
+                        <small class="comp-serving">per {{ comparison.food1.serving }}</small>
+                    </div>
+
+                    <div class="comp-vs-divider">VS</div>
+
+                    <div class="comp-food-badge badge-f2">
+                        <span class="comp-badge-tag">Pilihan 2</span>
+                        <h4>{{ comparison.food2.name }}</h4>
+                        <div class="comp-cal">{{ comparison.food2.calories }} kcal</div>
+                        <small class="comp-serving">per {{ comparison.food2.serving }}</small>
+                    </div>
+                </div>
+
+                <!-- TABLE OF NUTRIENTS -->
+                <div class="table-responsive">
+                    <table class="nutri-table">
+                        <thead>
+                            <tr>
+                                <th>Nutrisi Standar</th>
+                                <th>{{ comparison.food1.name }}</th>
+                                <th>{{ comparison.food2.name }}</th>
+                                <th>Selisih & Catatan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong><i class="fa-solid fa-fire text-amber"></i> Kalori</strong></td>
+                                <td><span class="val-pill">{{ comparison.food1.calories }} kcal</span></td>
+                                <td><span class="val-pill">{{ comparison.food2.calories }} kcal</span></td>
+                                <td>
+                                    {% if comparison.diff.calories > 0 %}
+                                    <span class="diff-tag tag-more">{{ comparison.food1.name }} +{{ comparison.diff.calories }} kcal</span>
+                                    {% elif comparison.diff.calories < 0 %}
+                                    <span class="diff-tag tag-less">{{ comparison.food2.name }} +{{ -comparison.diff.calories }} kcal</span>
+                                    {% else %}
+                                    <span class="diff-tag tag-equal">Sama</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong><i class="fa-solid fa-cubes text-rose"></i> Gula</strong></td>
+                                <td><span class="val-pill">{{ comparison.food1.sugar }} g</span></td>
+                                <td><span class="val-pill">{{ comparison.food2.sugar }} g</span></td>
+                                <td>
+                                    {% if comparison.diff.sugar > 0 %}
+                                    <span class="diff-tag tag-less">{{ comparison.food1.name }} lebih manis (+{{ comparison.diff.sugar }}g gula)</span>
+                                    {% elif comparison.diff.sugar < 0 %}
+                                    <span class="diff-tag tag-less">{{ comparison.food2.name }} lebih manis (+{{ -comparison.diff.sugar }}g gula)</span>
+                                    {% else %}
+                                    <span class="diff-tag tag-equal">Sama</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong><i class="fa-solid fa-dumbbell text-purple"></i> Protein</strong></td>
+                                <td><span class="val-pill">{{ comparison.food1.protein }} g</span></td>
+                                <td><span class="val-pill">{{ comparison.food2.protein }} g</span></td>
+                                <td>
+                                    {% if comparison.diff.protein > 0 %}
+                                    <span class="diff-tag tag-winner"><i class="fa-solid fa-trophy"></i> {{ comparison.food1.name }} (+{{ comparison.diff.protein }}g)</span>
+                                    {% elif comparison.diff.protein < 0 %}
+                                    <span class="diff-tag tag-winner"><i class="fa-solid fa-trophy"></i> {{ comparison.food2.name }} (+{{ -comparison.diff.protein }}g)</span>
+                                    {% else %}
+                                    <span class="diff-tag tag-equal">Sama</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong><i class="fa-solid fa-bowl-rice text-blue"></i> Karbohidrat</strong></td>
+                                <td><span class="val-pill">{{ comparison.food1.carbs }} g</span></td>
+                                <td><span class="val-pill">{{ comparison.food2.carbs }} g</span></td>
+                                <td>
+                                    {% if comparison.diff.carbs > 0 %}
+                                    <span class="diff-tag">{{ comparison.food1.name }} (+{{ comparison.diff.carbs }}g)</span>
+                                    {% elif comparison.diff.carbs < 0 %}
+                                    <span class="diff-tag">{{ comparison.food2.name }} (+{{ -comparison.diff.carbs }}g)</span>
+                                    {% else %}
+                                    <span class="diff-tag tag-equal">Sama</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong><i class="fa-solid fa-bacon text-amber"></i> Lemak Total</strong></td>
+                                <td><span class="val-pill">{{ comparison.food1.fat }} g</span></td>
+                                <td><span class="val-pill">{{ comparison.food2.fat }} g</span></td>
+                                <td>
+                                    {% if comparison.diff.fat > 0 %}
+                                    <span class="diff-tag tag-less">{{ comparison.food1.name }} (+{{ comparison.diff.fat }}g lemak)</span>
+                                    {% elif comparison.diff.fat < 0 %}
+                                    <span class="diff-tag tag-less">{{ comparison.food2.name }} (+{{ -comparison.diff.fat }}g lemak)</span>
+                                    {% else %}
+                                    <span class="diff-tag tag-equal">Sama</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong><i class="fa-solid fa-seedling text-emerald"></i> Serat</strong></td>
+                                <td><span class="val-pill">{{ comparison.food1.fiber }} g</span></td>
+                                <td><span class="val-pill">{{ comparison.food2.fiber }} g</span></td>
+                                <td>
+                                    {% if comparison.diff.fiber > 0 %}
+                                    <span class="diff-tag tag-winner">{{ comparison.food1.name }} (+{{ comparison.diff.fiber }}g serat)</span>
+                                    {% elif comparison.diff.fiber < 0 %}
+                                    <span class="diff-tag tag-winner">{{ comparison.food2.name }} (+{{ -comparison.diff.fiber }}g serat)</span>
+                                    {% else %}
+                                    <span class="diff-tag tag-equal">Sama</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong><i class="fa-solid fa-prescription-bottle text-slate"></i> Natrium</strong></td>
+                                <td><span class="val-pill">{{ comparison.food1.sodium }} mg</span></td>
+                                <td><span class="val-pill">{{ comparison.food2.sodium }} mg</span></td>
+                                <td>
+                                    {% if comparison.diff.sodium > 0 %}
+                                    <span class="diff-tag tag-less">{{ comparison.food1.name }} (+{{ comparison.diff.sodium }}mg)</span>
+                                    {% elif comparison.diff.sodium < 0 %}
+                                    <span class="diff-tag tag-less">{{ comparison.food2.name }} (+{{ -comparison.diff.sodium }}mg)</span>
+                                    {% else %}
+                                    <span class="diff-tag tag-equal">Sama</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Radar Chart Visual Comparison -->
+                <div class="comparison-chart-card">
+                    <h4><i class="fa-solid fa-chart-line"></i> Grafik Radar Perbandingan Profil Gizi</h4>
+                    <div class="radar-chart-container">
+                        <canvas id="comparisonRadarChart"
+                            data-name1="{{ comparison.food1.name }}"
+                            data-name2="{{ comparison.food2.name }}"
+                            data-f1-cals="{{ comparison.food1.calories }}"
+                            data-f1-prot="{{ comparison.food1.protein }}"
+                            data-f1-fiber="{{ comparison.food1.fiber }}"
+                            data-f1-sugar="{{ comparison.food1.sugar }}"
+                            data-f1-fat="{{ comparison.food1.fat }}"
+                            data-f2-cals="{{ comparison.food2.calories }}"
+                            data-f2-prot="{{ comparison.food2.protein }}"
+                            data-f2-fiber="{{ comparison.food2.fiber }}"
+                            data-f2-sugar="{{ comparison.food2.sugar }}"
+                            data-f2-fat="{{ comparison.food2.fat }}"
+                        ></canvas>
+                    </div>
+                </div>
+
+                <p class="table-footnote">
+                    <i class="fa-solid fa-circle-info"></i> Nilai gizi dihitung berdasarkan takaran 100 gram (makanan) atau 100 ml (minuman).
+                </p>
+            </div>
+
+            {% elif compare_searched %}
+            <div class="not-found-card" id="comparisonResult">
+                <div class="not-found-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <h3>Salah Satu Menu Tidak Ditemukan</h3>
+                <p>Pastikan nama makanan atau minuman yang Anda masukkan sudah terdaftar di database NutriScan.</p>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- SMART PORTION & VOLUME CALCULATOR SECTION -->
+    <section class="section portion-section" id="portion">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag"><i class="fa-solid fa-scale-balanced"></i> KALKULATOR PORSI & VOLUME</span>
+                <h2 class="section-title">Hitung Nutrisi Berdasarkan Berat (g) / Volume (ml)</h2>
+                <p class="section-subtitle">
+                    Ketahui nilai nutrisi yang akurat sesuai takaran piring makanan atau ukuran gelas/cangkir minuman Anda.
+                </p>
+            </div>
+
+            <div class="portion-card">
+                <form action="/portion" method="POST" class="portion-form" id="portionForm">
+                    <div class="portion-inputs-grid">
+                        <div class="form-group">
+                            <label for="portionFoodSelect"><i class="fa-solid fa-utensils"></i> Pilih Makanan atau Minuman</label>
+                            <select name="food" id="portionFoodSelect" class="form-control" required onchange="onLivePortionChange()">
+                                <option value="">-- Pilih Menu Makanan atau Minuman --</option>
+                                <optgroup label="🥤 Aneka Minuman (Satuan ml)">
+                                    {% for drink in drink_items %}
+                                    <option value="{{ drink.name }}" data-type="drink" data-unit="ml" {% if selected_food == drink.name %}selected{% endif %}>
+                                        {{ drink.name }} ({{ drink.calories }} kcal / 100 ml)
+                                    </option>
+                                    {% endfor %}
+                                </optgroup>
+                                <optgroup label="🍛 Aneka Makanan (Satuan gram)">
+                                    {% for food in food_items %}
+                                    <option value="{{ food.name }}" data-type="food" data-unit="gram" {% if selected_food == food.name %}selected{% endif %}>
+                                        {{ food.name }} ({{ food.calories }} kcal / 100 gram)
+                                    </option>
+                                    {% endfor %}
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-with-val">
+                                <label for="portionSizeInput" id="portionInputLabel"><i class="fa-solid fa-weight-scale"></i> Takaran Porsi / Volume</label>
+                                <span class="portion-display-badge" id="portionBadgeVal">{{ entered_portion if entered_portion else '100' }} g/ml</span>
+                            </div>
+                            <input
+                                type="number"
+                                name="portion"
+                                id="portionSizeInput"
+                                class="form-control"
+                                min="10"
+                                max="2000"
+                                step="5"
+                                value="{{ entered_portion if entered_portion else '100' }}"
+                                placeholder="Contoh: 150 (g) atau 250 (ml)"
+                                required
+                                oninput="syncPortionSlider(this.value)"
+                            >
+                            <!-- Live Range Slider -->
+                            <input
+                                type="range"
+                                id="portionRangeSlider"
+                                class="range-slider"
+                                min="10"
+                                max="1000"
+                                step="5"
+                                value="{{ entered_portion if entered_portion else '100' }}"
+                                oninput="syncPortionInput(this.value)"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Quick Portion Buttons (Adapted for Food & Drinks) -->
+                    <div class="portion-quick-buttons" id="quickPortionButtonsContainer">
+                        <span class="quick-label">Takaran Cepat:</span>
+                        <button type="button" class="btn-quick-portion" onclick="setPortionVal(50)">50 g/ml</button>
+                        <button type="button" class="btn-quick-portion active" onclick="setPortionVal(100)">100 g/ml</button>
+                        <button type="button" class="btn-quick-portion" onclick="setPortionVal(150)">150 g/ml (Cangkir)</button>
+                        <button type="button" class="btn-quick-portion" onclick="setPortionVal(250)">250 ml (1 Gelas)</button>
+                        <button type="button" class="btn-quick-portion" onclick="setPortionVal(350)">350 ml (Gelas Besar)</button>
+                        <button type="button" class="btn-quick-portion" onclick="setPortionVal(500)">500 ml (1 Botol)</button>
+                    </div>
+
+                    <div class="portion-btn-wrapper">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fa-solid fa-calculator"></i> Hitung Nutrisi Takaran Ini
+                        </button>
+                    </div>
+                </form>
+
+                <!-- PORTION RESULT DISPLAY -->
+                <div id="livePortionResultContainer" {% if not portion_result %}style="display: none;"{% endif %}>
+                    <div class="portion-result-box" id="portionResult">
+                        <div class="portion-result-header">
+                            <div>
+                                <span class="sub-badge"><i class="fa-solid fa-check"></i> Hasil Perhitungan</span>
+                                <h3 id="portionFoodNameDisplay">{{ portion_result.name if portion_result else '' }}</h3>
+                                <p class="portion-meta">
+                                    Total Takaran: <strong id="portionWeightDisplay">{{ portion_result.portion if portion_result else '100' }}</strong> <span id="portionUnitDisplay">{{ portion_result.unit if portion_result else 'gram' }}</span>
+                                </p>
+                            </div>
+
+                            <div class="portion-cal-badge">
+                                <span class="cal-val" id="portionCaloriesDisplay">{{ portion_result.calories if portion_result else '0' }}</span>
+                                <span class="cal-unit">kcal</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Macro Grid for Portion -->
+                        <div class="portion-macro-grid">
+                            <div class="portion-macro-card macro-sug">
+                                <div class="pm-val"><span id="portionSugDisplay">{{ portion_result.sugar if portion_result else '0' }}</span> g</div>
+                                <div class="pm-label">Kadar Gula</div>
+                            </div>
+                            <div class="portion-macro-card macro-prot">
+                                <div class="pm-val"><span id="portionProtDisplay">{{ portion_result.protein if portion_result else '0' }}</span> g</div>
+                                <div class="pm-label">Protein</div>
+                            </div>
+                            <div class="portion-macro-card macro-carb">
+                                <div class="pm-val"><span id="portionCarbDisplay">{{ portion_result.carbs if portion_result else '0' }}</span> g</div>
+                                <div class="pm-label">Karbohidrat</div>
+                            </div>
+                            <div class="portion-macro-card macro-fat">
+                                <div class="pm-val"><span id="portionFatDisplay">{{ portion_result.fat if portion_result else '0' }}</span> g</div>
+                                <div class="pm-label">Lemak</div>
+                            </div>
+                            <div class="portion-macro-card macro-fib">
+                                <div class="pm-val"><span id="portionFibDisplay">{{ portion_result.fiber if portion_result else '0' }}</span> g</div>
+                                <div class="pm-label">Serat</div>
+                            </div>
+                            <div class="portion-macro-card macro-sod">
+                                <div class="pm-val"><span id="portionSodDisplay">{{ portion_result.sodium if portion_result else '0' }}</span> mg</div>
+                                <div class="pm-label">Natrium</div>
+                            </div>
+                        </div>
+
+                        <!-- 1-Click Save to Diary from Portion Calculator -->
+                        <div class="portion-save-row">
+                            <form action="/diary" method="POST" id="portionSaveDiaryForm">
+                                <input type="hidden" name="food" id="portionSaveFoodInput" value="{{ portion_result.name if portion_result else '' }}">
+                                <input type="hidden" name="portion" id="portionSavePortionInput" value="{{ portion_result.portion if portion_result else '100' }}">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa-solid fa-plus"></i> Simpan ke Jurnal Harian
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DAILY FOOD & DRINK DIARY SECTION -->
+    <section class="section diary-section" id="diary">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag"><i class="fa-solid fa-book-bookmark"></i> JURNAL MAKANAN & MINUMAN</span>
+                <h2 class="section-title">Pantau Asupan Nutrisi & Hidrasi Harian</h2>
+                <p class="section-subtitle">
+                    Catat menu makanan dan minuman Anda sepanjang hari. NutriScan akan memantau total kalori, makronutrisi, serta progres asupan cairan Anda.
+                </p>
+            </div>
+
+            <!-- DAILY NUTRITION SUMMARY DASHBOARD -->
+            <div class="diary-dashboard-card">
+                <div class="dashboard-top">
+                    <div>
+                        <span class="dash-subtitle"><i class="fa-regular fa-calendar-check"></i> Ringkasan Asupan Hari Ini</span>
+                        <h3 class="dash-title">Total Kalori: <span class="text-primary">{{ diary_summary.total_calories }}</span> / <span id="diaryTargetCalDisplay">{{ diary_summary.target_calories }}</span> kcal</h3>
+                    </div>
+                    <div class="dash-target-controls">
+                        <div class="dash-progress-badge">
+                            <span>{{ diary_summary.calorie_pct }}% dari target kalori</span>
+                        </div>
+                        <button type="button" class="btn-edit-targets" onclick="toggleTargetEditor()" title="Ubah target kalori & hidrasi harian">
+                            <i class="fa-solid fa-sliders"></i> Atur Target
+                        </button>
+                    </div>
+                </div>
+
+                <!-- INLINE TARGET EDITOR (Hidden by default) -->
+                <div class="target-editor-panel" id="targetEditorPanel" style="display: none;">
+                    <div class="target-editor-grid">
+                        <div class="target-input-col">
+                            <label for="customTargetCal"><i class="fa-solid fa-fire"></i> Target Kalori Harian (kcal)</label>
+                            <input type="number" id="customTargetCal" class="form-control" value="{{ diary_summary.target_calories }}" min="1000" max="6000" step="50">
+                        </div>
+                        <div class="target-input-col">
+                            <label for="customTargetLiquid"><i class="fa-solid fa-droplet"></i> Target Hidrasi Harian (ml)</label>
+                            <input type="number" id="customTargetLiquid" class="form-control" value="{{ diary_summary.target_liquid }}" min="1000" max="6000" step="100">
+                        </div>
+                        <div class="target-save-col">
+                            <button type="button" class="btn btn-primary" onclick="saveCustomTargets()">
+                                <i class="fa-solid fa-check"></i> Simpan Target
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Calorie Progress Bar -->
+                <div class="calorie-progress-container">
+                    <div class="calorie-progress-fill" style="width: {{ diary_summary.calorie_pct }}%;"></div>
+                </div>
+
+                <!-- HYDRATION PROGRESS ROW + QUICK WATER LOGGING -->
+                <div class="hydration-banner-row">
+                    <div class="hydration-icon"><i class="fa-solid fa-droplet"></i></div>
+                    <div class="hydration-info">
+                        <div class="hydration-top">
+                            <span class="hydration-title">Asupan Cairan / Minuman Hari Ini</span>
+                            <span class="hydration-val"><strong>{{ diary_summary.total_liquid_ml }}</strong> / {{ diary_summary.target_liquid }} ml ({{ diary_summary.liquid_pct }}%)</span>
+                        </div>
+                        <div class="hydration-bar-container">
+                            <div class="hydration-bar-fill" style="width: {{ diary_summary.liquid_pct }}%;"></div>
+                        </div>
+                        <div class="quick-water-actions">
+                            <span class="quick-water-label"><i class="fa-solid fa-bolt"></i> Catat Air Cepat:</span>
+                            <button type="button" class="btn-water-quick" onclick="quickLogWater(250)">+ 1 Gelas (250 ml)</button>
+                            <button type="button" class="btn-water-quick" onclick="quickLogWater(500)">+ 1 Tumbler (500 ml)</button>
+                            <button type="button" class="btn-water-quick" onclick="quickLogWater(600)">+ 1 Botol (600 ml)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="diary-visual-row">
+                    <div class="dashboard-stats-grid">
+                        <div class="dash-stat-box">
+                            <div class="dash-stat-icon icon-cals"><i class="fa-solid fa-fire"></i></div>
+                            <div>
+                                <div class="dash-stat-label">Sisa Kuota Kalori</div>
+                                <div class="dash-stat-val">{{ diary_summary.remaining_calories }} kcal</div>
+                            </div>
+                        </div>
+
+                        <div class="dash-stat-box">
+                            <div class="dash-stat-icon icon-prot"><i class="fa-solid fa-dumbbell"></i></div>
+                            <div>
+                                <div class="dash-stat-label">Total Protein</div>
+                                <div class="dash-stat-val">{{ diary_summary.total_protein }} g</div>
+                            </div>
+                        </div>
+
+                        <div class="dash-stat-box">
+                            <div class="dash-stat-icon icon-carb"><i class="fa-solid fa-bowl-rice"></i></div>
+                            <div>
+                                <div class="dash-stat-label">Total Karbohidrat</div>
+                                <div class="dash-stat-val">{{ diary_summary.total_carbs }} g</div>
+                            </div>
+                        </div>
+
+                        <div class="dash-stat-box">
+                            <div class="dash-stat-icon icon-fat"><i class="fa-solid fa-bacon"></i></div>
+                            <div>
+                                <div class="dash-stat-label">Total Lemak</div>
+                                <div class="dash-stat-val">{{ diary_summary.total_fat }} g</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if diary_summary.entry_count > 0 %}
+                    <div class="diary-macro-chart-box">
+                        <div class="diary-chart-canvas-wrap">
+                            <canvas id="diaryMacroChart"
+                                data-protein="{{ diary_summary.macro_split.protein }}"
+                                data-carbs="{{ diary_summary.macro_split.carbs }}"
+                                data-fat="{{ diary_summary.macro_split.fat }}"
+                            ></canvas>
+                        </div>
+                        <div class="diary-chart-legend">
+                            <span>Proporsi Energi Hari Ini:</span>
+                            <small>Karbo {{ diary_summary.macro_split.carbs }}% &bull; Protein {{ diary_summary.macro_split.protein }}% &bull; Lemak {{ diary_summary.macro_split.fat }}%</small>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="diary-layout-grid">
+                <!-- FORM TAMBAH JURNAL -->
+                <div class="diary-form-card">
+                    <div class="card-head">
+                        <h4><i class="fa-solid fa-plus-circle"></i> Catat Asupan Baru</h4>
+                        <p>Pilih makanan atau minuman yang Anda konsumsi hari ini.</p>
+                    </div>
+
+                    <form action="/diary" method="POST" class="diary-form">
+                        <div class="form-group">
+                            <label for="diaryFoodSelect"><i class="fa-solid fa-utensils"></i> Nama Makanan / Minuman</label>
+                            <select name="food" id="diaryFoodSelect" class="form-control" required onchange="updateDiaryInputUnit(this)">
+                                <option value="">-- Pilih Makanan atau Minuman --</option>
+                                <optgroup label="🥤 Minuman (ml)">
+                                    {% for drink in drink_items %}
+                                    <option value="{{ drink.name }}" data-unit="ml">{{ drink.name }} ({{ drink.calories }} kcal/100ml)</option>
+                                    {% endfor %}
+                                </optgroup>
+                                <optgroup label="🍛 Makanan (gram)">
+                                    {% for food in food_items %}
+                                    <option value="{{ food.name }}" data-unit="gram">{{ food.name }} ({{ food.calories }} kcal/100g)</option>
+                                    {% endfor %}
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="diaryPortionInput" id="diaryPortionLabel"><i class="fa-solid fa-weight-scale"></i> Takaran Porsi (gram / ml)</label>
+                            <input
+                                type="number"
+                                name="portion"
+                                id="diaryPortionInput"
+                                class="form-control"
+                                min="1"
+                                max="5000"
+                                step="5"
+                                placeholder="Contoh: 150 (g) atau 250 (ml)"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fa-solid fa-bookmark"></i> Simpan ke Jurnal Harian
+                        </button>
+                    </form>
+                </div>
+
+                <!-- DAFTAR CATATAN HARIAN -->
+                <div class="diary-records-card">
+                    <div class="card-head space-between">
+                        <div>
+                            <h4><i class="fa-solid fa-list-check"></i> Riwayat Konsumsi Hari Ini</h4>
+                            <p>Daftar makanan dan minuman yang tercatat.</p>
+                        </div>
+                        <div class="diary-head-actions">
+                            {% if diary_entries %}
+                            <button type="button" class="btn-receipt-diary" onclick="openNutritionReceiptModal()" title="Cetak Struk Nutrisi Hari Ini">
+                                <i class="fa-solid fa-receipt"></i> Struk Nutrisi
+                            </button>
+                            <a href="/diary/export" class="btn-export-diary" title="Unduh Riwayat CSV">
+                                <i class="fa-solid fa-file-csv"></i> Ekspor CSV
+                            </a>
+                            <form action="/diary/clear" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin mengosongkan seluruh catatan jurnal?');" class="inline-form">
+                                <button type="submit" class="btn-clear-diary" title="Kosongkan semua riwayat">
+                                    <i class="fa-solid fa-trash-can"></i> Hapus Semua
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="diary-entries-list">
+                        {% if diary_entries %}
+                            {% for entry in diary_entries %}
+                            <div class="diary-entry-item">
+                                <div class="entry-info">
+                                    <div class="entry-header-row">
+                                        <span class="entry-type-pill {% if entry.item_type == 'drink' %}type-pill-drink{% else %}type-pill-food{% endif %}">
+                                            {% if entry.item_type == 'drink' %}<i class="fa-solid fa-mug-hot"></i> Minuman{% else %}<i class="fa-solid fa-utensils"></i> Makanan{% endif %}
+                                        </span>
+                                        <h5 class="entry-food-name">{{ entry.food }}</h5>
+                                        <span class="entry-date-badge"><i class="fa-regular fa-clock"></i> {{ entry.date }}</span>
+                                    </div>
+                                    <div class="entry-metrics">
+                                        <span class="metric-portion"><i class="fa-solid fa-weight-hanging"></i> {{ entry.portion }} {{ entry.unit }}</span>
+                                        <span class="metric-cal"><i class="fa-solid fa-fire"></i> <strong>{{ entry.calories }}</strong> kcal</span>
+                                        <span class="metric-macro">P: {{ entry.protein }}g | K: {{ entry.carbs }}g | L: {{ entry.fat }}g</span>
+                                    </div>
+                                </div>
+
+                                <div class="entry-actions">
+                                    <form action="/diary/delete/{{ entry.id }}" method="POST" onsubmit="return confirm('Hapus entri ini dari jurnal?');">
+                                        <button type="submit" class="btn-delete-entry" title="Hapus entri ini">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="diary-empty-state">
+                                <div class="empty-icon"><i class="fa-regular fa-clipboard"></i></div>
+                                <h5>Belum Ada Catatan Asupan</h5>
+                                <p>Mulai tambahkan makanan dan minuman harian Anda untuk melihat total kalori dan hidrasi hari ini!</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BONUS: INTERACTIVE BMI & DAILY CALORIE CALCULATOR SECTION -->
+    <section class="section bmi-section" id="bmi">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag"><i class="fa-solid fa-calculator"></i> KALKULATOR KESEHATAN</span>
+                <h2 class="section-title">Hitung Indeks Massa Tubuh (IMT) & Kebutuhan Kalori</h2>
+                <p class="section-subtitle">
+                    Ketahui berat badan ideal Anda dan estimasi kebutuhan kalori harian (TDEE) untuk menyelaraskan porsi makan dan minum harian.
+                </p>
+            </div>
+
+            <div class="bmi-card">
+                <div class="bmi-grid">
+                    <!-- BMI Form -->
+                    <div class="bmi-form-col">
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-venus-mars"></i> Jenis Kelamin</label>
+                            <div class="gender-radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="bmi_gender" value="male" checked id="genderMale"> Pria
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="bmi_gender" value="female" id="genderFemale"> Wanita
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="bmi-two-col">
+                            <div class="form-group">
+                                <label for="bmiAge"><i class="fa-solid fa-cake-candles"></i> Usia (Tahun)</label>
+                                <input type="number" id="bmiAge" class="form-control" value="22" min="10" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="bmiHeight"><i class="fa-solid fa-ruler-vertical"></i> Tinggi Badan (cm)</label>
+                                <input type="number" id="bmiHeight" class="form-control" value="170" min="50" max="250">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bmiWeight"><i class="fa-solid fa-weight-scale"></i> Berat Badan (kg)</label>
+                            <input type="number" id="bmiWeight" class="form-control" value="65" min="20" max="300" step="0.5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bmiActivity"><i class="fa-solid fa-person-running"></i> Tingkat Aktivitas Harian</label>
+                            <select id="bmiActivity" class="form-control">
+                                <option value="1.2">Jarang Berolahraga (Sedentari)</option>
+                                <option value="1.375" selected>Ringan (Olahraga 1-3 hari/minggu)</option>
+                                <option value="1.55">Sedang (Olahraga 3-5 hari/minggu)</option>
+                                <option value="1.725">Aktif (Olahraga 6-7 hari/minggu)</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-block" onclick="calculateBMI()">
+                            <i class="fa-solid fa-calculator"></i> Hitung IMT & Kebutuhan Kalori
+                        </button>
+                    </div>
+
+                    <!-- BMI Result Card -->
+                    <div class="bmi-result-col">
+                        <div class="bmi-result-box" id="bmiResultBox">
+                            <div class="bmi-score-wrapper">
+                                <div class="bmi-badge-title">Skor Indeks Massa Tubuh (IMT)</div>
+                                <div class="bmi-number" id="bmiValue">22.5</div>
+                                <div class="bmi-status-pill status-normal" id="bmiStatus">Berat Badan Ideal / Normal</div>
+                            </div>
+
+                            <div class="bmi-meter">
+                                <div class="bmi-meter-bar">
+                                    <span class="bar-seg meter-under" title="Kurus (< 18.5)"></span>
+                                    <span class="bar-seg meter-normal" title="Ideal (18.5 - 24.9)"></span>
+                                    <span class="bar-seg meter-over" title="Kelebihan (25 - 29.9)"></span>
+                                    <span class="bar-seg meter-obese" title="Obesitas (>= 30)"></span>
+                                </div>
+                                <div class="meter-labels">
+                                    <span>&lt;18.5 Kurus</span>
+                                    <span>18.5 - 24.9 Ideal</span>
+                                    <span>25 - 29.9 Lebih</span>
+                                    <span>&ge;30 Obesitas</span>
+                                </div>
+                            </div>
+
+                            <div class="tdee-recommendation-box">
+                                <h5><i class="fa-solid fa-fire text-amber"></i> Rekomendasi Kalori Harian (TDEE):</h5>
+                                <div class="tdee-cal-highlight">
+                                    <span id="tdeeValue">2,250</span> <small>kcal/hari</small>
+                                </div>
+                                <p class="tdee-desc" id="tdeeAdvice">
+                                    Pertahankan asupan makanan dan minuman dengan kuota kalori ini untuk menjaga berat badan optimal.
+                                </p>
+                                <div class="tdee-sync-actions">
+                                    <button type="button" class="btn btn-sm btn-primary" onclick="applyTdeeToDiary('maintain')">
+                                        <i class="fa-solid fa-check"></i> Pakai Sebagai Target Jurnal
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline" onclick="applyTdeeToDiary('deficit')">
+                                        <i class="fa-solid fa-arrow-trend-down"></i> Mode Defisit (-400 kcal)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUTRITION RECEIPT MODAL -->
+    <div class="receipt-modal-backdrop" id="receiptModal" style="display: none;">
+        <div class="receipt-modal-content">
+            <button type="button" class="receipt-close-btn" onclick="closeNutritionReceiptModal()">&times;</button>
+            <div class="receipt-paper" id="printableReceipt">
+                <div class="receipt-header">
+                    <div class="receipt-logo"><i class="fa-solid fa-leaf"></i> NUTRISCAN CAFE</div>
+                    <div class="receipt-subtitle">NUTRITION & HEALTH SUMMARY</div>
+                    <div class="receipt-divider">================================</div>
+                    <div class="receipt-meta">
+                        <div>TANGGAL : {{ diary_entries[0].date if diary_entries else 'Hari Ini' }}</div>
+                        <div>PASIEN  : Pahlawan Hidup Sehat</div>
+                        <div>KASIR   : NutriScan Nutrition Engine</div>
+                    </div>
+                    <div class="receipt-divider">--------------------------------</div>
+                </div>
+
+                <div class="receipt-items-list" id="receiptItemsList">
+                    {% for entry in diary_entries %}
+                    <div class="receipt-row">
+                        <span class="r-name">{{ entry.food }} ({{ entry.portion }}{{ entry.unit }})</span>
+                        <span class="r-cal">{{ entry.calories }} kcal</span>
+                    </div>
+                    <div class="receipt-row-sub">P:{{ entry.protein }}g | K:{{ entry.carbs }}g | L:{{ entry.fat }}g</div>
+                    {% endfor %}
+                    {% if not diary_entries %}
+                    <div class="receipt-row text-center">
+                        <span>(Belum ada entri makanan hari ini)</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="receipt-divider">================================</div>
+                <div class="receipt-totals">
+                    <div class="receipt-row bold">
+                        <span>TOTAL ASUPAN:</span>
+                        <span>{{ diary_summary.total_calories if diary_summary else 0 }} KCAL</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>TARGET HARIAN:</span>
+                        <span>{{ diary_summary.target_calories if diary_summary else 2000 }}.0 KCAL</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>SISA BUDGET:</span>
+                        <span>{{ diary_summary.remaining_calories if diary_summary else 2000 }} KCAL</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>TOTAL HIDRASI:</span>
+                        <span>{{ diary_summary.total_liquid_ml if diary_summary else 0 }} ML ({{ diary_summary.liquid_pct if diary_summary else 0 }}%)</span>
+                    </div>
+                    <div class="receipt-divider">--------------------------------</div>
+                    <div class="receipt-row">
+                        <span>TOTAL PROTEIN:</span>
+                        <span>{{ diary_summary.total_protein if diary_summary else 0 }}g</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>TOTAL KARBOHIDRAT:</span>
+                        <span>{{ diary_summary.total_carbs if diary_summary else 0 }}g</span>
+                    </div>
+                    <div class="receipt-row">
+                        <span>TOTAL LEMAK:</span>
+                        <span>{{ diary_summary.total_fat if diary_summary else 0 }}g</span>
+                    </div>
+                </div>
+
+                <div class="receipt-footer">
+                    <div class="receipt-divider">================================</div>
+                    <div class="receipt-barcode">||| | ||||| || |||||| | |||| |||</div>
+                    <p class="receipt-quote">"Tubuh sehat bukan takdir, tapi pilihan makanan harian Anda."</p>
+                    <p class="receipt-thanks">*** TERIMA KASIH TELAH HIDUP SEHAT ***</p>
+                </div>
+            </div>
+
+            <div class="receipt-actions">
+                <button type="button" class="btn btn-primary" onclick="printReceipt()"><i class="fa-solid fa-print"></i> Cetak / Simpan PDF</button>
+                <button type="button" class="btn btn-outline" onclick="copyReceiptText()"><i class="fa-solid fa-copy"></i> Salin Teks Struk</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE HEALTH QUIZ SECTION -->
+    <section class="section quiz-section" id="quiz">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag section-tag-quiz"><i class="fa-solid fa-trophy"></i> TANTANGAN ASOSIASI GIZI</span>
+                <h2 class="section-title">Kuis Mitos & Fakta Gizi Makanan & Minuman</h2>
+                <p class="section-subtitle">
+                    Uji wawasan nutrisi Anda melalui 8 pertanyaan interaktif seru. Buktikan seberapa paham Anda tentang makanan dan minuman sehari-hari!
+                </p>
+            </div>
+
+            <div class="quiz-card" id="quizCard">
+                <div class="quiz-progress-bar">
+                    <div class="quiz-progress-fill" id="quizProgressFill" style="width: 12.5%;"></div>
+                </div>
+
+                <div class="quiz-body" id="quizBody">
+                    <div class="quiz-step-info">
+                        <span class="quiz-step-badge" id="quizStepBadge">Pertanyaan 1 dari 8</span>
+                        <span class="quiz-score-badge" id="quizScoreBadge"><i class="fa-solid fa-star"></i> Skor: 0</span>
+                    </div>
+
+                    <h3 class="quiz-question-title" id="quizQuestionText">
+                        Apakah secangkir kopi susu gula aren memiliki kalori yang setara atau bahkan lebih banyak dari sepiring nasi putih?
+                    </h3>
+
+                    <div class="quiz-options-grid" id="quizOptionsGrid">
+                        <button type="button" class="quiz-opt-btn" onclick="submitQuizAnswer(true)">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>FAKTA (Benar Sekali)</span>
+                        </button>
+                        <button type="button" class="quiz-opt-btn" onclick="submitQuizAnswer(false)">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                            <span>MITOS (Salah / Tidak Benar)</span>
+                        </button>
+                    </div>
+
+                    <!-- Instant Explanation Box -->
+                    <div class="quiz-feedback-box" id="quizFeedbackBox" style="display: none;">
+                        <div class="feedback-status" id="feedbackStatus"></div>
+                        <p class="feedback-explanation" id="feedbackExplanation"></p>
+                        <button type="button" class="btn btn-primary" id="btnNextQuiz" onclick="nextQuizQuestion()">
+                            Pertanyaan Selanjutnya <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Completion Card (Hidden by default) -->
+                <div class="quiz-result-view" id="quizResultView" style="display: none;">
+                    <div class="quiz-result-trophy"><i class="fa-solid fa-medal"></i></div>
+                    <h3 id="quizFinalTitle">Hebat! Anda Menyelesaikan Kuis Gizi</h3>
+                    <div class="quiz-final-score">
+                        Skor Akhir Anda: <strong id="quizFinalScoreNum">5 / 5</strong>
+                    </div>
+                    <p class="quiz-final-desc" id="quizFinalDesc">
+                        Luar biasa! Pemahaman Anda seputar nutrisi makanan & minuman sangat tajam. Terus pertahankan pola makan seimbang Anda!
+                    </p>
+                    <div class="quiz-action-buttons">
+                        <button type="button" class="btn btn-primary" onclick="restartQuiz()">
+                            <i class="fa-solid fa-rotate-left"></i> Ulangi Kuis
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="shareQuizScore()">
+                            <i class="fa-solid fa-share-nodes"></i> Bagikan Skor
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUTRITION & BEVERAGE EDUCATION SECTION -->
+    <section class="section education-section" id="education">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag"><i class="fa-solid fa-graduation-cap"></i> EDUKASI GIZI & MINUMAN</span>
+                <h2 class="section-title">Wawasan Nutrisi & Fakta Ilmiah Makanan & Minuman</h2>
+                <p class="section-subtitle">
+                    Pahami peranan nutrisi seimbang, batas aman gula minuman, serta kumpulan fakta unik ilmiah seputar santapan dan minuman harian Anda.
+                </p>
+            </div>
+
+            <!-- EDUCATION CATEGORY TABS -->
+            <div class="edu-category-tabs">
+                <button type="button" class="edu-tab-btn active" onclick="filterEducationCategory('all', this)">
+                    <i class="fa-solid fa-layer-group"></i> Semua Topik Edukasi (12)
+                </button>
+                <button type="button" class="edu-tab-btn" onclick="filterEducationCategory('drink', this)">
+                    <i class="fa-solid fa-mug-hot"></i> Minuman & Hidrasi (6)
+                </button>
+                <button type="button" class="edu-tab-btn" onclick="filterEducationCategory('food', this)">
+                    <i class="fa-solid fa-utensils"></i> Makanan & Zat Gizi (6)
+                </button>
+            </div>
+
+            <div class="basics-grid">
+                <!-- 1. Gula Minuman (Drink) -->
+                <div class="edu-card card-highlight-border" data-edu-type="drink">
+                    <span class="edu-badge-category cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                    <div class="edu-icon icon-drink-alert"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <h3>Waspada Gula Minuman Manis & Boba</h3>
+                    <p>Satu cup boba brown sugar atau es teh manis bisa mengandung 20–45g gula (hampir 50–90% batas harian Kemenkes yaitu 50g atau 4 sdm per hari!). Kalori cair tidak memicu rasa kenyang seefektif makanan padat.</p>
+                    <div class="edu-sources">
+                        <strong>Tips Sehat:</strong> Pilih opsi <em>less sugar</em> (25-50%) atau ganti dengan air putih, teh tawar, atau kopi hitam tanpa gula.
+                    </div>
+                </div>
+
+                <!-- 2. Hidrasi Tubuh (Drink) -->
+                <div class="edu-card" data-edu-type="drink">
+                    <span class="edu-badge-category cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                    <div class="edu-icon icon-water"><i class="fa-solid fa-droplet"></i></div>
+                    <h3>Aturan Emas Hidrasi (Minimal 2 Liter)</h3>
+                    <p>Tubuh manusia terdiri dari 60% cairan. Dehidrasi ringan sebesar 2% saja terbukti menurunkan daya ingat, memicu sakit kepala, dan menimbulkan rasa lapar palsu (*hunger confusion*).</p>
+                    <div class="edu-sources">
+                        <strong>Kebutuhan Minimal:</strong> 2.000 ml (8 gelas) per hari, atau tambah 300–500 ml jika aktif berolahraga di cuaca panas.
+                    </div>
+                </div>
+
+                <!-- 3. Kopi & Teh (Drink) -->
+                <div class="edu-card" data-edu-type="drink">
+                    <span class="edu-badge-category cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                    <div class="edu-icon icon-coffee"><i class="fa-solid fa-mug-hot"></i></div>
+                    <h3>Superfood Antioksidan: Kopi & Teh</h3>
+                    <p>Kopi hitam murni dan teh hijau kaya asam klorogenat serta EGCG, senyawa antioksidan polifenol yang membantu memelihara kesehatan jantung dan merangsang pembakaran metabolisme energi basal.</p>
+                    <div class="edu-sources">
+                        <strong>Kunci Sehat:</strong> Hindari tambahan sirup manis atau krimer kental manis yang melipatgandakan kalori hingga 10x lipat.
+                    </div>
+                </div>
+
+                <!-- 4. Perbandingan Susu (Drink) -->
+                <div class="edu-card" data-edu-type="drink">
+                    <span class="edu-badge-category cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                    <div class="edu-icon icon-dairy"><i class="fa-solid fa-bottle-water"></i></div>
+                    <h3>Panduan Memilih Jenis Susu</h3>
+                    <p>Susu sapi & kedelai tertinggi protein (~3.3g/100ml). Susu almond terendah kalori (~15 kcal), sedangkan susu oat kaya serat larut *beta-glukan*. Pilih sesuai target diet dan toleransi laktosa Anda.</p>
+                    <div class="edu-sources">
+                        <strong>Rekomendasi:</strong> Gunakan susu *low-fat* atau susu nabati tanpa pemanis (*unsweetened*) untuk membatasi lemak jenuh.
+                    </div>
+                </div>
+
+                <!-- 5. Elektrolit Air Kelapa (Drink) -->
+                <div class="edu-card" data-edu-type="drink">
+                    <span class="edu-badge-category cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                    <div class="edu-icon icon-tea"><i class="fa-solid fa-seedling"></i></div>
+                    <h3>Elektrolit Alami vs Isotonik Kemasan</h3>
+                    <p>Air kelapa murni adalah cairan isotonik alami dengan konsentrasi kalium, magnesium, dan kalsium yang seimbang tanpa pewarna buatan, pemanis buatan, atau pengawet sintetis.</p>
+                    <div class="edu-sources">
+                        <strong>Waktu Terbaik:</strong> Sangat ideal diminum setelah berolahraga berat atau saat tubuh kehilangan banyak cairan tubuh.
+                    </div>
+                </div>
+
+                <!-- 6. Waktu Minum Air (Drink) -->
+                <div class="edu-card" data-edu-type="drink">
+                    <span class="edu-badge-category cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                    <div class="edu-icon icon-lemon"><i class="fa-solid fa-clock"></i></div>
+                    <h3>Waktu Terbaik Minum Air</h3>
+                    <p>Minum 1 gelas air putih 30 menit sebelum makan membantu melancarkan produksi enzim pencernaan lambung dan mencegah porsi makan berlebihan secara alami.</p>
+                    <div class="edu-sources">
+                        <strong>Tips:</strong> Hindari minum terlalu banyak saat sedang mengunyah makanan agar asam lambung tidak terlalu encer.
+                    </div>
+                </div>
+
+                <!-- 7. Protein (Food) -->
+                <div class="edu-card" data-edu-type="food">
+                    <span class="edu-badge-category cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                    <div class="edu-icon icon-egg"><i class="fa-solid fa-dumbbell"></i></div>
+                    <h3>Protein: Fondasi Sel & Pembakar Kalori</h3>
+                    <p>Mencerna protein membutuhkan energi metabolisme tertinggi (*Thermic Effect of Food* / TEF ~20–30% dari kalorinya sendiri), sehingga efektif menjaga massa otot dan rasa kenyang tahan lama.</p>
+                    <div class="edu-sources">
+                        <strong>Kebutuhan Harian:</strong> 0.8g – 1.6g per kg berat badan (cth: berat 60 kg = 48g – 96g protein per hari).
+                    </div>
+                </div>
+
+                <!-- 8. Karbohidrat (Food) -->
+                <div class="edu-card" data-edu-type="food">
+                    <span class="edu-badge-category cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                    <div class="edu-icon icon-rice"><i class="fa-solid fa-bowl-rice"></i></div>
+                    <h3>Karbohidrat Kompleks & Indeks Glikemik</h3>
+                    <p>Karbohidrat berindeks glikemik rendah (nasi merah, oatmeal, ubi) dicerna perlahan, mencegah lonjakan insulin mendadak yang memicu rasa kantuk (*food coma*) dan lapar cepat.</p>
+                    <div class="edu-sources">
+                        <strong>Sumber Terbaik:</strong> Nasi merah, kentang rebus, ubi cilembu panggang, roti gandum, dan oatmeal.
+                    </div>
+                </div>
+
+                <!-- 9. Lemak Sehat (Food) -->
+                <div class="edu-card" data-edu-type="food">
+                    <span class="edu-badge-category cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                    <div class="edu-icon icon-avocado"><i class="fa-solid fa-shield-heart"></i></div>
+                    <h3>Lemak Baik (HDL) vs Lemak Jahat (LDL)</h3>
+                    <p>Asam lemak tak jenuh ganda (Omega-3 pada salmon dan tuna) serta asam lemak tak jenuh tunggal pada alpukat menjaga kelenturan dinding arteri dan memelihara fungsi kognitif otak.</p>
+                    <div class="edu-sources">
+                        <strong>Batasi:</strong> Lemak trans pada gorengan deep-fried minyak jelantah berulang kali yang meningkatkan kolesterol LDL.
+                    </div>
+                </div>
+
+                <!-- 10. Serat Pangan (Food) -->
+                <div class="edu-card" data-edu-type="food">
+                    <span class="edu-badge-category cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                    <div class="edu-icon icon-fiber"><i class="fa-solid fa-seedling"></i></div>
+                    <h3>Serat Pangan & Kesehatan Usus</h3>
+                    <p>Serat larut (*soluble fiber*) bertindak sebagai prebiotik makanan bagi bakteri baik usus (*microbiome*), mengontrol penyerapan kolesterol, dan menstabilkan gula darah.</p>
+                    <div class="edu-sources">
+                        <strong>Target Harian:</strong> 25–30 gram per hari (diperoleh dari sayuran hijau, buah berkulit, chia seed, dan polong-polongan).
+                    </div>
+                </div>
+
+                <!-- 11. Mikronutrisi (Food) -->
+                <div class="edu-card" data-edu-type="food">
+                    <span class="edu-badge-category cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                    <div class="edu-icon icon-vitamins"><i class="fa-solid fa-capsules"></i></div>
+                    <h3>Mikronutrisi: Vitamin & Mineral Vital</h3>
+                    <p>Meskipun dibutuhkan dalam jumlah miligram/mikrogram, kekurangan zat besi menyebabkan anemia, kekurangan kalsium memicu pengeroposan tulang, dan zinc esensial untuk imunitas.</p>
+                    <div class="edu-sources">
+                        <strong>Prinsip:</strong> Konsumsi ragam warna makanan (*Eat the Rainbow*) agar kebutuhan aneka vitamin tercukupi alami.
+                    </div>
+                </div>
+
+                <!-- 12. Piring Sehat Kemenkes (Food) -->
+                <div class="edu-card" data-edu-type="food">
+                    <span class="edu-badge-category cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                    <div class="edu-icon icon-plate"><i class="fa-solid fa-utensils"></i></div>
+                    <h3>Panduan "Isi Piringku" Kemenkes RI</h3>
+                    <p>Standar proporsi sekali makan yang direkomendasikan ahli gizi Indonesia: 50% piring diisi sayur dan buah-buahan, 25% karbohidrat pokok, dan 25% lauk-pauk sumber protein berkualitas.</p>
+                    <div class="edu-sources">
+                        <strong>Gaya Hidup:</strong> Batasi konsumsi G4-G1-L5 (Maksimal 4 sdm Gula, 1 sdt Garam, 5 sdm Lemak per orang per hari).
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOD & DRINK UNIQUE FACTS -->
+            <div class="facts-wrapper">
+                <div class="facts-header text-center">
+                    <span class="section-tag"><i class="fa-solid fa-lightbulb"></i> TAHUKAH ANDA?</span>
+                    <h3 class="facts-title">24 Fakta Unik Ilmiah Seputar Makanan & Minuman</h3>
+                    <p class="section-subtitle">
+                        Temukan hal-hal mengejutkan dan fakta gizi ilmiah di balik santapan tradisional, minuman kekinian, dan menu viral harian Anda.
+                    </p>
+
+                    <!-- FACTS FILTER CHIPS -->
+                    <div class="facts-filter-chips">
+                        <button type="button" class="fact-filter-btn active" onclick="filterFactsCategory('all', this)">
+                            <i class="fa-solid fa-layer-group"></i> Semua Fakta (24)
+                        </button>
+                        <button type="button" class="fact-filter-btn" onclick="filterFactsCategory('drink', this)">
+                            <i class="fa-solid fa-mug-hot"></i> Fakta Minuman (12)
+                        </button>
+                        <button type="button" class="fact-filter-btn" onclick="filterFactsCategory('food', this)">
+                            <i class="fa-solid fa-utensils"></i> Fakta Makanan (12)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="facts-grid">
+                    <!-- FAKTA MINUMAN 1 -->
+                    <div class="fact-card fact-card-drink" data-fact-type="drink">
+                        <span class="fact-badge-tag cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                        <div class="fact-icon">☕</div>
+                        <h4>Kopi Hitam 0 Kalori vs Kopi Susu</h4>
+                        <p>Secangkir kopi hitam tanpa gula hanya mengandung ~2 kalori. Namun jika ditambahkan susu kental manis, gula aren, dan krimer, kalorinya melonjak jadi 180–250 kcal (setara sepiring nasi!).</p>
+                    </div>
+
+                    <!-- FAKTA MINUMAN 2 -->
+                    <div class="fact-card fact-card-drink" data-fact-type="drink">
+                        <span class="fact-badge-tag cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                        <div class="fact-icon">🥥</div>
+                        <h4>Air Kelapa Pernah Jadi Cairan Infus Darurat</h4>
+                        <p>Dalam situasi darurat Perang Pasifik, air kelapa murni steril pernah dipakai sebagai pengganti cairan infus intravena karena osmolaritas dan keseimbangan elektrolitnya menyerupai plasma darah manusia.</p>
+                    </div>
+
+                    <!-- FAKTA MINUMAN 3 -->
+                    <div class="fact-card fact-card-drink" data-fact-type="drink">
+                        <span class="fact-badge-tag cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                        <div class="fact-icon">🧋</div>
+                        <h4>Kalori 1 Cup Boba Setara 2 Piring Nasi</h4>
+                        <p>Satu gelas boba brown sugar ukuran medium mengandung 350–450 kcal dan 40–50g gula, setara dengan energi dua mangkuk nasi putih penuh tanpa memberi rasa kenyang yang lama.</p>
+                    </div>
+
+                    <!-- FAKTA MINUMAN 4 -->
+                    <div class="fact-card fact-card-drink" data-fact-type="drink">
+                        <span class="fact-badge-tag cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                        <div class="fact-icon">🥛</div>
+                        <h4>Susu Memadamkan Rasa Pedas Lebih Cepat</h4>
+                        <p>Protein <em>kasein</em> pada susu mengikat senyawa kapsaisin (zat kimia pedas berminyak pada cabai) dan melarutkannya dari lidah, sedangkan air putih justru hanya menyebarkan rasa pedas.</p>
+                    </div>
+
+                    <!-- FAKTA MINUMAN 5 -->
+                    <div class="fact-card fact-card-drink" data-fact-type="drink">
+                        <span class="fact-badge-tag cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                        <div class="fact-icon">🍵</div>
+                        <h4>Suhu Ideal Menyeduh Teh Hijau</h4>
+                        <p>Menyeduh teh hijau dengan air mendidih 100°C merusak polifenol antioksidan EGCG dan memicu rasa pahit getir. Suhu penyeduhan terbaik adalah 75°C–80°C agar nutrisi dan rasa alaminya terjaga.</p>
+                    </div>
+
+                    <!-- FAKTA MINUMAN 6 -->
+                    <div class="fact-card fact-card-drink" data-fact-type="drink">
+                        <span class="fact-badge-tag cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                        <div class="fact-icon">🥤</div>
+                        <h4>Kalori Cair vs Kalori Padat</h4>
+                        <p>Otak manusia tidak mencatat kalori cair seefektif makanan padat karena proses mengunyah tidak terjadi. Akibatnya, meminum 300 kalori manis sering kali tidak mengurangi porsi makan setelahnya.</p>
+                    </div>
+
+                    <!-- FAKTA MINUMAN 7 -->
+                    <div class="fact-card fact-card-drink" data-fact-type="drink">
+                        <span class="fact-badge-tag cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                        <div class="fact-icon">💧</div>
+                        <h4>Minum Air Dingin Tetap Membakar Kalori</h4>
+                        <p>Tubuh mengeluarkan sedikit energi metabolisme (~8 kcal per 500 ml air es) untuk menghangatkan suhu cairan yang masuk agar sesuai dengan suhu inti tubuh manusia (37°C).</p>
+                    </div>
+
+                    <!-- FAKTA MINUMAN 8 -->
+                    <div class="fact-card fact-card-drink" data-fact-type="drink">
+                        <span class="fact-badge-tag cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                        <div class="fact-icon">🍋</div>
+                        <h4>Lemon Mengandung Lebih Banyak Gula dari Stroberi</h4>
+                        <p>Secara persentase berat, 100g lemon mengandung ~2.5g gula, sedangkan stroberi hanya ~4.9g. Tingginya asam sitrat (5%) pada lemon menutupi rasa manis aslinya di lidah.</p>
+                    </div>
+
+                    <!-- FAKTA MINUMAN 9 -->
+                    <div class="fact-card fact-card-drink" data-fact-type="drink">
+                        <span class="fact-badge-tag cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                        <div class="fact-icon">🫖</div>
+                        <h4>Proses Oksigenasi pada Teh Tarik</h4>
+                        <p>Menuang teh tarik bolak-balik dari ketinggian menciptakan gelembung busa alami melalui aerasi udara, yang mendinginkan teh sekaligus melembutkan tekstur rasa tanpa perlu krimer berlebih.</p>
+                    </div>
+
+                    <!-- FAKTA MINUMAN 10 (VIRAL) -->
+                    <div class="fact-card fact-card-drink" data-fact-type="drink">
+                        <span class="fact-badge-tag cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                        <div class="fact-icon">🥤</div>
+                        <h4>Fenomena Es Teh Jumbo & Batas Gula Harian</h4>
+                        <p>Satu cup jumbo (500 ml) es teh manis pinggir jalan rata-rata mengandung 35–45g gula pasir murni. Satu porsi ini saja sudah menghabiskan 70–90% batas konsumsi gula harian Kemenkes (50g / 4 sdm).</p>
+                    </div>
+
+                    <!-- FAKTA MINUMAN 11 (NUSANTARA) -->
+                    <div class="fact-card fact-card-drink" data-fact-type="drink">
+                        <span class="fact-badge-tag cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                        <div class="fact-icon">🍷</div>
+                        <h4>Bir Pletok Betawi: 100% Bebas Alkohol</h4>
+                        <p>Meskipun bernama "bir", minuman khas Betawi ini 100% halal dan non-alkohol. Warna merah alaminya berasal dari kayu secang (*Caesalpinia sappan*), dipadu jahe dan rempah yang terbukti kaya antioksidan flavonoid.</p>
+                    </div>
+
+                    <!-- FAKTA MINUMAN 12 (TRADISIONAL) -->
+                    <div class="fact-card fact-card-drink" data-fact-type="drink">
+                        <span class="fact-badge-tag cat-badge-drink"><i class="fa-solid fa-mug-hot"></i> Minuman</span>
+                        <div class="fact-icon">🪵</div>
+                        <h4>Arang Membara pada Kopi Joss Mengikat Asam</h4>
+                        <p>Arang kayu membara yang dicelupkan ke dalam kopi joss khas Jogja bertindak mirip karbon aktif (*activated charcoal*), membantu mengikat sebagian keasaman kopi sehingga lebih nyaman bagi dinding lambung.</p>
+                    </div>
+
+                    <!-- FAKTA MAKANAN 10 -->
+                    <div class="fact-card fact-card-food" data-fact-type="food">
+                        <span class="fact-badge-tag cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                        <div class="fact-icon">🍌</div>
+                        <h4>Pisang Adalah Buah Beri Sejati</h4>
+                        <p>Secara ilmu botani, pisang dan semangka tergolong buah beri (*berry*) karena tumbuh dari bunga dengan satu ovarium, sedangkan stroberi bukan beri sejati karena bijinya berada di luar kulit.</p>
+                    </div>
+
+                    <!-- FAKTA MAKANAN 11 -->
+                    <div class="fact-card fact-card-food" data-fact-type="food">
+                        <span class="fact-badge-tag cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                        <div class="fact-icon">🥑</div>
+                        <h4>Alpukat: Buah Berlemak Bebas Kolesterol</h4>
+                        <p>Alpukat adalah salah satu buah langka yang rendah gula dan mengandung 77% kalori dari lemak tak jenuh tunggal (*oleic acid*). Lemak ini ramah jantung dan 100% bebas kolesterol.</p>
+                    </div>
+
+                    <!-- FAKTA MAKANAN 12 -->
+                    <div class="fact-card fact-card-food" data-fact-type="food">
+                        <span class="fact-badge-tag cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                        <div class="fact-icon">🥚</div>
+                        <h4>Warna Cangkang Telur Tidak Menentukan Nilai Gizi</h4>
+                        <p>Telur bercangkang cokelat vs putih memiliki kandungan protein, kalori, dan vitamin yang persis sama. Warna cangkang murni dipengaruhi oleh jenis genetika ras ayam petelur.</p>
+                    </div>
+
+                    <!-- FAKTA MAKANAN 13 -->
+                    <div class="fact-card fact-card-food" data-fact-type="food">
+                        <span class="fact-badge-tag cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                        <div class="fact-icon">🥕</div>
+                        <h4>Wortel Masak Lebih Bergizi Dibandingkan Mentah</h4>
+                        <p>Memasak wortel sebentar dengan sedikit minyak sehat memecah dinding sel tanaman yang keras, sehingga tubuh menyerap *beta-karoten* (provitamin A) hingga 3x lipat lebih efektif.</p>
+                    </div>
+
+                    <!-- FAKTA MAKANAN 14 -->
+                    <div class="fact-card fact-card-food" data-fact-type="food">
+                        <span class="fact-badge-tag cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                        <div class="fact-icon">🥦</div>
+                        <h4>Sulforafan Antioksidan pada Brokoli</h4>
+                        <p>Brokoli mengandung sulforafan, senyawa pelindung sel. Mengukus brokoli selama 3–4 menit mempertahankan sulforafan optimal dibandingkan merebusnya terlalu lama hingga layu.</p>
+                    </div>
+
+                    <!-- FAKTA MAKANAN 15 -->
+                    <div class="fact-card fact-card-food" data-fact-type="food">
+                        <span class="fact-badge-tag cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                        <div class="fact-icon">🍫</div>
+                        <h4>Flavanol Dark Chocolate & Tekanan Darah</h4>
+                        <p>Cokelat hitam (*dark chocolate* kadar kakao >70%) kaya flavanol yang merangsang endotelium arteri memproduksi *Nitric Oxide* (NO), yang merelaksasi pembuluh darah dan menstabilkan tensi.</p>
+                    </div>
+
+                    <!-- FAKTA MAKANAN 16 -->
+                    <div class="fact-card fact-card-food" data-fact-type="food">
+                        <span class="fact-badge-tag cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                        <div class="fact-icon">🍯</div>
+                        <h4>Madu Asli Tidak Pernah Basi</h4>
+                        <p>Berkat kadar air yang sangat rendah (<18%) dan tingkat keasaman alaminya (pH ~3.9), bakteri tidak dapat berkembang biak. Madu murni dalam wadah tertutup rapat bisa bertahan ratusan tahun.</p>
+                    </div>
+
+                    <!-- FAKTA MAKANAN 17 -->
+                    <div class="fact-card fact-card-food" data-fact-type="food">
+                        <span class="fact-badge-tag cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                        <div class="fact-icon">🌶️</div>
+                        <h4>Sensasi Pedas Adalah Respon Panas, Bukan Rasa</h4>
+                        <p>Kapsaisin pada cabai mengikat reseptor panas *VR1* pada lidah, menipu otak seolah-olah mulut sedang terkena suhu panas di atas 43°C. Kapsaisin juga sedikit meningkatkan laju metabolisme pembakaran kalori.</p>
+                    </div>
+
+                    <!-- FAKTA MAKANAN 18 -->
+                    <div class="fact-card fact-card-food" data-fact-type="food">
+                        <span class="fact-badge-tag cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                        <div class="fact-icon">🧄</div>
+                        <h4>Diamkan Bawang Putih 10 Menit Setelah Dicincang</h4>
+                        <p>Mencincang atau menggeprek bawang putih memicu enzim <em>allinase</em> menghasilkan senyawa *allicin* (antibakteri & pelindung jantung). Diamkan 10 menit sebelum dimasak agar khasiatnya tidak rusak oleh panas kompor.</p>
+                    </div>
+
+                    <!-- FAKTA MAKANAN 19 (VIRAL) -->
+                    <div class="fact-card fact-card-food" data-fact-type="food">
+                        <span class="fact-badge-tag cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                        <div class="fact-icon">🥐</div>
+                        <h4>Kalori Padat di Balik Flaky Cromboloni</h4>
+                        <p>Satu buah cromboloni viral berlumur cokelat atau pistachio bisa mengandung 410–480 kcal dan ~22g lemak jenuh. Hal ini karena proses laminasi adonan croissant membutuhkan lapisan mentega (*butter sheet*) berlapis-lapis.</p>
+                    </div>
+
+                    <!-- FAKTA MAKANAN 20 (NUSANTARA) -->
+                    <div class="fact-card fact-card-food" data-fact-type="food">
+                        <span class="fact-badge-tag cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                        <div class="fact-icon">🌿</div>
+                        <h4>Kencur pada Seblak: Karminatif Alami Lambung</h4>
+                        <p>Aroma khas pada seblak berasal dari kencur (*Kaempferia galanga*). Kencur mengandung minyak atsiri dan *etil p-metoksisinamat* yang bersifat karminatif (meredakan perut kembung) dan melancarkan saluran cerna.</p>
+                    </div>
+
+                    <!-- FAKTA MAKANAN 21 (POPULER) -->
+                    <div class="fact-card fact-card-food" data-fact-type="food">
+                        <span class="fact-badge-tag cat-badge-food"><i class="fa-solid fa-utensils"></i> Makanan</span>
+                        <div class="fact-icon">🍢</div>
+                        <h4>Sate Taichan: Opsi Tinggi Protein Rendah Lemak</h4>
+                        <p>Berbeda dari sate ayam biasa yang dibakar dengan kulit dan dilumuri bumbu kacang manis (~350+ kcal), sate taichan memakai dada ayam tanpa kulit dibakar dengan perasan jeruk nipis dan garam (~165 kcal / 10 tusuk).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-leaf"></i></span>
+                    <span class="logo-text">Nutri<span class="logo-accent">Scan</span></span>
+                </div>
+                <p class="footer-desc">
+                    Platform cerdas untuk mengecek dan menganalisis kandungan nutrisi, kalori, serta kadar gula pada makanan dan minuman sehari-hari untuk mewujudkan gaya hidup sehat yang berkelanjutan.
+                </p>
+            </div>
+
+            <div class="footer-links-col">
+                <h5>Navigasi Fitur</h5>
+                <ul>
+                    <li><a href="#search">Analisis Makanan & Minuman</a></li>
+                    <li><a href="#comparison">Perbandingan Nutrisi</a></li>
+                    <li><a href="#portion">Kalkulator Porsi & Volume</a></li>
+                    <li><a href="#diary">Jurnal Harian & Hidrasi</a></li>
+                    <li><a href="#bmi">Kalkulator IMT & BMR</a></li>
+                    <li><a href="#education">Edukasi Gizi & Hidrasi</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-disclaimer-col">
+                <h5>Catatan Medis</h5>
+                <p>
+                    Data nilai gizi disajikan sebagai estimasi referensi nutrisi umum. Untuk kebutuhan diet klinis atau terapi medis khusus, selalu konsultasikan dengan dokter atau ahli gizi terdaftar.
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-container">
+                <p>© 2026 NutriScan | Makanan & Minuman. Hak Cipta Dilindungi.</p>
+                <p>Dibuat untuk mempermudah gaya hidup sehat setiap hari.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- EMBEDDED FOOD & DRINK DATA UNTUK INSTANT LIVE CALCULATION -->
+    <script>
+        const ALL_FOODS_DATA = {{ available_foods | tojson | safe }};
+    </script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
